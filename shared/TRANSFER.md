@@ -6,8 +6,9 @@ Team decision, 28 Nov 2026 (replaces the SSD plan). Recommended: confirm with th
 
 ## The folder
 
-- One Google Drive folder, `NeuroState_Transfer`, owned by one team member.
-- Shared **by name** only with the Google accounts of people who signed the TUH data-use agreement. **Link sharing off** ("Restricted").
+- One Google Drive folder, `NeuroState_Transfer`, owned by Nawaf (5 TB account).
+- Shared **by name** only with the Google accounts of people who signed the TUH data-use agreement: **Editor** for PC1-PC3 (they upload), Editor or Viewer for PC4. General access: **Restricted**. Never "anyone with the link".
+- **Storage counts against the uploader's account**, not the folder owner's: a file uploaded by PC1 uses PC1's Drive storage. PC1's account has 400 GB, enough for the package (about 40-60 GB), the stage 1 checkpoints and the predictions. Downloading uses no storage, so PC2-PC4 can use free accounts as long as they upload only small files (predictions, a few MB). Before every upload, check that the uploader's free Drive storage is at least 1.2 x the archive size.
 - Subfolders:
   ```
   NeuroState_Transfer/
@@ -27,9 +28,17 @@ Team decision, 28 Nov 2026 (replaces the SSD plan). Recommended: confirm with th
 
 Other cloud uses stay forbidden: no Colab, Kaggle, RunPod or cloud GPUs for TUH data, no email, no other drives.
 
+## Who does what
+
+| Step | Claude Code | The person at the PC |
+|---|---|---|
+| Once per PC | Checks the tools and the sync folder; records them in the checkpoint | Installs 7-Zip and Google Drive for desktop, signs in, accepts the shared folder, syncs it to `%NS_TRANSFER%` |
+| Sending | Prepares the files and their manifest, checks free space, prints the 7-Zip command, computes the SHA-256 of every part, waits for the upload, writes the checkpoint | Runs the printed 7-Zip command and types the password; keeps the PC on until Drive shows the upload finished |
+| Receiving | Checks every part against the sender's checksums, prints the extract command, verifies the contents, writes the checkpoint | Waits for Drive to download, runs the printed extract command and types the password |
+
 ## Packing (sender)
 
-1. Claude Code prepares the folder to send and writes its manifest (for the data package: `MANIFEST.sha256`, made by `package.py`).
+1. Claude Code prepares the folder to send and writes its manifest (for the data package: `MANIFEST.sha256`, made by `package.py`). It checks that the archive will fit: free space on the local disk under `NS_TRANSFER`, and the uploader's free Drive storage (ask the user to read it from drive.google.com, *Storage*).
 2. **The user, not Claude Code, runs the 7-Zip command**, so the password is typed only by a person. Claude Code prints the exact command, for example:
    ```
    7z a -t7z -mhe=on -mx=1 -v2g -p "%NS_TRANSFER%\package\package_v1_2026-12-01.7z" "%NS_DATA%\*"

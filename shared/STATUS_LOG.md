@@ -17,6 +17,10 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 
 ## Log
 
+### 28 Nov 2026, Drive details
+- `NeuroState_Transfer` is owned by Nawaf (5 TB) and shared by name (Restricted). Uploads count against the uploader: PC1's account has 400 GB, enough. `shared/TRANSFER.md` now has a *Who does what* table (Claude Code vs the person at the PC) and a storage check before every upload; PC1/04 updated.
+- Before PC1/04: PC1's person installs 7-Zip and Google Drive for desktop and syncs the shared folder to `G:\NeuroState\Claude_Workspace\transfer`; the team agrees the archive password by phone.
+
 ### 28 Nov 2026, transfer method
 - Team decision: transfers go through one private Google Drive folder (`NeuroState_Transfer`) as encrypted 7-Zip archives, instead of the SSD. Procedure in `shared/TRANSFER.md`; rule 5 in `shared/RULES.md` and the decisions updated; PC1/04 and PC2-PC4/00 prompts updated.
 - Before PC1 uploads: create the folder, share it by name only with people who signed the TUH agreement, agree the archive password by phone. Storage: files count against the uploader's Drive quota; the package is likely 40-60 GB, more than a free 15 GB account.
