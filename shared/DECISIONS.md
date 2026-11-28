@@ -23,6 +23,8 @@ Do not reopen these without the whole team agreeing. New decisions are added by 
 | 28 Nov 2026 | From PC1 checkpoint 01: stage 1 TUSZ lists exclude every T2 / T3 test patient (train 542 / dev 47 / eval 43). Nigeria = the 220 people with a signal file (128 / 92), first session; T4 = 317 (179 / 138). |
 | 28 Nov 2026 | Cleaning: diagnosis windows peak-to-peak limit 300 µV (stage 1: 1,000 µV); flat 0.5 µV; an electrode flat for a whole recording counts as missing (1-2 interpolated, 3+ dropped); photic-stimulation windows removed where a photic channel exists (+/- 10 s); no start skip, no notch, no muscle rejection. |
 | 28 Nov 2026 | TUEG Y seizure removal in phase 2: the stage 1 detector runs on the raw TUEG Y recordings on PC1 and passes intervals to `seizure_cut.py --intervals`. |
+| 28 Nov 2026 | From PC1 checkpoint 03: the normal-EEG patient with a TUSZ seizure annotation is **excluded from the normal-EEG group** (a negative with an annotated seizure is too likely to be a wrong negative). Its TUSZ recordings stay available to stage 1 under the usual TUSZ split rules. |
+| 28 Nov 2026 | The data package reuses the label tables and the locked split files made in prompts 03-04 (checked by hash); prompt 05 adds only the windows. `splits.py` `EXPECT` is updated to the accepted numbers. |
 
 ## Open (to decide before training)
 

@@ -6,7 +6,7 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 
 | PC | Prompts released | Next to run | Waiting for |
 |---|---|---|---|
-| PC1 | 00, 01 (DONE), 02-05 | `02_code_updates` | nothing (04 waits for the director's review of 03) |
+| PC1 | 00-03 (DONE), 04, 05 | `04_split_files` | nothing: **04 released 28 Nov** |
 | PC2 | 00, 01, 02 | `00_setup` | nothing: PC1 checkpoint 00 is DONE |
 | PC3 | 00, 01 | `00_setup` | nothing: PC1 checkpoint 00 is DONE |
 | PC4 | 00, 01, 02 | `00_setup` | nothing (02 also waits for PC3 checkpoint 01) |
@@ -15,9 +15,14 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 
 **Team decisions still open** (see `shared/DECISIONS.md`, *Open*): data-use agreement and Drive sharing for PC2-PC4 (before PC1 uploads); training defaults and preregistration (before phase 2); LaBraM or CBraMod (after PC2/02).
 
-**PC1/04 (lock the splits) is released only after the director reviews PC1 checkpoint 03** (a line here will say so).
+**PC1/04 (lock the splits) released by the director on 28 Nov, after reviewing checkpoint 03.**
 
 ## Log
+
+### 28 Nov 2026, after PC1 checkpoints 02 and 03
+- PC1 02 DONE (NeuroState_V2 `3a9ec23`, 53 tests): cleaning decisions implemented; both known conflicts found and excluded (TUEP control; TUAB-train normal with epilepsy in TUEG v19 free text); photic rule checked on 90 recordings.
+- PC1 03 DONE: real `labels.csv` (2,415 patients) and `meta.csv` in `NS_DATA`. tuep_ctrl 99, tuab_train 1,150, stage 1 541 / 47 / 43, everything else as planned; 0 patients in two groups; leak check passed.
+- Answers: reuse the tables in the package (prompt 05 gets a `--reuse-tables` mode); exclude the normal-EEG patient with a TUSZ seizure annotation; update `EXPECT` in `splits.py`. Prompts 04 and 05 updated. **PC1/04 released.**
 
 ### 28 Nov 2026, after PC1 checkpoint 01
 - PC1 01 DONE: labels, splits, preprocess, seizure cut, package + 50 tests (NeuroState_V2 `de7fd2c`). Dry run on the real drive matches the plan: 100 / 100 / 306 / 295 / 1,151 / 148 patients, T1 20 + 20 per fold, T2 148, T3 23 + 29, run B 578, run C 1,729. Package estimate 20-40 min, about 35 GB.
