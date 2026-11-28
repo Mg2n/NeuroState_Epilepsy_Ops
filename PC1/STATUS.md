@@ -1,10 +1,11 @@
 # PC1 status
 
-Phase: 0 (code done; phase 1 next)
-Last checkpoint: `02_code_updates` DONE (28 Nov 2026). NeuroState_V2 `3a9ec23`: 28 Nov decisions in the code (conflicts excluded, 300 uV, flat electrode = missing, photic removal, 5-minute / interpolate defaults); 53 tests pass.
-Next prompt: `03_real_labels`
-Waiting for: nothing for 03.
-Open problems:
-- Dry run 02: 2 conflict patients excluded (1 TUEP control, 1 TUAB train; second conflict found in TUEG metadata_v19). tuep_ctrl 99, tuab_train 1,150, run C 1,728, TUSZ 541 / 47 / 43.
-- `splits.py` EXPECT still holds the original plan numbers (checkpoint 02, question 1).
-- Transfers: the switch to an encrypted Google Drive folder needs the PC1 user's own OK before PC1 uploads anything.
+Phase: 1
+Last checkpoint: `03_real_labels` DONE (28 Nov 2026). Real `labels.csv` (2,415 patients) and `meta.csv` (2,757) in NS_DATA, local only; NeuroState_V2 `3a9ec23`.
+Next prompt: `04_split_files`
+Waiting for: the director's review of checkpoint 03 and the release of 04 in `shared/STATUS_LOG.md`.
+Open problems / questions (checkpoint 03):
+- package.py needs an empty NS_DATA, which already holds labels / meta (and splits after 04): rebuild or reuse mode?
+- 1 normal-EEG patient with a TUSZ seizure annotation: kept (not a label conflict under the rules). Confirm.
+- splits.py EXPECT still holds the original plan numbers.
+- Transfers: the PC1 user confirmed (28 Nov) that the team agreed to the encrypted Drive folder and that TUH said it is OK for now; upload in prompt 05 once its conditions are met.
