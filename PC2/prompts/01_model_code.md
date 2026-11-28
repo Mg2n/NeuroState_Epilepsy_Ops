@@ -1,0 +1,46 @@
+# PC2 / 01: model wrappers, pooling, sampler and training code
+
+Phase: 0
+Depends on: `PC2/checkpoints/00_setup.md`
+Writes code to: NeuroState_V2 `experiments/epilepsy/models/`, `sampler.py`, `train.py`, `tests/test_models.py`, `tests/test_train.py`
+
+## Goal
+
+Write and test, on the fake package, every deep model of levels 1 and 2 behind the one interface in `shared/INTERFACES.md`, plus the training code the job runner (PC3) will call. The foundation model is prompt 02.
+
+## Steps
+
+1. Pull NeuroState_V2. Read `experiments/models.py` (EEGNet, the microstate branch, the hybrid), `experiments/run_experiment.py` (training loop, crops, early stopping, class weights) and `experiments/microstates.py`. Reuse them; don't change them.
+2. **`models/`**, each exposing `build_model(name, n_chans=19, n_times=512, n_classes=2, **kw)`, plus `model.embed(x)` (window embedding) and `model.head`:
+   - `eegnet`: wraps `MicroStateNet(use_ms=False)`.
+   - `deep4`, `shallow`: braindecode `Deep4Net` and `ShallowFBCSPNet` for 19 x 512 at 128 Hz (add braindecode to the environment; record its version). Check that the input length works for Deep4 and note any setting you had to choose.
+   - `hybrid`: `MicroStateNet(use_ms=True)`. Its microstate input is the 4 |spatial correlation| traces of `x_ms` against the 4 maps fitted on the **training patients of the fold** (`experiments/microstates.py`). The wrapper takes the maps as an argument (`set_maps(maps)`); it never fits maps itself.
+   - `seqcnn`: the microstate branch alone on one-hot A-D labels (as in the follow-up study).
+   - `late_fusion` is not a network: it averages saved probabilities, so it lives in PC4's merge, not here.
+3. **`models/pooling.py`**: `mean` (average of window probabilities, as now) and `attention` (gated attention over window embeddings, Ilse et al. 2018), giving one probability per patient.
+4. **`sampler.py`**:
+   - window mode: batches with equal numbers of epilepsy and negative windows;
+   - bag mode (attention pooling): each step draws patients balanced by label and up to K windows per patient (K a setting, default 32).
+   - Every patient already has the same clean minutes (the package does that); the sampler must not undo it.
+5. **`train.py`**: `fit(...)` and `predict_patients(...)` exactly as in `shared/INTERFACES.md`:
+   - from scratch: Adam lr 1e-3, weight decay 1e-3, cosine schedule, dropout 0.5, class-weighted cross-entropy as a back-up, up to 40 epochs, early stopping on validation AUC (patience 8);
+   - pretrained arm: load the encoder from `init_ckpt`, new head; train the head only for `head_epochs` at 1e-3, then the whole network at 1e-4 with the same early stopping;
+   - full 32-bit, `cudnn.deterministic=True`, `benchmark=False`, seeds from `cfg`;
+   - calls `progress.save(...)` after every epoch and resumes from `progress.load()`. PC3 writes `progress.py`; until it exists, use a tiny local stand-in in the tests with the same two functions.
+6. **Tests** on the fake package: every model's forward shape and parameter count; one epoch of `fit` for each model in both pooling modes; the pretrained arm loads a fake stage 1 checkpoint and changes only the head in the head-only epochs; two runs with the same seed on this GPU give identical predictions; resume after a simulated crash gives the same result as an uninterrupted run.
+7. **Timing on fake data**: training windows per second and peak GPU memory for each model at batch 64 (window mode) and for attention pooling (bag mode).
+8. Commit and push in small commits; record hashes.
+
+## Done when
+
+- All tests pass on PC2's GPU.
+- Every model in levels 1-2 trains and predicts through `fit` / `predict_patients`.
+
+## Checkpoint must include
+
+- Commit hashes and files added.
+- Table: model, parameters, windows/s, peak memory, any setting you had to choose (e.g. Deep4 input length).
+- Test results, including the determinism and resume tests.
+- Questions for the director (anything the plan didn't specify).
+
+Then write the checkpoint as in the root `CLAUDE.md` and stop.

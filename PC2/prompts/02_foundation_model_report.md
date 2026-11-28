@@ -1,0 +1,37 @@
+# PC2 / 02: foundation-model wrappers and the LaBraM vs CBraMod report
+
+Phase: 0
+Depends on: `PC2/checkpoints/01_model_code.md`
+Writes code to: NeuroState_V2 `experiments/epilepsy/models/foundation.py`, `tests/test_foundation.py`
+
+## Goal
+
+Get both candidate foundation models running on fake data behind the same interface, measure them, and write a factual report so the team can choose **one** before any real result exists (`shared/DECISIONS.md`). Don't choose yourself, and never run either model on real data in this prompt.
+
+## Steps
+
+1. For **LaBraM** (Jiang et al., ICLR 2024) and **CBraMod** (Wang et al., ICLR 2025), find the authors' official code and pretrained weights. Record for each: repository URL, licence of the code, licence or terms of the weights, last update, Python / PyTorch requirements.
+2. **Input requirements:** sampling rate, patch length, channel names and order, normalisation, maximum input length. (Both are reported to use 200 Hz input: check.) Write how our 19-channel, 128 Hz, 4-s windows map onto each: resampling inside the wrapper, channel-name mapping (`T3/T4/T5/T6` vs `T7/T8/P7/P8`), and what happens with the 10-channel version for T4.
+3. **`models/foundation.py`**: `build_model("labram")` and `build_model("cbramod")` with the same interface as the other models (`embed`, `head`, works with `train.py` and both pooling modes). Load the pretrained weights from a local file under `NS_WORKSPACE` (never commit weights). Mixed precision allowed (`cfg["amp"]`), recorded in the results.
+4. **Measure on fake data**, on PC2 (12 GB): parameters; largest batch that fits for fine-tuning (window mode and bag mode); training windows per second at that batch with and without mixed precision; inference windows per second. If you can, also estimate the batch that would fit in 8 GB (PC3) by capping memory (`torch.cuda.set_per_process_memory_fraction`).
+5. **Pretraining-data note:** what each was pretrained on, and whether that likely includes TUH recordings of our test patients (the plan says it probably does; this is disclosed, not a reason to drop them).
+6. **Tests:** both models' forward shapes; one fine-tuning epoch on fake data; the 10-channel version runs.
+7. Write the report into `PC2/foundation_model/REPORT.md` (this repo): a side-by-side table of steps 1-5, plus the pre-agreed criteria below, marked met / not met / unknown for each model. **No recommendation based on accuracy**: there is none to see.
+   - Licence allows research use and publication.
+   - Weights downloadable and loadable.
+   - Fine-tunes on 12 GB at a batch of at least 16 windows.
+   - Runs on PC3's 8 GB (smaller batch is fine).
+   - Speed: estimated hours for the confirmation round (75 units x runs A-C x 2 arms) on PC1 + PC2, using the measured windows/s and the package sizes from `shared/PLAN.md`.
+
+## Done when
+
+- Both models run through `fit` / `predict_patients` on fake data, or the report explains exactly why one can't.
+- `REPORT.md` is complete.
+
+## Checkpoint must include
+
+- Commit hashes.
+- The summary table from `REPORT.md`.
+- Under *Questions for the director*: "Team to choose LaBraM or CBraMod from PC2/foundation_model/REPORT.md".
+
+Then write the checkpoint as in the root `CLAUDE.md` and stop.

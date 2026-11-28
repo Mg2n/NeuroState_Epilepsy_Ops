@@ -1,0 +1,48 @@
+# RULES (non-negotiable)
+
+These override every prompt. If a prompt asks for something that breaks a rule, don't do it: mark the checkpoint `BLOCKED` and explain.
+
+## Data and privacy
+
+1. **Raw data is read-only.** Never modify, move or delete anything outside your PC's workspace folder. On PC1 that is `G:\NeuroState\Claude_Workspace`.
+2. **No data in any git repo**, not this one and not `NeuroState_V2`: no EDF, no prepared windows (`.npz`, `.npy`, `.h5`), no label tables or split files with patient codes, no per-patient predictions (`oof_predictions.csv`), no model weights (`.pt`, `.pth`, `.ckpt`, `.safetensors`).
+3. **No patient codes anywhere in git.** TUH patient codes are 8 letters (e.g. the `<pid>` in `<pid>_s001_t000.edf`). Checkpoints, STATUS files and summaries contain only counts, ranges, means, AUCs, checksums of files, timings and file names without patient codes.
+4. **No per-patient values, no clinical free text, no medication lists per person** in anything committed.
+5. **No cloud for hospital data.** No Colab, Kaggle, RunPod, Google Drive, Dropbox, OneDrive or email for TUH data, prepared windows, per-patient predictions or model weights. These travel only on the **encrypted external SSD**, by hand, and only to machines whose users signed the TUH data-use agreement.
+6. Only people who signed the TUH data-use agreement may use the data or a machine that holds it.
+
+## Privacy check before every commit
+
+Before `git commit`, run on the staged changes:
+
+```
+git diff --cached --name-only
+git diff --cached | findstr /R "[a-z][a-z][a-z][a-z][a-z][a-z][a-z][a-z]_s[0-9][0-9][0-9]"   (Windows)
+git diff --cached | grep -E "[a-z]{8}_s[0-9]{3}"                                               (Linux / macOS)
+```
+
+- The first command must list only text files inside your `PCn/` folder (or, in `NeuroState_V2`, only code, docs and tests).
+- The second must print nothing. If it prints anything, remove it and check again.
+- Also check that no table in your checkpoint has one row per patient.
+
+## Testing honestly
+
+7. **Lock the tests first.** Split files are written before any training and never changed afterwards. Test patients are never used for training, tuning, early stopping, threshold choice or pretraining.
+8. **Never tune on a test set.** Settings are chosen on validation patients from the training folds (or TUSZ dev) only. Thresholds for T2-T4 are fixed on T1 validation data.
+9. **T4 (Nigeria, Guinea-Bissau) is opened once**, at the very end, when the director's prompt says so.
+10. **Report every result**, including weak or negative ones, with confidence intervals. Never rerun something until it "looks better".
+11. **Every compared version of a job unit runs on the same machine** (scratch vs pretrained, runs A/B/C, model levels being compared). Moving work means moving whole fold-blocks, never one arm.
+
+## Reproducibility
+
+12. Same `NeuroState_V2` commit for all jobs of a comparison. Record the commit hash in every checkpoint and every `results.json`.
+13. Fixed seeds: fold seed = 100 x repeat + fold; network seed offsets 1000 x k (k = 0..4).
+14. `torch.backends.cudnn.deterministic = True`, `torch.backends.cudnn.benchmark = False`. Full 32-bit for CNNs. The foundation model may use mixed precision, with the same setting for both arms, recorded in `results.json`.
+15. A finished job is never rerun under the same job ID. A rerun gets a new ID and a note.
+16. Every `results.json` records GPU name, driver, CUDA and PyTorch versions.
+
+## Working style
+
+17. Small, clear commits in `NeuroState_V2`; `git pull --rebase` before every push. Only touch the files your prompt names; if you need to change a file another PC owns (see `shared/INTERFACES.md`, *Code ownership*), stop and ask in the checkpoint.
+18. Ask the user (in chat) before anything that can't be undone, that costs money, or that sends anything outside this PC.
+19. Windows: use the `if __name__ == "__main__":` guard, keep data-loader workers at 0-2, set sleep to Never while plugged in, and pause Windows Update on training days.

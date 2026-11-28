@@ -1,0 +1,28 @@
+# DECISIONS (locked)
+
+Do not reopen these without the whole team agreeing. New decisions are added by the director, with the date.
+
+| Date | Decision |
+|---|---|
+| 24 Nov 2026 | Epilepsy = Y in the TUH metadata means diagnosed epilepsy. Epilepsy = N carries no meaning and is not used as a label. |
+| 24 Nov 2026 | The goal is epilepsy diagnosis. Seizure detection is only pretraining. No single three-class model. |
+| 24 Nov 2026 | T1 inside TUEP is the primary result (patient-level AUC); T2-T4 are independent checks. |
+| 24 Nov 2026 | Test patients are locked before any training. T4 (Nigeria, Guinea-Bissau) is used once, at the end. |
+| 24 Nov 2026 | No self-supervised stage on the unlabelled TUEG download. |
+| 24 Nov 2026 | No cloud for hospital data. Extra computing comes from our own PCs or a university GPU. |
+| 24 Nov 2026 | One foundation model (LaBraM or CBraMod), chosen before seeing any test result, always compared with the same task from scratch. |
+| 27 Nov 2026 | Work is split by job unit (fold x repeat x seed), never by model. Every compared version of a unit runs on one machine. |
+| 28 Nov 2026 | The four PCs are in different places. They coordinate through this repo (text only). Data, model weights and per-patient predictions travel only on the encrypted SSD, by hand. |
+| 28 Nov 2026 | Model code lives in NeuroState_V2 (`experiments/epilepsy/`); this repo holds prompts, CLAUDE.md files, checkpoints and status only. |
+
+## Open (to decide before training)
+
+| Item | Who decides |
+|---|---|
+| The two flagged label conflicts: 1 TUEP control marked Epilepsy = Y in a metadata sheet; 1 normal-EEG patient whose free text mentions epilepsy | Team, from PC1's summary (prompt PC1/02) |
+| Drop or interpolate files missing one of the 19 electrodes | Team, before preprocessing (prompt PC1/03) |
+| Clean minutes per patient (plan example: 5) | Team, before preprocessing |
+| Training defaults not in the plan: head-only fine-tuning epochs (default 5), batch 64, threshold rule for T2 / T3 (90% specificity on T1 validation patients) | Team, in the preregistration (before phase 2) |
+| LaBraM or CBraMod | Team, from PC2's report (prompt PC2/02), before any test result |
+| Every user of PC2-PC4 signed the TUH data-use agreement; copies to those PCs allowed | Team, before the SSD leaves PC1 |
+| Preregistration written and dated | Team, before phase 2 |
