@@ -37,6 +37,8 @@ NS_DATA/
   meta.csv                     per patient: group, source, n_windows, minutes, age, sex, year, montage, sfreq_orig  (never in git)
 ```
 
+- Confirmed 28 Nov (from PC1 checkpoint 00): signals stored in **microvolts** (float16 can't hold volts); `labels.csv` = `pid, group, label` for the diagnosis patients only (stage 1 seizure patients are in `meta.csv`, the `tusz_*` splits and `seizure/`); Nigeria and Guinea-Bissau have `windows10/` only; `seizure/<pid>.npz` `y` is int8; split files that list only patients have one column `pid`, while `run_*_extra.csv` and `*_val.csv` also carry `label`.
+- T1 folds: `StratifiedGroupKFold(5, shuffle=True, random_state=100*r)`; validation: stratified 15% of the training patients with `random_state=100*r+f`.
 - `label` values: `epilepsy`, `no_epilepsy`, `normal_eeg`. `group` values: `tuep_epi`, `tuep_ctrl`, `tueg_y`, `tusz_y`, `tuab_train`, `tuab_eval`, `tusz_seiz`, `nigeria`, `guinea_bissau`.
 - Channel order (19): `FP1 FP2 F7 F3 FZ F4 F8 T3 C3 CZ C4 T4 T5 P3 PZ P4 T6 O1 O2`. Channel order (10): `F7 F3 F4 F8 T3 T4 T5 T6 O1 O2`.
 - 128 Hz, average reference, 4-s windows, no overlap. Both bands are cut from the same cleaned continuous signal, so `x[i]` and `x_ms[i]` are the same 4 seconds.
@@ -57,6 +59,7 @@ NS_DATA/
 | `checks/` (`side_variables.py`, `dataset_detector.py`) | PC4 | Shortcut checks |
 | `merge.py`, `report.py` | PC4 | Merge results, tables, figures |
 | `check_gpu.py`, `bench_gpu.py`, `requirements_reference.txt` | PC1 | Version check, the same synthetic benchmark on every PC, the reference environment |
+| `requirements_models.txt` | PC2 | Extra packages for the models (braindecode, foundation-model code), installed on every PC on top of the reference |
 | `fake_data.py` | PC1 | Fake data package in the format above, for tests without real data |
 | `tests/` | each owner, for their own files | pytest, runs on fake data |
 

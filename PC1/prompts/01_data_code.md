@@ -20,7 +20,7 @@ Write and test the code that turns the raw TUH files into the data package of `s
    Rules: each patient once; a patient in an epilepsy group is never `normal_eeg`; flag (don't resolve) label conflicts in a separate local file `label_conflicts.csv`.
    Age, sex and year come from the EDF headers and folder names; montage from the folder; original sampling rate from the header.
 3. **`splits.py`**: writes every file in `splits/` (`shared/INTERFACES.md`):
-   - T1: `StratifiedGroupKFold(5)` over TUEP patients, `shuffle=True`, `random_state=repeat` for repeats 0, 1, 2. Each test fold = 20 epilepsy + 20 controls. Validation: 15% of the training patients, stratified, seed `100*repeat+fold`.
+   - T1: `StratifiedGroupKFold(5)` over TUEP patients, `shuffle=True`, `random_state=100*repeat` for repeats 0, 1, 2 (as in `fake_data.py`). Each test fold = 20 epilepsy + 20 controls. Validation: 15% of the training patients, stratified, seed `100*repeat+fold`.
    - T2: TUAB eval normals. T3: the held-out epilepsy patients with a normal TUAB recording, plus the TUEP ones (tested inside their T1 fold).
    - TUSZ train / dev / eval: official splits, minus every TUEP patient.
    - `run_B_extra.csv` (TUSZ Y + TUEG Y minus T3 held-out) and `run_C_extra.csv` (run B extra + TUAB train).

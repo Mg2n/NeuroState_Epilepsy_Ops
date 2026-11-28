@@ -14,6 +14,8 @@ Do not reopen these without the whole team agreeing. New decisions are added by 
 | 27 Nov 2026 | Work is split by job unit (fold x repeat x seed), never by model. Every compared version of a unit runs on one machine. |
 | 28 Nov 2026 | The four PCs are in different places. They coordinate through this repo (text only). Data, model weights and per-patient predictions travel only on the encrypted SSD, by hand. |
 | 28 Nov 2026 | Model code lives in NeuroState_V2 (`experiments/epilepsy/`); this repo holds prompts, CLAUDE.md files, checkpoints and status only. |
+| 28 Nov 2026 | Data package format choices made in `fake_data.py` (PC1 checkpoint 00) are accepted as the interface: microvolts, `labels.csv` for diagnosis patients only, `windows10/` only for the external sets, int8 seizure labels, T1 folds with `random_state=100*r`. Details in `shared/INTERFACES.md`. |
+| 28 Nov 2026 | Reference environment: Python 3.14.0, PyTorch 2.14.1+cu130, from `requirements_reference.txt` at NeuroState_V2 `8c6824e`. Model extras (braindecode, foundation-model code) go in PC2's `requirements_models.txt`, installed on every PC on top. |
 
 ## Open (to decide before training)
 

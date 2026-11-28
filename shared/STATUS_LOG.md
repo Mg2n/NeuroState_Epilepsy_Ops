@@ -6,16 +6,23 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 
 | PC | Prompts released | Next to run | Waiting for |
 |---|---|---|---|
-| PC1 | 00, 01, 02, 03, 04 | `00_setup_and_benchmark` | nothing (03 and 04 also wait for team decisions) |
-| PC2 | 00, 01, 02 | `00_setup` | PC1 checkpoint 00 |
-| PC3 | 00, 01 | `00_setup` | PC1 checkpoint 00 |
-| PC4 | 00, 01, 02 | `00_setup` | PC1 checkpoint 00 (02 also waits for PC3 checkpoint 01) |
+| PC1 | 00 (DONE), 01, 02, 03, 04 | `01_data_code` | nothing (03 and 04 also wait for team decisions) |
+| PC2 | 00, 01, 02 | `00_setup` | nothing: PC1 checkpoint 00 is DONE |
+| PC3 | 00, 01 | `00_setup` | nothing: PC1 checkpoint 00 is DONE |
+| PC4 | 00, 01, 02 | `00_setup` | nothing (02 also waits for PC3 checkpoint 01) |
 
-**Code:** NeuroState_V2, branch `claude/zealous-hawking-8ht0u0` (known: `a52ef21`). The commit for each comparison is fixed here before phase 2.
+**Code:** NeuroState_V2, branch `claude/zealous-hawking-8ht0u0`. Setup and benchmark commit: `8c6824e`. The commit for each comparison is fixed here before phase 2.
 
 **Team decisions needed soon** (see `shared/DECISIONS.md`, *Open*): data-use agreement for PC2-PC4; the two label conflicts (after PC1/02); clean minutes per patient and missing electrodes (before PC1/04); training defaults and preregistration (before phase 2); LaBraM or CBraMod (after PC2/02).
 
 ## Log
+
+### 28 Nov 2026, after PC1 checkpoint 00
+- PC1 00 DONE. Reference environment Python 3.14.0, PyTorch 2.14.1+cu130, driver 610.88. RTX 5070: about 23,000 EEGNet training windows/s (4-s windows, batch 128), 134,000 inference windows/s; 0.29 s CPU filtering per 10-min recording. 10 tests pass. NeuroState_V2 `8c6824e`.
+- PC1's three questions answered: (1) the `fake_data.py` format choices are accepted and written into `shared/INTERFACES.md`; (2) model packages go in a new `requirements_models.txt` owned by PC2; (3) PC2-PC4 confirm in their 00 that the CUDA 13.0 build runs on their GPU and driver.
+- Prompts updated: PC2-PC4 00 (commit `8c6824e`, driver note, models extras), PC1 01 (fold seed `100*r`), PC2 01 and 02 (`requirements_models.txt`).
+- Disk: G: has 160 GB free (enough for the package). C: (2 TB NVMe) has 745 GB free; if training on PC1 reads data too slowly from the G: hard disk, a workspace folder on C: can be added later, with the user's OK.
+- PC2, PC3 and PC4 can start their prompt 00 now.
 
 ### 28 Nov 2026
 - Repo created: shared rules, plan, interfaces, decisions, checkpoint template; CLAUDE.md, STATUS and task folders for PC1-PC4.

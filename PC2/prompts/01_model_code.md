@@ -2,7 +2,7 @@
 
 Phase: 0
 Depends on: `PC2/checkpoints/00_setup.md`
-Writes code to: NeuroState_V2 `experiments/epilepsy/models/`, `sampler.py`, `train.py`, `tests/test_models.py`, `tests/test_train.py`
+Writes code to: NeuroState_V2 `experiments/epilepsy/requirements_models.txt`, `experiments/epilepsy/models/`, `sampler.py`, `train.py`, `tests/test_models.py`, `tests/test_train.py`
 
 ## Goal
 
@@ -13,7 +13,7 @@ Write and test, on the fake package, every deep model of levels 1 and 2 behind t
 1. Pull NeuroState_V2. Read `experiments/models.py` (EEGNet, the microstate branch, the hybrid), `experiments/run_experiment.py` (training loop, crops, early stopping, class weights) and `experiments/microstates.py`. Reuse them; don't change them.
 2. **`models/`**, each exposing `build_model(name, n_chans=19, n_times=512, n_classes=2, **kw)`, plus `model.embed(x)` (window embedding) and `model.head`:
    - `eegnet`: wraps `MicroStateNet(use_ms=False)`.
-   - `deep4`, `shallow`: braindecode `Deep4Net` and `ShallowFBCSPNet` for 19 x 512 at 128 Hz (add braindecode to the environment; record its version). Check that the input length works for Deep4 and note any setting you had to choose.
+   - `deep4`, `shallow`: braindecode `Deep4Net` and `ShallowFBCSPNet` for 19 x 512 at 128 Hz. Install braindecode into the venv and write it, with its exact version and any packages it pulls in, to `experiments/epilepsy/requirements_models.txt` (yours; don't edit PC1's `requirements_reference.txt`). Check that installing it didn't change torch or numpy. Check that the input length works for Deep4 and note any setting you had to choose.
    - `hybrid`: `MicroStateNet(use_ms=True)`. Its microstate input is the 4 |spatial correlation| traces of `x_ms` against the 4 maps fitted on the **training patients of the fold** (`experiments/microstates.py`). The wrapper takes the maps as an argument (`set_maps(maps)`); it never fits maps itself.
    - `seqcnn`: the microstate branch alone on one-hot A-D labels (as in the follow-up study).
    - `late_fusion` is not a network: it averages saved probabilities, so it lives in PC4's merge, not here.
