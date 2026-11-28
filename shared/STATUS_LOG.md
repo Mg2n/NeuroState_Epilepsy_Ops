@@ -17,6 +17,10 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 
 ## Log
 
+### 28 Nov 2026, transfer method
+- Team decision: transfers go through one private Google Drive folder (`NeuroState_Transfer`) as encrypted 7-Zip archives, instead of the SSD. Procedure in `shared/TRANSFER.md`; rule 5 in `shared/RULES.md` and the decisions updated; PC1/04 and PC2-PC4/00 prompts updated.
+- Before PC1 uploads: create the folder, share it by name only with people who signed the TUH agreement, agree the archive password by phone. Storage: files count against the uploader's Drive quota; the package is likely 40-60 GB, more than a free 15 GB account.
+
 ### 28 Nov 2026, after PC1 checkpoint 00
 - PC1 00 DONE. Reference environment Python 3.14.0, PyTorch 2.14.1+cu130, driver 610.88. RTX 5070: about 23,000 EEGNet training windows/s (4-s windows, batch 128), 134,000 inference windows/s; 0.29 s CPU filtering per 10-min recording. 10 tests pass. NeuroState_V2 `8c6824e`.
 - PC1's three questions answered: (1) the `fake_data.py` format choices are accepted and written into `shared/INTERFACES.md`; (2) model packages go in a new `requirements_models.txt` owned by PC2; (3) PC2-PC4 confirm in their 00 that the CUDA 13.0 build runs on their GPU and driver.

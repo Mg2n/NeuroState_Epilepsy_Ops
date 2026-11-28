@@ -8,7 +8,8 @@ These override every prompt. If a prompt asks for something that breaks a rule, 
 2. **No data in any git repo**, not this one and not `NeuroState_V2`: no EDF, no prepared windows (`.npz`, `.npy`, `.h5`), no label tables or split files with patient codes, no per-patient predictions (`oof_predictions.csv`), no model weights (`.pt`, `.pth`, `.ckpt`, `.safetensors`).
 3. **No patient codes anywhere in git.** TUH patient codes are 8 letters (e.g. the `<pid>` in `<pid>_s001_t000.edf`). Checkpoints, STATUS files and summaries contain only counts, ranges, means, AUCs, checksums of files, timings and file names without patient codes.
 4. **No per-patient values, no clinical free text, no medication lists per person** in anything committed.
-5. **No cloud for hospital data.** No Colab, Kaggle, RunPod, Google Drive, Dropbox, OneDrive or email for TUH data, prepared windows, per-patient predictions or model weights. These travel only on the **encrypted external SSD**, by hand, and only to machines whose users signed the TUH data-use agreement.
+5. **Transfers only through the private team Drive folder, encrypted, as `shared/TRANSFER.md` says.** The prepared data package, stage 1 checkpoints and per-patient predictions move only as password-protected 7-Zip archives in `NeuroState_Transfer`, shared by name with people who signed the TUH data-use agreement. Never raw EDF files, never unencrypted files, never email or other drives. No cloud computing on TUH data (no Colab, Kaggle, RunPod, cloud GPUs).
+5a. **Claude Code never sees the archive password.** The user types it into the 7-Zip command; Claude Code prints the command and checks the result.
 6. Only people who signed the TUH data-use agreement may use the data or a machine that holds it.
 
 ## Privacy check before every commit

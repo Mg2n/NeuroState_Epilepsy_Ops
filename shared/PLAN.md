@@ -77,7 +77,7 @@ Preregistered comparisons (corrected resampled t-test on T1 AUC, patient bootstr
 | Phase | PC1 | PC2 | PC3 | PC4 |
 |---|---|---|---|---|
 | 0. Before anything | Setup, version check, benchmark script, code for labels / splits / preprocessing | Setup, version check, benchmark, code for model wrappers + foundation model | Setup, version check, benchmark, code for scoring + job runner | Setup, version check, benchmark, code for Level 0, shortcut checks, merge |
-| 1. Prepare | Label tables, split files, preprocessing (19 + 10 ch), timed seizures cut, checksums, **data package on the SSD** | Timing test on real data (incl. foundation model) | Timing test on real data (foundation model on 8 GB) | Side-variable model, dataset detector, Level 0 run A |
+| 1. Prepare | Label tables, split files, preprocessing (19 + 10 ch), timed seizures cut, checksums, **data package uploaded (encrypted) to the shared Drive** | Timing test on real data (incl. foundation model) | Timing test on real data (foundation model on 8 GB) | Side-variable model, dataset detector, Level 0 run A |
 | 2. Stage 1 + screening run A | Stage 1, every deep model, seed 0; score once on TUSZ eval; detector over TUEG Y; cut seizures | Screening folds 0-1, run A | Screening fold 2, run A | Level 0 runs B, C once TUEG Y is cleaned |
 | 3. Screening runs B, C | Screening folds 3-4, runs A-C | Folds 0-1, runs B, C | Fold 2, runs B, C | Merge; pick best setting per level on validation data |
 | 4. Confirmation | Stage 1 for chosen models, seeds 0-4 (PC2 may take 3-4); 6 fold-blocks | 6 fold-blocks | 3 fold-blocks | Level 0 confirmation, late fusion, rolling merge |
@@ -88,8 +88,8 @@ A fold-block = one fold of one repeat with all 5 seeds. The 6 / 6 / 3 split is f
 ## Because the PCs are in different places
 
 - This repo carries **text only**: prompts, checkpoints, status, aggregate numbers.
-- The **encrypted SSD** carries everything else, by hand: the data package (prepared windows, label tables, split files), stage 1 checkpoints (`.pt`), and per-patient predictions for PC4's merge. Every handover is logged in a checkpoint with the SHA-256 checksum list.
-- A prompt that needs another PC's output lists that PC's checkpoint under **Depends on**, and also checks the SSD files against the checksum list.
+- The private Drive folder `NeuroState_Transfer` carries everything else, **as encrypted archives** (`shared/TRANSFER.md`): the data package (prepared windows, label tables, split files), stage 1 checkpoints (`.pt`), and per-patient predictions for PC4's merge. Every transfer is logged in the sender's and the receiver's checkpoints with the SHA-256 of every archive part.
+- A prompt that needs another PC's output lists that PC's checkpoint under **Depends on**, and checks the received files against the sender's checksums.
 
 ## Code
 

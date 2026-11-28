@@ -6,6 +6,7 @@ You are running on one of four PCs (PC1-PC4) of the NeuroState epilepsy study. E
 2. `shared/PLAN.md`: the plan in short.
 3. `shared/INTERFACES.md`: file formats and names.
 4. `shared/DECISIONS.md`: locked decisions. Do not reopen them.
+   Also `shared/TRANSFER.md` whenever a prompt sends or receives files.
 5. Your PC's `CLAUDE.md` (in `PC1/` ... `PC4/`): your role, paths and phase.
 
 ## Which PC am I?

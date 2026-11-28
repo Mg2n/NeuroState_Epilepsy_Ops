@@ -4,7 +4,7 @@ Operations repo for the NeuroState epilepsy study on the TUH data: **who runs wh
 
 - The **model code** lives in [`Mohammed-T-AlQarni/NeuroState_V2`](https://github.com/Mohammed-T-AlQarni/NeuroState_V2) (shared branch, see `shared/PLAN.md`). This repo holds no code, no data and no results per patient.
 - The **plan** is the *Final Epilepsy Plan* (24 Nov 2026) and the *GPU Work Split v2* (27 Nov 2026). `shared/PLAN.md` is the short version Claude Code works from.
-- The four PCs are in **different places**. They share only this repo (text) and an encrypted external SSD carried by hand (data and model weights).
+- The four PCs are in **different places**. They share this repo (text only) and one private Google Drive folder for encrypted archives (data package, model weights, per-patient predictions): see `shared/TRANSFER.md`.
 
 Research use only: none of this is a diagnostic test.
 
@@ -17,6 +17,7 @@ shared/
   PLAN.md                  the plan in short: data, runs, tests, models, phases, who does what
   INTERFACES.md            file formats and names every PC must use
   DECISIONS.md             locked decisions (dated)
+  TRANSFER.md              how data, weights and predictions move between PCs (encrypted, private Drive)
   STATUS_LOG.md            the director's log: what is done, what is next
   CHECKPOINT_TEMPLATE.md   the form every checkpoint fills in
 PC1/ PC2/ PC3/ PC4/

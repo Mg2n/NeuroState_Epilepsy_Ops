@@ -13,10 +13,11 @@ Every script takes paths from these environment variables (set them once per PC,
 | `NS_RESULTS` | Job results (local; per-patient files never leave via git) | `%NS_WORKSPACE%\epilepsy\results` |
 | `NS_CKPT` | Stage 1 checkpoints (`.pt`) | `%NS_WORKSPACE%\epilepsy\checkpoints` |
 | `NS_CODE` | Clone of NeuroState_V2 | `%NS_WORKSPACE%\code\NeuroState_V2` |
+| `NS_TRANSFER` | Local sync folder of the shared Drive folder `NeuroState_Transfer` | `%NS_WORKSPACE%\transfer` |
 
 Only PC1 has the raw TUH files (`G:\NeuroState\...`, read-only).
 
-## Data package (made on PC1, copied by SSD)
+## Data package (made on PC1, sent as an encrypted archive through the shared Drive)
 
 ```
 NS_DATA/
@@ -115,7 +116,7 @@ s1_eegnet_s3                       stage 1 checkpoint, saved as NS_CKPT/s1_eegne
 NS_RESULTS/<job_id>/
   results.json          settings, seeds, commit, GPU, driver, CUDA, torch, minutes   (may be summarised in git)
   fold_metrics.csv      one row per fold and model: auc, bal_acc, sens_at_90spec ... (aggregate: may go in git)
-  oof_predictions.csv   one row per patient: pid, test (T1 / T2 / T3), label, prob   (NEVER in git: SSD only)
+  oof_predictions.csv   one row per patient: pid, test (T1 / T2 / T3), label, prob   (NEVER in git: encrypted Drive archive only)
   log.txt
   progress.pt           resume point                                                 (never in git)
 ```

@@ -9,10 +9,11 @@ Do not reopen these without the whole team agreeing. New decisions are added by 
 | 24 Nov 2026 | T1 inside TUEP is the primary result (patient-level AUC); T2-T4 are independent checks. |
 | 24 Nov 2026 | Test patients are locked before any training. T4 (Nigeria, Guinea-Bissau) is used once, at the end. |
 | 24 Nov 2026 | No self-supervised stage on the unlabelled TUEG download. |
-| 24 Nov 2026 | No cloud for hospital data. Extra computing comes from our own PCs or a university GPU. |
+| 24 Nov 2026 | No cloud for hospital data. Extra computing comes from our own PCs or a university GPU. (Narrowed on 28 Nov: see below.) |
 | 24 Nov 2026 | One foundation model (LaBraM or CBraMod), chosen before seeing any test result, always compared with the same task from scratch. |
 | 27 Nov 2026 | Work is split by job unit (fold x repeat x seed), never by model. Every compared version of a unit runs on one machine. |
-| 28 Nov 2026 | The four PCs are in different places. They coordinate through this repo (text only). Data, model weights and per-patient predictions travel only on the encrypted SSD, by hand. |
+| 28 Nov 2026 | The four PCs are in different places. They coordinate through this repo (text only). |
+| 28 Nov 2026 | Data package, model weights and per-patient predictions move through one private Google Drive folder, as encrypted 7-Zip archives, shared only with people who signed the TUH agreement (`shared/TRANSFER.md`). Replaces the SSD plan and narrows the 24 Nov "no cloud" decision: storage of encrypted archives is allowed, cloud computing on TUH data is not. Recommended: confirm with help@nedcdata.org. |
 | 28 Nov 2026 | Model code lives in NeuroState_V2 (`experiments/epilepsy/`); this repo holds prompts, CLAUDE.md files, checkpoints and status only. |
 | 28 Nov 2026 | Data package format choices made in `fake_data.py` (PC1 checkpoint 00) are accepted as the interface: microvolts, `labels.csv` for diagnosis patients only, `windows10/` only for the external sets, int8 seizure labels, T1 folds with `random_state=100*r`. Details in `shared/INTERFACES.md`. |
 | 28 Nov 2026 | Reference environment: Python 3.14.0, PyTorch 2.14.1+cu130, from `requirements_reference.txt` at NeuroState_V2 `8c6824e`. Model extras (braindecode, foundation-model code) go in PC2's `requirements_models.txt`, installed on every PC on top. |
@@ -26,5 +27,5 @@ Do not reopen these without the whole team agreeing. New decisions are added by 
 | Clean minutes per patient (plan example: 5) | Team, before preprocessing |
 | Training defaults not in the plan: head-only fine-tuning epochs (default 5), batch 64, threshold rule for T2 / T3 (90% specificity on T1 validation patients) | Team, in the preregistration (before phase 2) |
 | LaBraM or CBraMod | Team, from PC2's report (prompt PC2/02), before any test result |
-| Every user of PC2-PC4 signed the TUH data-use agreement; copies to those PCs allowed | Team, before the SSD leaves PC1 |
+| Every user of PC2-PC4 signed the TUH data-use agreement; the Drive folder `NeuroState_Transfer` created and shared with exactly those accounts | Team, before PC1 uploads the package |
 | Preregistration written and dated | Team, before phase 2 |

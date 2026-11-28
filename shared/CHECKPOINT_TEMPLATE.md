@@ -27,8 +27,8 @@ Ops repo commit at start: <hash>
 ## Code pushed to NeuroState_V2
 <commit hashes and one line each> | none
 
-## Handed over on the SSD
-<files, checksum list name, to whom, date> | none
+## Transferred (shared Drive, `shared/TRANSFER.md`)
+<sent or received; archive name; SHA-256 of every part; upload / download finished at; checks passed> | none
 
 ## Problems and deviations
 <anything that didn't go as the prompt said, and what you did instead> | none

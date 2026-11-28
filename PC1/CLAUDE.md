@@ -16,6 +16,7 @@ Read the root `CLAUDE.md` and everything in `shared/` first. This file adds what
 | `NS_DATA` | `G:\NeuroState\Claude_Workspace\epilepsy\data` |
 | `NS_RESULTS` | `G:\NeuroState\Claude_Workspace\epilepsy\results` |
 | `NS_CKPT` | `G:\NeuroState\Claude_Workspace\epilepsy\checkpoints` |
+| `NS_TRANSFER` | `G:\NeuroState\Claude_Workspace\transfer` (Google Drive for desktop sync of `NeuroState_Transfer`) |
 | This repo | `G:\NeuroState\Claude_Workspace\ops\NeuroState_Epilepsy_Ops` |
 | Python | `G:\NeuroState\Claude_Workspace\venvs\eeg_report` (Python 3.14, PyTorch 2.14.1 for CUDA 13.0): the reference environment |
 
@@ -28,7 +29,7 @@ If the work would be faster with prepared files on the 2 TB SSD, ask the user fi
 | Phase | PC1 does |
 |---|---|
 | 0 | Setup, the shared benchmark (`bench_gpu.py`), the fake data package (`fake_data.py`), code for labels, splits, preprocessing, seizure removal, data package |
-| 1 | Real label tables and split files; preprocessing (19 + 10 channels); timed seizures cut; data package + checksum list; **copy to the SSD** |
+| 1 | Real label tables and split files; preprocessing (19 + 10 channels); timed seizures cut; data package + checksum list; **encrypted upload to the shared Drive** |
 | 2 | Stage 1 seizure pretraining (every deep model, seed 0), scored once on TUSZ eval; detector over TUEG Y; seizure cut; updated package |
 | 3 | Screening folds 3-4, runs A-C |
 | 4 | Stage 1 for the chosen models, seeds 0-4; 6 confirmation fold-blocks |
@@ -42,4 +43,4 @@ PC1 is on the critical path: other PCs wait for its data package and stage 1 che
 - `stage1_seizure/`: stage 1 settings and aggregate scores (seizure sensitivity, false alarms per 24 h).
 - `units/`: the job list for PC1's screening and confirmation units, and aggregate fold metrics.
 
-Only aggregate numbers go in these folders. Per-patient files stay in `NS_RESULTS` and travel on the SSD.
+Only aggregate numbers go in these folders. Per-patient files stay in `NS_RESULTS` and travel only as encrypted archives through the shared Drive (`shared/TRANSFER.md`).

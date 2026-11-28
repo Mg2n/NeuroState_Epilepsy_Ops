@@ -1,4 +1,4 @@
-# PC1 / 04: preprocessing and the data package for the SSD
+# PC1 / 04: preprocessing and the data package for the shared Drive
 
 Phase: 1
 Depends on: `PC1/checkpoints/03_split_files.md`; `shared/DECISIONS.md` records **clean minutes per patient** and **drop or interpolate missing electrodes** (if either is still *Open*, stop)
@@ -6,7 +6,7 @@ Writes code to: NeuroState_V2 only if a bug fix is needed (own files only)
 
 ## Goal
 
-Build the full data package (19 and 10 channels), cut the timed seizures, write the checksum list, and copy it to the encrypted SSD for PC2-PC4.
+Build the full data package (19 and 10 channels), cut the timed seizures, write the checksum list, and send it to PC2-PC4 as an encrypted archive through the shared Drive (`shared/TRANSFER.md`).
 
 ## Steps
 
@@ -21,18 +21,22 @@ Build the full data package (19 and 10 channels), cut the timed seizures, write 
    - seizure windows / background windows in TUSZ train, dev, eval;
    - total package size.
 6. `package.py --verify NS_DATA` on the finished package.
-7. **SSD:** only if `shared/DECISIONS.md` confirms that the TUH data-use agreement covers PC2-PC4 and their users. Ask the user to plug in the encrypted SSD, copy `NS_DATA` to it, and run `package.py --verify` on the SSD copy. Also copy `NeuroState_V2` commit hash and the package's `PACKAGE_INFO.json` path into the checkpoint. If the agreement is not confirmed, stop after step 6 and say so.
+7. **Upload** (follow `shared/TRANSFER.md` exactly), only if `shared/DECISIONS.md` confirms that every user of PC2-PC4 signed the TUH data-use agreement and that `NeuroState_Transfer` is shared with exactly those accounts:
+   - Check that 7-Zip and Google Drive for desktop are installed and that `NS_TRANSFER` is the synced `NeuroState_Transfer` folder. If not, ask the user to install them (don't install system software yourself).
+   - Print the 7-Zip command for the user; **the user runs it and types the password**. Never ask for the password.
+   - SHA-256 of every archive part into the checkpoint; wait until Drive shows the upload finished.
+   If the agreement or the folder sharing is not confirmed, stop after step 6 and say so.
 
 ## Done when
 
-- The package verifies on PC1 (and on the SSD, if copied).
+- The package verifies on PC1, and the archive is fully uploaded (if the upload was allowed).
 - All counts are in the checkpoint and match the split files.
 
 ## Checkpoint must include
 
 - The check tables from step 5.
-- SHA-256 of `MANIFEST.sha256` and of `PACKAGE_INFO.json`. **PC2-PC4 compare against these after the SSD arrives.**
+- SHA-256 of `MANIFEST.sha256` and of `PACKAGE_INFO.json`. **PC2-PC4 compare against these after unpacking.**
 - Total preprocessing time.
-- Under *Handed over on the SSD*: what was copied, verified when, and who carries it to which PC.
+- Under *Transferred*: archive name, SHA-256 of every part, when the upload finished.
 
 Then write the checkpoint as in the root `CLAUDE.md` and stop.

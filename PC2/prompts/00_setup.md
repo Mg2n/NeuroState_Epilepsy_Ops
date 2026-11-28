@@ -19,7 +19,8 @@ Make PC2 (RTX 5070 (12 GB)) run the same code in the same environment as PC1, an
 
 7. **Benchmark:** run `python -m experiments.epilepsy.bench_gpu --device cuda` (full, not `--quick`). Compare with PC1's numbers: speed ratio = PC2 training windows/s at batch 128 divided by PC1's.
 8. **Fake package:** run `python -m experiments.epilepsy.fake_data --out %NS_WORKSPACE%\epilepsy\fake_data --seed 0` and `pytest experiments/epilepsy/tests -q`. All tests must pass.
-9. **Power settings:** ask the user to set sleep to Never while plugged in. Note whether they did.
+9. **Transfer tools** (`shared/TRANSFER.md`): ask the user whether 7-Zip and Google Drive for desktop are installed and whether the `NeuroState_Transfer` folder has been shared with their Google account. If it has, set `NS_TRANSFER` to `%NS_WORKSPACE%\transfer` and ask the user to sync only that folder there. If not yet, note it in the checkpoint: it is needed before the data package arrives, not now. Don't install system software yourself.
+10. **Power settings:** ask the user to set sleep to Never while plugged in. Note whether they did.
 
 ## Done when
 
@@ -33,5 +34,6 @@ Make PC2 (RTX 5070 (12 GB)) run the same code in the same environment as PC1, an
 - Version-check output, driver, CPU, RAM, disk, Windows version (and GPU memory).
 - Benchmark table and the speed ratio to PC1.
 - Any difference from PC1's environment, however small.
+- Transfer tools: 7-Zip installed yes / no; Drive folder shared and synced yes / not yet.
 
 Then write the checkpoint as in the root `CLAUDE.md` and stop.
