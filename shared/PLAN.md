@@ -16,8 +16,8 @@ Does this person have epilepsy, judged from a routine EEG that usually shows no 
 | No epilepsy | TUEP `01_no_epilepsy` | 100 | no_epilepsy | Training and test T1 |
 | Normal EEG | TUAB normal, train split | 1,151 | normal_eeg | Training negatives (run C) |
 | Normal EEG | TUAB normal, eval split | 148 | normal_eeg | Test T2 only |
-| Seizure times | TUSZ train / dev / eval | 579 / 53 / 43 | seiz / bckg | Stage 1 pretraining (train 562 and dev 50 after removing TUEP overlaps) |
-| External | Nigeria | 128 / 97 | epilepsy / control | Test T4, once |
+| Seizure times | TUSZ train / dev / eval | 579 / 53 / 43 | seiz / bckg | Stage 1 pretraining: 542 / 47 / 43 after removing TUEP and test patients |
+| External | Nigeria | 128 / 92 with a signal file | epilepsy / control | Test T4, once |
 | External | Guinea-Bissau | 51 / 46 | epilepsy / control | Test T4, once |
 
 Epilepsy = N carries no meaning and is never used as a label.
@@ -29,7 +29,7 @@ Epilepsy = N carries no meaning and is never used as a label.
 | **T1 (primary)** | TUEP, 5 folds x 3 repeats, `StratifiedGroupKFold` by patient; 20 epilepsy + 20 controls per test fold | Patient-level AUC (primary), balanced accuracy, sensitivity at 90% specificity, calibration |
 | T2 | 148 TUAB eval normals, never trained on | Share wrongly flagged as epilepsy |
 | T3 | 52 epilepsy patients with an EEG read as normal: 23 held out of all training (1 TUEG Y, 22 TUSZ Y) + 29 TUEP tested in their T1 fold | Share correctly flagged |
-| T4 | Nigeria + Guinea-Bissau, 179 epilepsy / 143 controls, 10-channel models | AUC, balanced accuracy. Opened once, at the end |
+| T4 | Nigeria + Guinea-Bissau, 179 epilepsy / 138 controls (317), 10-channel models | AUC, balanced accuracy. Opened once, at the end |
 
 ## Training runs (per T1 fold)
 
@@ -43,7 +43,7 @@ Validation patients for early stopping come from the TUEP training folds only.
 
 ## Preprocessing (identical for every recording)
 
-19 standard electrodes (drop EKG, EMG, eye, photic, IBI/BURSTS/SUPPR), average reference, 128 Hz, 4-s windows (19 x 512), drop recordings under 1 minute and extreme-amplitude stretches, equal clean minutes per patient from the start of each session. Timed seizures cut with 1 minute either side; TUEG Y seizures removed with the stage 1 detector. A 10-channel copy for T4. Stored at half precision, loaded as 32-bit.
+19 standard electrodes (drop EKG, EMG, eye, photic, IBI/BURSTS/SUPPR), average reference, 128 Hz, 4-s windows (19 x 512), drop recordings under 1 minute, windows over 300 µV peak-to-peak and photic-stimulation windows, 5 clean minutes per patient from the start of each session; 1-2 missing or flat electrodes interpolated, 3+ dropped. Timed seizures cut with 1 minute either side; TUEG Y seizures removed with the stage 1 detector. A 10-channel copy for T4. Stored at half precision, loaded as 32-bit.
 
 ## Model ladder
 

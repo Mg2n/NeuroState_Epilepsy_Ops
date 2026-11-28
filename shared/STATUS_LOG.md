@@ -6,7 +6,7 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 
 | PC | Prompts released | Next to run | Waiting for |
 |---|---|---|---|
-| PC1 | 00 (DONE), 01, 02, 03, 04 | `01_data_code` | nothing (03 and 04 also wait for team decisions) |
+| PC1 | 00, 01 (DONE), 02-05 | `02_code_updates` | nothing (04 waits for the director's review of 03) |
 | PC2 | 00, 01, 02 | `00_setup` | nothing: PC1 checkpoint 00 is DONE |
 | PC3 | 00, 01 | `00_setup` | nothing: PC1 checkpoint 00 is DONE |
 | PC4 | 00, 01, 02 | `00_setup` | nothing (02 also waits for PC3 checkpoint 01) |
@@ -15,16 +15,21 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 
 **Team decisions still open** (see `shared/DECISIONS.md`, *Open*): data-use agreement and Drive sharing for PC2-PC4 (before PC1 uploads); training defaults and preregistration (before phase 2); LaBraM or CBraMod (after PC2/02).
 
-**PC1/03 is released only after the director reviews PC1 checkpoint 02** (a line here will say so).
+**PC1/04 (lock the splits) is released only after the director reviews PC1 checkpoint 03** (a line here will say so).
 
 ## Log
+
+### 28 Nov 2026, after PC1 checkpoint 01
+- PC1 01 DONE: labels, splits, preprocess, seizure cut, package + 50 tests (NeuroState_V2 `de7fd2c`). Dry run on the real drive matches the plan: 100 / 100 / 306 / 295 / 1,151 / 148 patients, T1 20 + 20 per fold, T2 148, T3 23 + 29, run B 578, run C 1,729. Package estimate 20-40 min, about 35 GB.
+- Its 8 questions decided (see `shared/DECISIONS.md`): stage 1 lists 542 / 47 / 43; Nigeria 220 (T4 317); conflicts excluded; 300 µV limit; flat electrode = missing; 10-channel own reference; stage 1 windows accepted; photic windows removed.
+- PC1 prompts renumbered: new **02_code_updates** (implements those decisions); 03 real labels, 04 lock the splits, 05 preprocessing and the upload.
 
 ### 28 Nov 2026, team decisions
 - Decided (director's recommendations): exclude every patient with conflicting labels; 5 clean minutes per patient; interpolate 1-2 missing electrodes, drop recordings missing 3+. Recorded in `shared/DECISIONS.md`; PC1 prompts 01-04 updated to use them.
 
 ### 28 Nov 2026, Drive details
 - `NeuroState_Transfer` is owned by Nawaf (5 TB) and shared by name (Restricted). Uploads count against the uploader: PC1's account has 400 GB, enough. `shared/TRANSFER.md` now has a *Who does what* table (Claude Code vs the person at the PC) and a storage check before every upload; PC1/04 updated.
-- Before PC1/04: PC1's person installs 7-Zip and Google Drive for desktop and syncs the shared folder to `G:\NeuroState\Claude_Workspace\transfer`; the team agrees the archive password by phone.
+- Before PC1/05: PC1's person installs 7-Zip and Google Drive for desktop and syncs the shared folder to `G:\NeuroState\Claude_Workspace\transfer`; the team agrees the archive password by phone.
 
 ### 28 Nov 2026, transfer method
 - Team decision: transfers go through one private Google Drive folder (`NeuroState_Transfer`) as encrypted 7-Zip archives, instead of the SSD. Procedure in `shared/TRANSFER.md`; rule 5 in `shared/RULES.md` and the decisions updated; PC1/04 and PC2-PC4/00 prompts updated.

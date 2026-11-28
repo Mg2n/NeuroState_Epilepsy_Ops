@@ -20,6 +20,9 @@ Do not reopen these without the whole team agreeing. New decisions are added by 
 | 28 Nov 2026 | **Label conflicts:** any patient whose labels disagree between sources is excluded from all training, validation, pretraining and tests. This covers the two known conflicts (1 TUEP control marked Epilepsy = Y in a metadata sheet; 1 normal-EEG patient whose free text mentions epilepsy) and any further conflict PC1 finds. Free text alone is never used as a label. The number excluded per group is reported. |
 | 28 Nov 2026 | **Clean minutes per patient: 5.** Patients with fewer clean minutes keep what they have; the number of such patients per group is reported. |
 | 28 Nov 2026 | **Missing electrodes:** a recording missing 1 or 2 of the 19 standard electrodes gets them interpolated (spherical spline, MNE `interpolate_bads`, on the cleaned signal before windowing); a recording missing 3 or more is dropped. Counts of interpolated and dropped recordings per group are reported. |
+| 28 Nov 2026 | From PC1 checkpoint 01: stage 1 TUSZ lists exclude every T2 / T3 test patient (train 542 / dev 47 / eval 43). Nigeria = the 220 people with a signal file (128 / 92), first session; T4 = 317 (179 / 138). |
+| 28 Nov 2026 | Cleaning: diagnosis windows peak-to-peak limit 300 µV (stage 1: 1,000 µV); flat 0.5 µV; an electrode flat for a whole recording counts as missing (1-2 interpolated, 3+ dropped); photic-stimulation windows removed where a photic channel exists (+/- 10 s); no start skip, no notch, no muscle rejection. |
+| 28 Nov 2026 | TUEG Y seizure removal in phase 2: the stage 1 detector runs on the raw TUEG Y recordings on PC1 and passes intervals to `seizure_cut.py --intervals`. |
 
 ## Open (to decide before training)
 

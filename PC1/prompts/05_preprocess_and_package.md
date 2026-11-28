@@ -1,7 +1,7 @@
-# PC1 / 04: preprocessing and the data package for the shared Drive
+# PC1 / 05: preprocessing and the data package for the shared Drive
 
 Phase: 1
-Depends on: `PC1/checkpoints/03_split_files.md`
+Depends on: `PC1/checkpoints/04_split_files.md`
 Writes code to: NeuroState_V2 only if a bug fix is needed (own files only)
 
 ## Goal
@@ -11,12 +11,12 @@ Build the full data package (19 and 10 channels), cut the timed seizures, write 
 ## Steps
 
 1. Pull both repos; record the NeuroState_V2 commit.
-2. Run `package.py` on every group except `tueg_y` seizure removal (TUEG has no seizure times: that happens after stage 1, in phase 2). Settings decided 28 Nov (`shared/DECISIONS.md`): 5 clean minutes per patient; interpolate 1-2 missing electrodes, drop recordings missing 3 or more. Use 10 processes; keep the PC awake.
+2. Run `package.py` on every group except `tueg_y` seizure removal (TUEG has no seizure times: that happens after stage 1, in phase 2). Settings decided 28 Nov (`shared/DECISIONS.md`): 5 clean minutes per patient; 300 µV peak-to-peak for diagnosis windows, 1,000 µV for stage 1; photic-stimulation windows removed; missing or whole-recording-flat electrodes interpolated if 1-2, recording dropped if 3 or more. Use 10 processes; keep the PC awake.
 3. Cut timed seizures +/- 60 s for TUEP (16 patients) and TUSZ Y (104 patients) with `seizure_cut.py`.
 4. Build the stage 1 windows (`seizure/`) for TUSZ train / dev / eval.
 5. **Checks** (aggregate, in the checkpoint):
    - patients and windows per group; minutes per patient (min / median / max): every patient should have the same minutes unless the recording is shorter;
-   - windows and minutes removed by the amplitude rule and by the seizure cut, per group;
+   - windows and minutes removed by the amplitude rule, by the photic rule and by the seizure cut, per group (the photic numbers matter: TUAB normals almost always have a photic channel);
    - recordings with interpolated electrodes and recordings dropped (too short, 3+ missing electrodes), per group; patients with fewer than 5 clean minutes, per group;
    - seizure windows / background windows in TUSZ train, dev, eval;
    - total package size.

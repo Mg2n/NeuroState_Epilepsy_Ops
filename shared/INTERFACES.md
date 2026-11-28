@@ -39,6 +39,8 @@ NS_DATA/
 ```
 
 - Confirmed 28 Nov (from PC1 checkpoint 00): signals stored in **microvolts** (float16 can't hold volts); `labels.csv` = `pid, group, label` for the diagnosis patients only (stage 1 seizure patients are in `meta.csv`, the `tusz_*` splits and `seizure/`); Nigeria and Guinea-Bissau have `windows10/` only; `seizure/<pid>.npz` `y` is int8; split files that list only patients have one column `pid`, while `run_*_extra.csv` and `*_val.csv` also carry `label`.
+- The 10-channel copy is re-referenced to the average of its own 10 channels (matches Nigeria / Guinea-Bissau).
+- Stage 1 `seizure/`: every window of each TUSZ recording (no minute cap), 1,000 µV limit, `y = 1` if at least half the window is seizure, partially overlapping windows dropped; `start_s` restarts at 0 per recording (also in `windows19/`).
 - T1 folds: `StratifiedGroupKFold(5, shuffle=True, random_state=100*r)`; validation: stratified 15% of the training patients with `random_state=100*r+f`.
 - `label` values: `epilepsy`, `no_epilepsy`, `normal_eeg`. `group` values: `tuep_epi`, `tuep_ctrl`, `tueg_y`, `tusz_y`, `tuab_train`, `tuab_eval`, `tusz_seiz`, `nigeria`, `guinea_bissau`.
 - Channel order (19): `FP1 FP2 F7 F3 FZ F4 F8 T3 C3 CZ C4 T4 T5 P3 PZ P4 T6 O1 O2`. Channel order (10): `F7 F3 F4 F8 T3 T4 T5 T6 O1 O2`.
