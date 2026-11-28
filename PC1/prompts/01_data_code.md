@@ -17,7 +17,7 @@ Write and test the code that turns the raw TUH files into the data package of `s
    - the TUAB normal manifest in `Claude_Workspace\inventory` (train / eval split);
    - TUSZ `.csv_bi` seizure times;
    - Nigeria and Guinea-Bissau metadata.
-   Rules: each patient once; a patient in an epilepsy group is never `normal_eeg`; flag (don't resolve) label conflicts in a separate local file `label_conflicts.csv`.
+   Rules: each patient once; a patient in an epilepsy group is never `normal_eeg`; free text alone is never a label; every label conflict goes in a local file `label_conflicts.csv` and is **excluded** from `labels.csv` (decided 28 Nov, `shared/DECISIONS.md`), with the count per group printed.
    Age, sex and year come from the EDF headers and folder names; montage from the folder; original sampling rate from the header.
 3. **`splits.py`**: writes every file in `splits/` (`shared/INTERFACES.md`):
    - T1: `StratifiedGroupKFold(5)` over TUEP patients, `shuffle=True`, `random_state=100*repeat` for repeats 0, 1, 2 (as in `fake_data.py`). Each test fold = 20 epilepsy + 20 controls. Validation: 15% of the training patients, stratified, seed `100*repeat+fold`.
@@ -31,8 +31,8 @@ Write and test the code that turns the raw TUH files into the data package of `s
    - average reference, resample to 128 Hz, 4-s windows (19 x 512), no overlap;
    - two bands from the same cleaned signal, as in `experiments/prep.py`: `x` (1-40 Hz, deep models) and `x_ms` (2-20 Hz, microstates);
    - drop recordings under 1 minute; drop windows with extreme amplitude (threshold as a parameter, default from the 24 Nov cleaning code);
-   - keep the first N clean minutes per patient, from the start of each session (`--minutes`, no default: it must be given);
-   - files missing an electrode: `--missing drop|interpolate`, no default;
+   - keep the first 5 clean minutes per patient (`--minutes 5`, decided 28 Nov), from the start of each session; patients with fewer keep what they have;
+   - files missing electrodes: interpolate 1-2 missing electrodes (spherical spline, `mne` `interpolate_bads`, on the cleaned signal before windowing), drop the recording if 3 or more are missing (`shared/DECISIONS.md`, 28 Nov); make the limit a setting `--max-missing 2`;
    - a 10-channel version (`F7 F3 F4 F8 T3 T4 T5 T6 O1 O2`) from the same cleaned signal;
    - store float16; write `start_s` per window.
    - A CSV reader for Nigeria / Guinea-Bissau (14 channels to the 10 shared ones, resampled to 128 Hz).

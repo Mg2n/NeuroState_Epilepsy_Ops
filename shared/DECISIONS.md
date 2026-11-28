@@ -17,14 +17,14 @@ Do not reopen these without the whole team agreeing. New decisions are added by 
 | 28 Nov 2026 | Model code lives in NeuroState_V2 (`experiments/epilepsy/`); this repo holds prompts, CLAUDE.md files, checkpoints and status only. |
 | 28 Nov 2026 | Data package format choices made in `fake_data.py` (PC1 checkpoint 00) are accepted as the interface: microvolts, `labels.csv` for diagnosis patients only, `windows10/` only for the external sets, int8 seizure labels, T1 folds with `random_state=100*r`. Details in `shared/INTERFACES.md`. |
 | 28 Nov 2026 | Reference environment: Python 3.14.0, PyTorch 2.14.1+cu130, from `requirements_reference.txt` at NeuroState_V2 `8c6824e`. Model extras (braindecode, foundation-model code) go in PC2's `requirements_models.txt`, installed on every PC on top. |
+| 28 Nov 2026 | **Label conflicts:** any patient whose labels disagree between sources is excluded from all training, validation, pretraining and tests. This covers the two known conflicts (1 TUEP control marked Epilepsy = Y in a metadata sheet; 1 normal-EEG patient whose free text mentions epilepsy) and any further conflict PC1 finds. Free text alone is never used as a label. The number excluded per group is reported. |
+| 28 Nov 2026 | **Clean minutes per patient: 5.** Patients with fewer clean minutes keep what they have; the number of such patients per group is reported. |
+| 28 Nov 2026 | **Missing electrodes:** a recording missing 1 or 2 of the 19 standard electrodes gets them interpolated (spherical spline, MNE `interpolate_bads`, on the cleaned signal before windowing); a recording missing 3 or more is dropped. Counts of interpolated and dropped recordings per group are reported. |
 
 ## Open (to decide before training)
 
 | Item | Who decides |
 |---|---|
-| The two flagged label conflicts: 1 TUEP control marked Epilepsy = Y in a metadata sheet; 1 normal-EEG patient whose free text mentions epilepsy | Team, from PC1's summary (prompt PC1/02) |
-| Drop or interpolate files missing one of the 19 electrodes | Team, before preprocessing (prompt PC1/03) |
-| Clean minutes per patient (plan example: 5) | Team, before preprocessing |
 | Training defaults not in the plan: head-only fine-tuning epochs (default 5), batch 64, threshold rule for T2 / T3 (90% specificity on T1 validation patients) | Team, in the preregistration (before phase 2) |
 | LaBraM or CBraMod | Team, from PC2's report (prompt PC2/02), before any test result |
 | Every user of PC2-PC4 signed the TUH data-use agreement; the Drive folder `NeuroState_Transfer` created and shared with exactly those accounts | Team, before PC1 uploads the package |

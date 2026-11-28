@@ -13,9 +13,14 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 
 **Code:** NeuroState_V2, branch `claude/zealous-hawking-8ht0u0`. Setup and benchmark commit: `8c6824e`. The commit for each comparison is fixed here before phase 2.
 
-**Team decisions needed soon** (see `shared/DECISIONS.md`, *Open*): data-use agreement for PC2-PC4; the two label conflicts (after PC1/02); clean minutes per patient and missing electrodes (before PC1/04); training defaults and preregistration (before phase 2); LaBraM or CBraMod (after PC2/02).
+**Team decisions still open** (see `shared/DECISIONS.md`, *Open*): data-use agreement and Drive sharing for PC2-PC4 (before PC1 uploads); training defaults and preregistration (before phase 2); LaBraM or CBraMod (after PC2/02).
+
+**PC1/03 is released only after the director reviews PC1 checkpoint 02** (a line here will say so).
 
 ## Log
+
+### 28 Nov 2026, team decisions
+- Decided (director's recommendations): exclude every patient with conflicting labels; 5 clean minutes per patient; interpolate 1-2 missing electrodes, drop recordings missing 3+. Recorded in `shared/DECISIONS.md`; PC1 prompts 01-04 updated to use them.
 
 ### 28 Nov 2026, Drive details
 - `NeuroState_Transfer` is owned by Nawaf (5 TB) and shared by name (Restricted). Uploads count against the uploader: PC1's account has 400 GB, enough. `shared/TRANSFER.md` now has a *Who does what* table (Claude Code vs the person at the PC) and a storage check before every upload; PC1/04 updated.
