@@ -1,12 +1,12 @@
-# PC5: RTX 4070 Ti SUPER, the foundation model and GPU units
+# PC5: RTX 4070 SUPER, the foundation model and GPU units
 
 Read the root `CLAUDE.md` and everything in `shared/` first. This file adds what is specific to PC5.
 
 ## The machine
 
-- RTX 4070 Ti SUPER (16 GB; a plain 4070 Ti has 12 GB: confirmed in 00). About as fast as an RTX 5070 (estimate; measured in 00). CPU, RAM and disk: recorded in checkpoint 00. Windows (assumed; confirm in 00).
+- RTX 4070 SUPER (12 GB; confirmed in 00). About as fast as an RTX 5070 (estimate; measured in 00). CPU, RAM and disk: recorded in checkpoint 00. Windows (assumed; confirm in 00).
 - Joined on 29 Nov 2026. No raw TUH files: PC5 works on the data package from the shared Drive, and on the fake package until then.
-- The largest GPU memory of the five PCs if it is the 16 GB version: the natural home for the foundation model.
+- 12 GB, like the two RTX 5070s: enough for the foundation model.
 
 ## Paths (set in prompt 00, then fixed)
 

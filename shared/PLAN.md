@@ -73,9 +73,9 @@ Secondary analysis, no retraining: the same models scored on the first 1, 2, 5, 
 | PC2 | RTX 5070, 12 GB | ~1.0 | Model code; GPU units incl. the foundation model; stage 1 foundation-model seeds 1-2 |
 | PC3 | RTX 3070, 8 GB | ~0.6 (to measure) | Scoring and job runner; GPU units (small models if the foundation model doesn't fit in 8 GB) |
 | PC4 | RTX 2060, 6 GB (or 12) | ~0.3 (to measure) | Level 0 (CPU), shortcut checks, merging, statistics; stage 1 seeds 1-4 of the small deep models |
-| PC5 | RTX 4070 Ti SUPER, 16 GB (to confirm) | ~1.0-1.1 (to measure) | Foundation-model wrappers and report; GPU units incl. the foundation model; stage 1 foundation-model seeds 3-4 |
+| PC5 | RTX 4070 SUPER, 12 GB | ~1.0 (to measure) | Foundation-model wrappers and report; GPU units incl. the foundation model; stage 1 foundation-model seeds 3-4 |
 
-Together about 3.6-3.9 RTX 5070s (2.7-2.9 before PC5).
+Together about 3.5-3.8 RTX 5070s (2.7-2.9 before PC5).
 
 ## Phases (who does what)
 

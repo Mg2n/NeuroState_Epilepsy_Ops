@@ -6,7 +6,7 @@ Writes code to: nothing
 
 ## Goal
 
-Make PC5 (RTX 4070 Ti SUPER) run the same code in the same environment as PC1, and measure its speed with the shared benchmark.
+Make PC5 (RTX 4070 SUPER, 12 GB) run the same code in the same environment as PC1, and measure its speed with the shared benchmark.
 
 ## Steps
 
@@ -16,7 +16,7 @@ Make PC5 (RTX 4070 Ti SUPER) run the same code in the same environment as PC1, a
 4. **Environment:** create `%NS_WORKSPACE%\venv` with the same Python version as PC1 and install `experiments/epilepsy/requirements_reference.txt`. PyTorch must be the CUDA build from the PyTorch site matching PC1's (`torch.version.cuda` as in PC1's checkpoint), not the default CPU build. PC1 uses Python 3.14.0 with PyTorch 2.14.1+cu130 (CUDA 13.0) and driver 610.88: the driver must be new enough for CUDA 13.0. Update it if PyTorch reports it is too old (ask the user first). If `experiments/epilepsy/requirements_models.txt` or `requirements_foundation.txt` exist by the time you run this, install them too. `eeglabio` is not needed.
 5. **Environment variables:** set `NS_WORKSPACE`, `NS_CODE`, `NS_DATA`, `NS_RESULTS`, `NS_CKPT` (values in `PC5/CLAUDE.md`) for the user and create the folders. Ask before setting anything system-wide.
 6. **Version check:** run `python experiments/epilepsy/check_gpu.py`. Record its output, the driver version, CPU model and cores, RAM, free disk space, Windows version.
-   - **Report the GPU model and memory exactly** (`nvidia-smi`): an RTX 4070 Ti SUPER has 16 GB, a plain 4070 Ti 12 GB. Both run the foundation model.
+   - **Report the GPU model and memory exactly** (`nvidia-smi`): expected RTX 4070 SUPER, 12 GB.
 7. **Benchmark:** run `python -m experiments.epilepsy.bench_gpu --device cuda` (full, not `--quick`). Compare with PC1's numbers: speed ratio = PC5 training windows/s at batch 128 divided by PC1's.
 8. **Fake package:** run `python -m experiments.epilepsy.fake_data --out %NS_WORKSPACE%\epilepsy\fake_data --seed 0` and `pytest experiments/epilepsy/tests -q`. All tests must pass.
 9. **Transfer tools** (`shared/TRANSFER.md`): ask the user whether 7-Zip and Google Drive for desktop are installed and whether the `NeuroState_Transfer` folder has been shared with their Google account. If it has, set `NS_TRANSFER` to `%NS_WORKSPACE%\transfer` and ask the user to sync only that folder there. If not yet, note it in the checkpoint: it is needed before the data package arrives, not now. Don't install system software yourself.

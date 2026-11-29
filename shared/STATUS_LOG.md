@@ -21,8 +21,8 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 ## Log
 
 ### 29 Nov 2026, PC5 joins
-- PC5 (RTX 4070 Ti SUPER, memory to confirm) added: folder, `CLAUDE.md`, prompts 00 (setup) and 01 (foundation-model wrappers, bf16 check, LaBraM vs CBraMod report, moved from PC2/02).
-- New split (`shared/PLAN.md`): screening folds 0-1 PC2, 2-3 PC5, 4 PC3, PC1 free for stage 1 and the TUEG seizure cut; stage 1 FM seeds 1-2 PC2, 3-4 PC5, small-model seeds 1-4 PC4; confirmation about 17 / 22 / 12 / 24 units for PC1 / PC2 / PC3 / PC5 plus the pool. Together about 3.6-3.9 RTX 5070s.
+- PC5 (RTX 4070 SUPER, 12 GB; corrected from "Ti SUPER" the same day) added: folder, `CLAUDE.md`, prompts 00 (setup) and 01 (foundation-model wrappers, bf16 check, LaBraM vs CBraMod report, moved from PC2/02).
+- New split (`shared/PLAN.md`): screening folds 0-1 PC2, 2-3 PC5, 4 PC3, PC1 free for stage 1 and the TUEG seizure cut; stage 1 FM seeds 1-2 PC2, 3-4 PC5, small-model seeds 1-4 PC4; confirmation about 17 / 22 / 12 / 24 units for PC1 / PC2 / PC3 / PC5 plus the pool. Together about 3.5-3.8 RTX 5070s.
 
 ### 29 Nov 2026, PC1's faster-split proposal
 - Points 1-7 accepted with conditions (`shared/DECISIONS.md`); rule 11 reworded (unit = fold, repeat, seed, all compared versions; a claimed unit belongs to one PC for all levels); new rule 14a (no confirmation scores until every level is done); bf16 for the foundation model after PC2/02's check; memory-mapped loading; shared pool with claims. 3 seeds for the foundation model: not now.
