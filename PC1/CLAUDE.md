@@ -16,7 +16,7 @@ Read the root `CLAUDE.md` and everything in `shared/` first. This file adds what
 | `NS_DATA` | `G:\NeuroState\Claude_Workspace\epilepsy\data` |
 | `NS_RESULTS` | `G:\NeuroState\Claude_Workspace\epilepsy\results` |
 | `NS_CKPT` | `G:\NeuroState\Claude_Workspace\epilepsy\checkpoints` |
-| `NS_TRANSFER` | `G:\NeuroState\Claude_Workspace\transfer` (Google Drive for desktop sync of `NeuroState_Transfer`) |
+| `NS_TRANSFER` | `H:\My Drive\NeuroState_Transfer` (Google Drive for desktop, streaming mode; decided 29 Nov). Besides the workspace, the only place you may write, and only encrypted archives |
 | This repo | `G:\NeuroState\Claude_Workspace\ops\NeuroState_Epilepsy_Ops` |
 | Python | `G:\NeuroState\Claude_Workspace\venvs\eeg_report` (Python 3.14, PyTorch 2.14.1 for CUDA 13.0): the reference environment |
 
