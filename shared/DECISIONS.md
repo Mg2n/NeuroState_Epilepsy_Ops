@@ -34,6 +34,7 @@ Do not reopen these without the whole team agreeing. New decisions are added by 
 | 29 Nov 2026 | 3 seeds instead of 5 for the foundation model in confirmation: **not adopted now.** Revisit only if the timing test shows the confirmation can't finish in about 1 week with 5 seeds; any change is decided on time alone, before the confirmation round and before any screening score is seen by the team. |
 | 29 Nov 2026 | **PC5 joins** (RTX 4070 SUPER, 12 GB). It takes the foundation-model wrappers and report (moved from PC2), screening folds 2-3, stage 1 foundation-model seeds 3-4, and the largest share of confirmation units. New split below (`shared/PLAN.md`). |
 | 29 Nov 2026 | From PC4 checkpoint 00 (RTX 2060 6 GB, 15.8 GB RAM, workspace on a hard disk with 21.6 GB free; speed 0.53 of PC1): (1) PC1 uploads the package as **two archive sets**, `package_core` (labels, meta, splits, `windows19/`, `windows10/`) and `package_stage1` (`seizure/`); PC4 downloads only `package_core`. PC4 frees space so D: has at least 60 GB free before the package arrives; a hard disk is acceptable for PC4's CPU work. (2) **Stage 1 seeds 1-4 of the small deep models move from PC4 to PC3.** (3) PC4 gets no fixed confirmation units; it may take small-model units from the shared pool at the end if it is free. |
+| 29 Nov 2026 | **TUH authorization recorded.** Email "NEDC TUH EEG: authorized users" from Joseph Picone (NEDC), shown to the director as a screenshot on 29 Nov 2026 (the original stays in the team's mailbox). Authorized team members: **Mohammed Alqarni, Nawaf Alghamdi, Abdulrahman Sunni, Maan Alghamdi, Mohammed Alasad**. They may use, process and analyse the data for this AI project (preprocessing, model development, training, validation, testing, evaluation); share the data and documentation **among themselves only**; use secure cloud storage restricted to them; and must permanently delete all copies from every computer, storage device, server and backup at project end. This satisfies the agreement condition for the package upload and the raw upload (PC1/06 step 8, PC1/07). Our stricter rule stays: no data in any git repo. |
 
 ## Open (to decide before training)
 
@@ -41,7 +42,6 @@ Do not reopen these without the whole team agreeing. New decisions are added by 
 |---|---|
 | Training defaults not in the plan: head-only fine-tuning epochs (default 5), batch 64, threshold rule for T2 / T3 (90% specificity on T1 validation patients) | Team, in the preregistration (before phase 2) |
 | LaBraM or CBraMod | Team, from PC5's report (prompt PC5/01), before any test result |
-| Every user of PC2-PC5 signed the TUH data-use agreement (list of signers by first name and PC); `NeuroState_Transfer` (owned by the PC1 user) shared with exactly their accounts | Team, before PC1 uploads the package |
-| TUH's OK for sharing raw files within the group: date and form (e.g. email of <date>) | Team, before PC1/07 |
+| Which authorized member uses which PC (PC1-PC5); `NeuroState_Transfer` shared with exactly the authorized members' accounts | Team; PC1 confirms the sharing in its checkpoint before uploading |
 | Clean minutes per patient M | Director, from PC1 checkpoint 05 (by the rule above) |
 | Preregistration written and dated | Team, before phase 2 |

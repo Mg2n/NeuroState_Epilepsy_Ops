@@ -1,7 +1,7 @@
 # PC1 / 07: upload the raw recordings the study uses (encrypted)
 
 Phase: 1
-Depends on: `PC1/checkpoints/06_preprocess_and_package.md` (the package is uploaded first); `shared/DECISIONS.md` records **TUH's OK for sharing raw files within the group, with its date and form** (if it says *to be recorded*, stop)
+Depends on: `PC1/checkpoints/06_preprocess_and_package.md` (the package is uploaded first); `shared/DECISIONS.md` records TUH's authorization for sharing within the team (recorded 29 Nov)
 Writes code to: nothing (a local list of files to pack is fine, kept outside git)
 
 ## Goal
@@ -23,7 +23,7 @@ Only patients in the locked tables (excluded conflict patients are left out), on
 
 ## Steps
 
-1. Pull both repos. Check that `shared/DECISIONS.md` records TUH's OK.
+1. Pull both repos. Check that `shared/DECISIONS.md` records TUH's authorization and that the Drive folder is shared with exactly the five authorized members.
 2. Build the file list per dataset from the locked `labels.csv` / `meta.csv` / split files (check `LOCK.sha256`), and its size. Check free space: local disk for the archives, and PC1's Drive storage (2 TB) at least 1.2 x the total.
 3. For each dataset in the order above: print the 7-Zip command for the user (`-t7z -mhe=on -mx=1 -v2g -p`, file list as input, output `%NS_TRANSFER%\raw\<dataset>\raw_<dataset>_<date>.7z`); **the user runs it and types the password**; compute the SHA-256 of every part; wait until Drive shows the upload finished. One dataset per session is fine: if the run stops part-way, the checkpoint says which datasets are done (status PARTIAL), and the next run continues.
 4. Before packing each dataset, write `RAW_MANIFEST.sha256` (SHA-256 and relative path of every raw file in it) and pack it **inside** that dataset's archive. Its paths contain patient codes, so it never goes in git: record only its own SHA-256 in the checkpoint.

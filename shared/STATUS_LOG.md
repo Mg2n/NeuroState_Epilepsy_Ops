@@ -20,6 +20,9 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 
 ## Log
 
+### 29 Nov 2026, TUH authorization
+- NEDC email "NEDC TUH EEG: authorized users" (Joseph Picone) recorded in `shared/DECISIONS.md`: authorized members Mohammed Alqarni, Nawaf Alghamdi, Abdulrahman Sunni, Maan Alghamdi, Mohammed Alasad; sharing among them and restricted secure cloud storage allowed; deletion of all copies at project end. Rule 6 updated (6a citation, 6b deletion). PC1/06 upload and PC1/07 raw upload no longer wait for an agreement decision, only for the Drive folder being shared with exactly these five accounts.
+
 ### 29 Nov 2026, after PC4 checkpoint 00
 - PC4 00 DONE: RTX 2060 6 GB, i7-10700, 15.8 GB RAM, same Python / PyTorch / driver as PC1, all 51 packages identical, 10 tests pass. Speed 0.53 of PC1 (training), not 0.3. Workspace on a hard disk with 21.6 GB free.
 - Answers: the package goes up as two archive sets (`package_core`, `package_stage1`); PC4 takes only the core and frees space to at least 60 GB on D:; small-model stage 1 seeds 1-4 move to PC3; PC4 gets no fixed confirmation units, only pool units at the end if free. PC1/06, PLAN, TRANSFER, PC3 and PC4 CLAUDE.md updated.

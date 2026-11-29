@@ -10,7 +10,9 @@ These override every prompt. If a prompt asks for something that breaks a rule, 
 4. **No per-patient values, no clinical free text, no medication lists per person** in anything committed.
 5. **Transfers only through the private team Drive folder, encrypted, as `shared/TRANSFER.md` says.** The prepared data package, stage 1 checkpoints and per-patient predictions move only as password-protected 7-Zip archives in `NeuroState_Transfer`, shared by name with people who signed the TUH data-use agreement. Never raw EDF files, never unencrypted files, never email or other drives. No cloud computing on TUH data (no Colab, Kaggle, RunPod, cloud GPUs).
 5a. **Claude Code never sees the archive password.** The user types it into the 7-Zip command; Claude Code prints the command and checks the result.
-6. Only people who signed the TUH data-use agreement may use the data or a machine that holds it.
+6. Only the five team members authorized by NEDC (Mohammed Alqarni, Nawaf Alghamdi, Abdulrahman Sunni, Maan Alghamdi, Mohammed Alasad; `shared/DECISIONS.md`, 29 Nov) may use the data or a machine that holds it, and data may be shared only among them.
+6a. Cite the TUH corpus as its documentation asks, in every report or paper.
+6b. At project end, every copy of the TUH data and anything derived from it (package, archives, predictions with patient codes, local tables) is permanently deleted from every PC, drive, Drive folder and backup. The director releases a final clean-up prompt for each PC.
 
 ## Privacy check before every commit
 

@@ -2,13 +2,13 @@
 
 The PCs are in different places. Everything that is not text (the data package, stage 1 checkpoints, per-patient predictions) moves through **one private Google Drive folder**, as **encrypted archives only**. The repo stays text only.
 
-Team decision, 28 Nov 2026 (replaces the SSD plan). Recommended: confirm with the TUH data team (help@nedcdata.org) that sharing preprocessed data among registered team members this way is fine.
+Team decision, 28 Nov 2026 (replaces the SSD plan). **Confirmed by NEDC on 29 Nov 2026** (`shared/DECISIONS.md`): sharing among the five authorized members and secure cloud storage restricted to them are allowed.
 
 ## The folder
 
 - One Google Drive folder, `NeuroState_Transfer`, **owned by the PC1 user** in their own 2 TB Drive (decided 29 Nov: PC1 uploads almost everything, and uploads count against the uploader).
 - In the share settings, turn **off** "Editors can change permissions and share".
-- Shared **by name** only with the Google accounts of people who signed the TUH data-use agreement (the list of signers is kept by the team, by first name, in `shared/DECISIONS.md`; email addresses never go in the repo): **Editor** for PC1-PC3 and PC5 (they upload), Editor or Viewer for PC4. General access: **Restricted**. Never "anyone with the link".
+- Shared **by name** only with the Google accounts of the five members authorized by NEDC (names in `shared/DECISIONS.md`; email addresses never go in the repo): **Editor** for PC1-PC3 and PC5 (they upload), Editor or Viewer for PC4. General access: **Restricted**. Never "anyone with the link".
 - **Storage counts against the uploader's account**, not the folder owner's: a file uploaded by PC1 uses PC1's Drive storage. PC1's account has 2 TB (29 Nov), enough for the package, the stage 1 checkpoints, the predictions and the raw archives (about 310 GB). Downloading uses no storage, so PC2-PC5 can use free accounts as long as they upload only small files (predictions, a few MB). Before every upload, check that the uploader's free Drive storage is at least 1.2 x the archive size.
 - Subfolders:
   ```
@@ -69,4 +69,4 @@ Names: `package_core_<date>.7z` and `package_stage1_<date>.7z` (the package in t
 ## Cleanup
 
 - After every receiving PC has verified an archive (all their checkpoints say so), the sender deletes it from Drive. Local copies stay.
-- At the end of the study, the folder owner deletes `NeuroState_Transfer` entirely.
+- At the end of the study, the folder owner deletes `NeuroState_Transfer` entirely (and empties the Drive trash), as NEDC requires.
