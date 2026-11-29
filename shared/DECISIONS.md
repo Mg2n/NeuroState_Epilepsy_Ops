@@ -39,7 +39,7 @@ Do not reopen these without the whole team agreeing. New decisions are added by 
 |---|---|
 | Training defaults not in the plan: head-only fine-tuning epochs (default 5), batch 64, threshold rule for T2 / T3 (90% specificity on T1 validation patients) | Team, in the preregistration (before phase 2) |
 | LaBraM or CBraMod | Team, from PC2's report (prompt PC2/02), before any test result |
-| Every user of PC2-PC4 signed the TUH data-use agreement; the Drive folder `NeuroState_Transfer` created and shared with exactly those accounts | Team, before PC1 uploads the package |
+| Every user of PC2-PC4 signed the TUH data-use agreement (list of signers by first name and PC); `NeuroState_Transfer` (owned by the PC1 user) shared with exactly their accounts | Team, before PC1 uploads the package |
 | TUH's OK for sharing raw files within the group: date and form (e.g. email of <date>) | Team, before PC1/07 |
 | Clean minutes per patient M | Director, from PC1 checkpoint 05 (by the rule above) |
 | Preregistration written and dated | Team, before phase 2 |
