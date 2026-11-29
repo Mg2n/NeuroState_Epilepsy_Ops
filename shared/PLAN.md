@@ -85,7 +85,7 @@ Together about 3.5-3.8 RTX 5070s (2.7-2.9 before PC5).
 | 1. Prepare | Cleaning + minutes (M); package; **encrypted upload** | Download; timing test | Download; timing test (foundation model on 8 GB) | Download; side-variable model, dataset detector, Level 0 run A | Download; timing test (foundation model first) |
 | 2. Stage 1 + screening run A | Stage 1 seed 0, every deep model; score once on TUSZ eval; detector over TUEG Y; seizure cut | Screening folds 0-1, run A; stage 1 FM seeds 1-2 | Screening fold 4, run A | Stage 1 seeds 1-4 of the small deep models; Level 0 runs B, C once TUEG Y is cleaned | Screening folds 2-3, run A; stage 1 FM seeds 3-4 |
 | 3. Screening runs B, C | Helps where behind (whole folds) | Folds 0-1, runs B, C | Fold 4, runs B, C | Merge; best setting per level on validation data, level by level | Folds 2-3, runs B, C |
-| 4. Confirmation (75 units, level by level) | ~17 units | ~22 units | ~12 units | Level 0 confirmation, late fusion, rolling merge (completeness only) | ~24 units |
+| 4. Confirmation (75 units, level by level) | ~17 units | ~23 units | ~12 units | Level 0 confirmation, late fusion, rolling merge (completeness only) | ~23 units |
 | 5. Final tests | 10-channel copies | 10-channel copies | Helps if behind | T2, T3, T4 once; statistics, tables, figures | 10-channel copies |
 
 Screening uses one repeat (r0), 5 folds, seed 0; a screening fold keeps all its versions on one PC. If the foundation model doesn't fit on PC3, fold 4 moves whole to PC1. Confirmation shares are fixed after the timing tests (by measured speed, longest units first); the last 8-10 units go in the shared pool. A unit = one fold of one repeat with one seed (rule 11).

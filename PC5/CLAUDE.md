@@ -31,7 +31,7 @@ Write the chosen paths into checkpoint 00. Later prompts use them.
 | 1 | Timing test on real data, foundation model first |
 | 2 | Screening folds 2-3, run A; stage 1 foundation-model seeds 3-4 |
 | 3 | Screening folds 2-3, runs B and C |
-| 4 | Its confirmation units (about 24 of 75, the largest share), then the shared pool |
+| 4 | Its confirmation units (about 23 of 75), then the shared pool |
 | 5 | 10-channel copies of the final models |
 
 ## Task folders

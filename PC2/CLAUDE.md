@@ -30,7 +30,7 @@ Write the chosen paths into checkpoint 00. Later prompts use them.
 | 1 | Timing test on real data, including the foundation model |
 | 2 | Screening folds 0-1, run A (scratch first, pretrained arms as checkpoints arrive); stage 1 foundation-model seeds 1-2 |
 | 3 | Screening folds 0-1, runs B and C |
-| 4 | Its confirmation units (about 22 of 75), then the shared pool |
+| 4 | Its confirmation units (about 23 of 75), then the shared pool |
 | 5 | 10-channel copies of the final models |
 
 ## Task folders
