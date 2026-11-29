@@ -9,7 +9,7 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 | PC1 | 00-04 (DONE), 05, 06, 07 | `05_cleaning_and_minutes` | nothing for 05; 06 waits for M and the signer list; 07 waits for 06 and TUH's OK |
 | PC2 | 00, 01 | `00_setup` | nothing |
 | PC3 | 00, 01 | `00_setup` | nothing |
-| PC4 | 00, 01, 02 | `00_setup` | nothing (02 also waits for PC3 checkpoint 01) |
+| PC4 | 00 (DONE), 01, 02 | `01_level0_and_checks` | nothing (02 also waits for PC3 checkpoint 01); free disk space before the package |
 | PC5 | 00, 01 | `00_setup` | nothing (joined 29 Nov) |
 
 **Code:** NeuroState_V2, branch `claude/zealous-hawking-8ht0u0`. Setup and benchmark commit: `8c6824e`. The commit for each comparison is fixed here before phase 2.
@@ -19,6 +19,11 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 **PC1/04 released 28 Nov and DONE.** Splits locked: `LOCK.sha256` `576f9795...`.
 
 ## Log
+
+### 29 Nov 2026, after PC4 checkpoint 00
+- PC4 00 DONE: RTX 2060 6 GB, i7-10700, 15.8 GB RAM, same Python / PyTorch / driver as PC1, all 51 packages identical, 10 tests pass. Speed 0.53 of PC1 (training), not 0.3. Workspace on a hard disk with 21.6 GB free.
+- Answers: the package goes up as two archive sets (`package_core`, `package_stage1`); PC4 takes only the core and frees space to at least 60 GB on D:; small-model stage 1 seeds 1-4 move to PC3; PC4 gets no fixed confirmation units, only pool units at the end if free. PC1/06, PLAN, TRANSFER, PC3 and PC4 CLAUDE.md updated.
+- PC2, PC3 and PC5 have not started yet.
 
 ### 29 Nov 2026, PC5 joins
 - PC5 (RTX 4070 SUPER, 12 GB; corrected from "Ti SUPER" the same day) added: folder, `CLAUDE.md`, prompts 00 (setup) and 01 (foundation-model wrappers, bf16 check, LaBraM vs CBraMod report, moved from PC2/02).

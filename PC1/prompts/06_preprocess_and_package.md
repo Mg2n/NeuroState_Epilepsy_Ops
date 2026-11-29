@@ -25,7 +25,7 @@ Build the full data package (19 and 10 channels), cut the timed seizures, write 
 8. **Upload** (follow `shared/TRANSFER.md` exactly), only if `shared/DECISIONS.md` confirms that every user of PC2-PC5 signed the TUH data-use agreement and that `NeuroState_Transfer` is shared with exactly those accounts:
    - Check that 7-Zip and Google Drive for desktop are installed and that `NS_TRANSFER` (`G:\NeuroState\Claude_Workspace\transfer`) is the synced `NeuroState_Transfer` folder. If not, ask the user to set them up (don't install system software yourself).
    - Check space: local free space for the archive, and the uploader's free Drive storage (the user reads it from drive.google.com; PC1's account has 2 TB) at least 1.2 x the archive size.
-   - Write the archive into `%NS_TRANSFER%\package\` so Drive uploads it by itself.
+   - Write **two archive sets** into `%NS_TRANSFER%\package\` so Drive uploads them by itself: `package_core_<date>.7z` (labels, meta, splits, `windows19/`, `windows10/`, `PACKAGE_INFO.json`, `MANIFEST.sha256`) and `package_stage1_<date>.7z` (`seizure/`). PC4 downloads only the core set (decided 29 Nov).
    - Print the 7-Zip command for the user; **the user runs it and types the password**. Never ask for the password.
    - SHA-256 of every archive part into the checkpoint; wait until Drive shows the upload finished.
    If the agreement or the folder sharing is not confirmed, stop after step 7 and say so.

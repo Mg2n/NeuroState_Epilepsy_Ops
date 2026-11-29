@@ -50,7 +50,7 @@ Other cloud uses stay forbidden: no Colab, Kaggle, RunPod or cloud GPUs for TUH 
 3. Claude Code computes the SHA-256 of every part (`.7z.001`, `.7z.002`, ...) and writes them into the checkpoint under *Transferred*.
 4. Wait until Google Drive for desktop shows the upload finished. Record that in the checkpoint.
 
-Names: `package_v<k>_<date>.7z`, `s1_<model>_s<seed>_<date>.7z`, `pred_<PC>_<round>_<date>.7z`, `raw_<dataset>_<date>.7z`.
+Names: `package_core_<date>.7z` and `package_stage1_<date>.7z` (the package in two sets; PC4 needs only the core),  `s1_<model>_s<seed>_<date>.7z`, `pred_<PC>_<round>_<date>.7z`, `raw_<dataset>_<date>.7z`.
 
 ## Unpacking (receiver)
 

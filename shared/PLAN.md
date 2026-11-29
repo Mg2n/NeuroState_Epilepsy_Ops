@@ -71,8 +71,8 @@ Secondary analysis, no retraining: the same models scored on the first 1, 2, 5, 
 |---|---|---|---|
 | PC1 (data PC, holds the TUH drive) | RTX 5070, 12 GB; i5-14400F, 32 GB RAM | 1.0 | Labels, splits, package, seizure removal, stage 1 seed 0 for every deep model, then GPU units |
 | PC2 | RTX 5070, 12 GB | ~1.0 | Model code; GPU units incl. the foundation model; stage 1 foundation-model seeds 1-2 |
-| PC3 | RTX 3070, 8 GB | ~0.6 (to measure) | Scoring and job runner; GPU units (small models if the foundation model doesn't fit in 8 GB) |
-| PC4 | RTX 2060, 6 GB (or 12) | ~0.3 (to measure) | Level 0 (CPU), shortcut checks, merging, statistics; stage 1 seeds 1-4 of the small deep models |
+| PC3 | RTX 3070, 8 GB | ~0.6 (to measure) | Scoring and job runner; stage 1 seeds 1-4 of the small deep models; GPU units (small models if the foundation model doesn't fit in 8 GB) |
+| PC4 | RTX 2060, 6 GB; 15.8 GB RAM | 0.53 (measured) | Level 0 (CPU), shortcut checks, merging, statistics; small-model pool units at the end if free |
 | PC5 | RTX 4070 SUPER, 12 GB | ~1.0 (to measure) | Foundation-model wrappers and report; GPU units incl. the foundation model; stage 1 foundation-model seeds 3-4 |
 
 Together about 3.5-3.8 RTX 5070s (2.7-2.9 before PC5).
@@ -83,7 +83,7 @@ Together about 3.5-3.8 RTX 5070s (2.7-2.9 before PC5).
 |---|---|---|---|---|---|
 | 0. Before anything | Setup, benchmark, data code (done) | Setup; model code, pooling, sampler, training | Setup; scoring, statistics, job runner | Setup; Level 0, shortcut checks, merge | Setup; foundation-model wrappers, bf16 check, report |
 | 1. Prepare | Cleaning + minutes (M); package; **encrypted upload** | Download; timing test | Download; timing test (foundation model on 8 GB) | Download; side-variable model, dataset detector, Level 0 run A | Download; timing test (foundation model first) |
-| 2. Stage 1 + screening run A | Stage 1 seed 0, every deep model; score once on TUSZ eval; detector over TUEG Y; seizure cut | Screening folds 0-1, run A; stage 1 FM seeds 1-2 | Screening fold 4, run A | Stage 1 seeds 1-4 of the small deep models; Level 0 runs B, C once TUEG Y is cleaned | Screening folds 2-3, run A; stage 1 FM seeds 3-4 |
+| 2. Stage 1 + screening run A | Stage 1 seed 0, every deep model; score once on TUSZ eval; detector over TUEG Y; seizure cut | Screening folds 0-1, run A; stage 1 FM seeds 1-2 | Screening fold 4, run A; stage 1 seeds 1-4 of the small deep models | Level 0 runs B, C once TUEG Y is cleaned | Screening folds 2-3, run A; stage 1 FM seeds 3-4 |
 | 3. Screening runs B, C | Helps where behind (whole folds) | Folds 0-1, runs B, C | Fold 4, runs B, C | Merge; best setting per level on validation data, level by level | Folds 2-3, runs B, C |
 | 4. Confirmation (75 units, level by level) | ~17 units | ~23 units | ~12 units | Level 0 confirmation, late fusion, rolling merge (completeness only) | ~23 units |
 | 5. Final tests | 10-channel copies | 10-channel copies | Helps if behind | T2, T3, T4 once; statistics, tables, figures | 10-channel copies |

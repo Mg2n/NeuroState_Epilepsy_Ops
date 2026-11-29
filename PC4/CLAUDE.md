@@ -4,9 +4,9 @@ Read the root `CLAUDE.md` and everything in `shared/` first. This file adds what
 
 ## The machine
 
-- RTX 2060 (6 GB on most versions, 12 GB on some: confirmed in 00). About 0.3x the speed of a 5070 (estimate; measured in 00). CPU, RAM and disk: recorded in checkpoint 00. Windows (assumed; confirm in 00).
+- RTX 2060, 6 GB; i7-10700, 15.8 GB RAM; Windows 10. 0.53x the training speed of PC1 (measured in checkpoint 00). Workspace `D:\NeuroState_Workspace` on a hard disk: fine for CPU work; needs at least 60 GB free before the package arrives.
 - Mostly CPU work: Level 0 models, shortcut checks, merging, statistics, figures. Light GPU jobs only. **The foundation model does not run here.**
-- No raw TUH files. PC4 works on the data package from the shared Drive, and on the fake package until then. Per-patient predictions from PC1-PC3 also arrive through the shared Drive, for the merge.
+- No raw TUH files. PC4 downloads only `package_core` (labels, meta, splits, windows; not the stage 1 windows), and works on the fake package until then. Per-patient predictions from PC1-PC3 also arrive through the shared Drive, for the merge.
 
 ## Paths (set in prompt 00, then fixed)
 
@@ -29,7 +29,7 @@ Write the chosen paths into checkpoint 00. Later prompts use them.
 |---|---|
 | 0 | Setup, benchmark; code for Level 0, the shortcut checks and the merge |
 | 1 | Side-variable model, dataset detector, Level 0 run A |
-| 2 | Stage 1 seeds 1-4 of the small deep models (EEGNet, Deep4, Shallow, hybrid, sequence CNN; scored on TUSZ dev only); Level 0 runs B and C once TUEG Y is cleaned |
+| 2 | Level 0 runs B and C once TUEG Y is cleaned |
 | 3 | Merge; pick the best setting per level on validation data only, level by level; write each choice down |
 | 4 | Level 0 confirmation, late fusion, rolling merge to catch missing jobs |
 | 5 | T2 and T3 (thresholds fixed on T1 validation data), T4 once, statistics, tables, figures |
