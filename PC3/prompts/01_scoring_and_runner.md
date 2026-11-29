@@ -10,7 +10,7 @@ Write and test, on the fake package, the code that turns a job ID into a finishe
 
 ## Steps
 
-1. Pull NeuroState_V2. Read `experiments/confirmation.py` (corrected t-test, bootstrap) and `experiments/run_experiment.py` (results layout, `results.json`). Reuse them.
+1. Pull NeuroState_V2. Read `PC4/checkpoints/01_level0_and_checks.md` in this repo: PC4 already calls `parse_job_id`, `assemble(job, data)` returning `fit / val / t1 / t2 / t3` PatientSets, `patient_metrics` and `bootstrap_ci` through a stand-in. Use those names and shapes where they fit `shared/INTERFACES.md`; if you choose differently, list every difference in your checkpoint so PC4 can adapt `level0/common.py: job_api()`. Read `experiments/confirmation.py` (corrected t-test, bootstrap) and `experiments/run_experiment.py` (results layout, `results.json`). Reuse them.
 2. **`scoring.py`** (`shared/INTERFACES.md`):
    - `patient_metrics`: AUC, balanced accuracy at 0.5, sensitivity at 90% specificity (from the ROC curve), Brier score and expected calibration error, counts.
    - `threshold_at_specificity(y_val, s_val, 0.90)`: the threshold later used for T2 and T3, fixed on T1 validation patients only.

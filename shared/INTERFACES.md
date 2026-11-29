@@ -33,8 +33,10 @@ NS_DATA/
   windows19/<group>/<pid>.npz   x: float16 [n_windows, 19, 512] (1-40 Hz, for deep models)
                                x_ms: float16 [n_windows, 19, 512] (2-20 Hz, for microstates)
                                start_s: float32 [n_windows]
+                               clip_frac: float16 [n_windows] (share of samples clipped at +/- 800 µV; 30 Nov)
   windows10/<group>/<pid>.npz   same keys with the 10 shared channels (for T4)
   seizure/<pid>.npz            TUSZ windows for stage 1: x, y (1 = seizure), start_s
+  side_variables.csv           per patient: pid, duration_min, n_recordings, photic_removed_frac, flat_removed_frac (30 Nov; never in git)
   meta.csv                     per patient: group, source, n_windows, minutes, age, sex, year, montage, sfreq_orig  (never in git)
 ```
 

@@ -1,7 +1,7 @@
 # PC2 / 01: model wrappers, pooling, sampler and training code
 
 Phase: 0
-Depends on: `PC2/checkpoints/00_setup.md`
+Depends on: `PC2/checkpoints/00_setup.md` (DONE; or PARTIAL only because Python is 3.14.3 instead of 3.14.0, which is accepted: `shared/DECISIONS.md`, 30 Nov)
 Writes code to: NeuroState_V2 `experiments/epilepsy/requirements_models.txt`, `experiments/epilepsy/models/`, `sampler.py`, `train.py`, `tests/test_models.py`, `tests/test_train.py`
 
 ## Goal

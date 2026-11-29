@@ -7,9 +7,9 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 | PC | Prompts released | Next to run | Waiting for |
 |---|---|---|---|
 | PC1 | 00-04 (DONE), 05, 06, 07 | `05_cleaning_and_minutes` | nothing for 05; 06 waits for M and the signer list; 07 waits for 06 and TUH's OK |
-| PC2 | 00, 01 | `00_setup` | nothing |
+| PC2 | 00 (run, not yet on GitHub), 01 | `01_model_code` | PC2 checkpoint 00 pushed (needs write access to the ops repo) |
 | PC3 | 00, 01 | `00_setup` | nothing |
-| PC4 | 00 (DONE), 01, 02 | `01_level0_and_checks` | nothing (02 also waits for PC3 checkpoint 01); free disk space before the package |
+| PC4 | 00 (DONE), 01 (PARTIAL: code not pushed, no access), 02 | `02_merge_code` | PC3 checkpoint 01; write access to NeuroState_V2 to push its code; free disk space before the package |
 | PC5 | 00, 01 | `00_setup` | nothing (joined 29 Nov) |
 
 **Code:** NeuroState_V2, branch `claude/zealous-hawking-8ht0u0`. Setup and benchmark commit: `8c6824e`. The commit for each comparison is fixed here before phase 2.
@@ -19,6 +19,12 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 **PC1/04 released 28 Nov and DONE.** Splits locked: `LOCK.sha256` `576f9795...`.
 
 ## Log
+
+### 30 Nov 2026, after PC1 checkpoint 05, PC4 checkpoint 01 and PC2's setup (seen as a screenshot)
+- PC1 05 DONE (64 tests): cleaning changes pushed; clean minutes measured for all 2,097 patients. **M = 14** set by the rule (15 fails in three groups). Package at M = 14 about 48 GB, build about 1.3 h plus stage 1. Answers: skip also on the external sets; clip after the filter; add `clip_frac` and `side_variables.csv`; stage 1 sampling defined; `NS_TRANSFER` is `H:\My Drive\NeuroState_Transfer`. PC1/06 updated.
+- PC4 01 PARTIAL: Level 0 and both checks work on fake data, but the push to NeuroState_V2 was refused (403, no write access). Answers: maps on at most 200,000 peaks drawn equally per patient; detector choices accepted; Level 0 choices accepted; duration and recording count come in `side_variables.csv`; PC3 aligns its interface with PC4's stand-in (PC3/01 updated).
+- PC2 00 ran (screenshot): same versions and 51 packages as PC1 except Python 3.14.3; speed 1.04 of PC1; workspace on a C: SSD with 236 GB free. Its checkpoint is not on GitHub yet. Python 3.14.x accepted; PC2/01 updated to accept that PARTIAL.
+- **Blocking now:** GitHub write access for every PC user on both repos.
 
 ### 29 Nov 2026, TUH authorization
 - NEDC email "NEDC TUH EEG: authorized users" (Joseph Picone) recorded in `shared/DECISIONS.md`: authorized members Mohammed Alqarni, Nawaf Alghamdi, Abdulrahman Sunni, Maan Alghamdi, Mohammed Alasad; sharing among them and restricted secure cloud storage allowed; deletion of all copies at project end. Rule 6 updated (6a citation, 6b deletion). PC1/06 upload and PC1/07 raw upload no longer wait for an agreement decision, only for the Drive folder being shared with exactly these five accounts.
