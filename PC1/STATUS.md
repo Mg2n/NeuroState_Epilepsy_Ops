@@ -9,4 +9,5 @@ Open problems / questions:
   - A. Upload encrypted raw TUH files as well: the PC1 user reports TUH says OK within the group; about 310 GB; PC1 now has 2 TB of Drive storage.
   - B. A longer equal cap per patient as a planned comparison: 20 minutes is the highest the data allow.
   - Prompt 05 is not blocked by these.
+- **Drive folder (29 Nov):** `NeuroState_Transfer` had not been shared with PC1. The PC1 user proposes owning it in their own 2 TB Drive (question sent to the director). An empty folder with `package/`, `stage1/`, `predictions/`, `raw/` is created in PC1's Drive and is **not shared with anyone** yet. Google Drive for desktop runs in streaming mode as drive `H:` (cache on C:), so the folder is at `H:\My Drive\NeuroState_Transfer`; `TRANSFER.md` expects `%NS_WORKSPACE%\transfer`, to be confirmed by the director.
 - Transfers: the PC1 user confirmed (28 Nov) that the team agreed to the encrypted Drive folder and that TUH said it is OK for now. The upload happens in prompt 05, once its conditions are met.
