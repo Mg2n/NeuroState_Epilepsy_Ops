@@ -19,9 +19,9 @@ Write and test, on the fake package, every deep model of levels 1 and 2 behind t
    - `late_fusion` is not a network: it averages saved probabilities, so it lives in PC4's merge, not here.
 3. **`models/pooling.py`**: `mean` (average of window probabilities, as now) and `attention` (gated attention over window embeddings, Ilse et al. 2018), giving one probability per patient.
 4. **`sampler.py`**:
-   - window mode: batches with equal numbers of epilepsy and negative windows;
+   - window mode: every epoch draws the **same number of windows per patient** (setting, default 64, as the crops in `run_experiment.py`), in batches with equal numbers of epilepsy and negative windows (decided 29 Nov: patients have up to M clean minutes, and none may dominate);
    - bag mode (attention pooling): each step draws patients balanced by label and up to K windows per patient (K a setting, default 32).
-   - Every patient already has the same clean minutes (the package does that); the sampler must not undo it.
+   - Patients have the same cap of clean minutes (some have fewer); the sampler never gives a patient more draws because it has more windows.
 5. **`train.py`**: `fit(...)` and `predict_patients(...)` exactly as in `shared/INTERFACES.md`:
    - from scratch: Adam lr 1e-3, weight decay 1e-3, cosine schedule, dropout 0.5, class-weighted cross-entropy as a back-up, up to 40 epochs, early stopping on validation AUC (patience 8);
    - pretrained arm: load the encoder from `init_ckpt`, new head; train the head only for `head_epochs` at 1e-3, then the whole network at 1e-4 with the same early stopping;

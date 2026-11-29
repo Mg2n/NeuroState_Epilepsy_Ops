@@ -27,7 +27,7 @@ Write and test, on the fake package, the code that turns a job ID into a finishe
 6. **`run_job.py`**: `python -m experiments.epilepsy.run_job --job <id>` or `--jobs jobs.csv --machine PC3`:
    - skips jobs already finished (never overwrites); resumes unfinished ones;
    - calls `train.fit` / `train.predict_patients` (PC2). **Until PC2's `train.py` exists, test with a stub** (e.g. logistic regression on mean band power) that has the same two functions; keep the stub only in `tests/`;
-   - writes `results.json` (job ID, settings, seeds, commit, machine name, GPU, driver, CUDA, torch, minutes, split-lock hash), `fold_metrics.csv`, `oof_predictions.csv` (T1, T2, T3 rows), `log.txt`, as in `shared/INTERFACES.md`;
+   - writes `results.json` (job ID, settings, seeds, commit, machine name, GPU, driver, CUDA, torch, minutes, split-lock hash), `fold_metrics.csv`, `oof_predictions.csv` (T1, T2, T3 rows, with `prob` from all clean minutes and `prob_1m` / `prob_2m` / `prob_5m` / `prob_10m` from the first 1 / 2 / 5 / 10 clean minutes: the secondary analysis decided 29 Nov), `log.txt`, as in `shared/INTERFACES.md`;
    - Level 0 jobs (`l0_...`) are PC4's; `run_job.py` only needs to recognise and refuse them.
 7. **Tests** on the fake package: metrics on hand-made examples with known answers (e.g. perfect and random scores; a case where sensitivity at 90% specificity is known); bootstrap and t-test against `confirmation.py` on the same inputs; job-ID round trip; the patient assembly for runs A, B, C (no test patient in training, right counts on the fake package); a leak injected into a split file is caught by the lock check; crash and resume gives the same result; a finished job is skipped.
 8. Commit and push in small commits; record hashes.

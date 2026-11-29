@@ -6,7 +6,7 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 
 | PC | Prompts released | Next to run | Waiting for |
 |---|---|---|---|
-| PC1 | 00-03 (DONE), 04, 05 | `04_split_files` | nothing: **04 released 28 Nov** |
+| PC1 | 00-04 (DONE), 05, 06, 07 | `05_cleaning_and_minutes` | nothing for 05; 06 waits for M (director, after checkpoint 05); 07 waits for 06 and the recorded TUH OK |
 | PC2 | 00, 01, 02 | `00_setup` | nothing: PC1 checkpoint 00 is DONE |
 | PC3 | 00, 01 | `00_setup` | nothing: PC1 checkpoint 00 is DONE |
 | PC4 | 00, 01, 02 | `00_setup` | nothing (02 also waits for PC3 checkpoint 01) |
@@ -15,9 +15,15 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 
 **Team decisions still open** (see `shared/DECISIONS.md`, *Open*): data-use agreement and Drive sharing for PC2-PC4 (before PC1 uploads); training defaults and preregistration (before phase 2); LaBraM or CBraMod (after PC2/02).
 
-**PC1/04 (lock the splits) released by the director on 28 Nov, after reviewing checkpoint 03.**
+**PC1/04 released 28 Nov and DONE.** Splits locked: `LOCK.sha256` `576f9795...`.
 
 ## Log
+
+### 29 Nov 2026, after PC1 checkpoint 04 and PC1's questions on raw upload and minutes
+- PC1 04 DONE: labels rebuilt (2,414 patients; the normal-EEG patient with a TUSZ seizure annotation moved to stage 1 only), `--expect` 0 mismatches, every leak check 0, splits locked (`576f9795...`).
+- Reviewed the 28 Nov cleaning choices against the literature. **Changed:** skip the first 60 s and clip at +/- 800 µV (standard TUH preprocessing) instead of no skip and a 300 µV rejection; minutes per patient no longer 5 but an equal cap M (5-20) set from the data by a fixed rule (most interictal activity appears only within the first 20 minutes). **Kept:** conflict exclusion, interpolation of 1-2 electrodes, photic removal. Training draws the same number of windows per patient per epoch. Secondary analysis: scores from the first 1 / 2 / 5 / 10 / M minutes.
+- Raw upload allowed as an extra (one archive set per dataset, after the package), once TUH's OK is recorded with its date and form. PC1 Drive is 2 TB.
+- PC1 prompts: new **05_cleaning_and_minutes** (code changes + measures clean minutes and proposes M); old 05 is now **06_preprocess_and_package** (waits for M); new **07_raw_upload**. PC2/01 (sampler) and PC3/01 (`prob_1m` ... `prob_10m`) updated.
 
 ### 28 Nov 2026, after PC1 checkpoints 02 and 03
 - PC1 02 DONE (NeuroState_V2 `3a9ec23`, 53 tests): cleaning decisions implemented; both known conflicts found and excluded (TUEP control; TUAB-train normal with epilepsy in TUEG v19 free text); photic rule checked on 90 recordings.

@@ -1,7 +1,7 @@
-# PC1 / 05: preprocessing and the data package for the shared Drive
+# PC1 / 06: preprocessing and the data package for the shared Drive
 
 Phase: 1
-Depends on: `PC1/checkpoints/04_split_files.md`
+Depends on: `PC1/checkpoints/05_cleaning_and_minutes.md`; `shared/DECISIONS.md` records the **clean minutes per patient** chosen after checkpoint 05 (if it still says *to be set from PC1/05*, stop)
 Writes code to: NeuroState_V2 `package.py` (reuse mode) and its tests; bug fixes in own files only
 
 ## Goal
@@ -11,20 +11,20 @@ Build the full data package (19 and 10 channels), cut the timed seizures, write 
 ## Steps
 
 1. Pull both repos; record the NeuroState_V2 commit.
-2. **Reuse the locked tables** (decided 28 Nov): add a `package.py` mode (e.g. `--reuse-tables`) that keeps the existing `labels.csv`, `meta.csv` and `splits/` in `NS_DATA`, checks them against the SHA-256 values in checkpoint 04 (labels, meta, `LOCK.sha256`) and stops if any differs, then writes only the windows, `PACKAGE_INFO.json` and `MANIFEST.sha256`. Test it on the fake package; push.
-3. Run `package.py --reuse-tables` on every group except `tueg_y` seizure removal (TUEG has no seizure times: that happens after stage 1, in phase 2). Settings decided 28 Nov (`shared/DECISIONS.md`): 5 clean minutes per patient; 300 µV peak-to-peak for diagnosis windows, 1,000 µV for stage 1; photic-stimulation windows removed; missing or whole-recording-flat electrodes interpolated if 1-2, recording dropped if 3 or more. Use 10 processes; keep the PC awake.
+2. **Reuse the locked tables** (decided 28 Nov): add a `package.py` mode (e.g. `--reuse-tables`) that keeps the existing `labels.csv`, `meta.csv` and `splits/` in `NS_DATA`, checks them against the SHA-256 values in checkpoint 04 (labels, meta, `LOCK.sha256` `576f9795...`) and stops if any differs, then writes only the windows, `PACKAGE_INFO.json` and `MANIFEST.sha256`. Test it on the fake package; push.
+3. Run `package.py --reuse-tables` on every group except `tueg_y` seizure removal (TUEG has no seizure times: that happens after stage 1, in phase 2). Settings (`shared/DECISIONS.md`, 28-29 Nov): skip the first 60 s of every recording; clip at +/- 800 µV (no amplitude rejection, diagnosis and stage 1 alike); flat rules as before; photic-stimulation windows removed; missing or whole-recording-flat electrodes interpolated if 1-2, recording dropped if 3 or more; **clean minutes per patient as recorded in `shared/DECISIONS.md` after checkpoint 05** (same cap for every patient; patients with fewer keep what they have). Use 10 processes; keep the PC awake.
 4. Cut timed seizures +/- 60 s for TUEP (16 patients) and TUSZ Y (104 patients) with `seizure_cut.py`.
 5. Build the stage 1 windows (`seizure/`) for TUSZ train / dev / eval.
 6. **Checks** (aggregate, in the checkpoint):
    - patients and windows per group; minutes per patient (min / median / max): every patient should have the same minutes unless the recording is shorter;
-   - windows and minutes removed by the amplitude rule, by the photic rule and by the seizure cut, per group (the photic numbers matter: TUAB normals almost always have a photic channel);
-   - recordings with interpolated electrodes and recordings dropped (too short, 3+ missing electrodes), per group; patients with fewer than 5 clean minutes, per group;
+   - windows and minutes removed by the start skip, the flat rules, the photic rule and the seizure cut, per group (the photic numbers matter: TUAB normals almost always have a photic channel); share of samples clipped at +/- 800 µV, per group;
+   - recordings with interpolated electrodes and recordings dropped (too short, 3+ missing electrodes), per group; patients with fewer than the chosen clean minutes, per group;
    - seizure windows / background windows in TUSZ train, dev, eval;
    - total package size.
 7. `package.py --verify NS_DATA` on the finished package.
 8. **Upload** (follow `shared/TRANSFER.md` exactly), only if `shared/DECISIONS.md` confirms that every user of PC2-PC4 signed the TUH data-use agreement and that `NeuroState_Transfer` is shared with exactly those accounts:
    - Check that 7-Zip and Google Drive for desktop are installed and that `NS_TRANSFER` (`G:\NeuroState\Claude_Workspace\transfer`) is the synced `NeuroState_Transfer` folder. If not, ask the user to set them up (don't install system software yourself).
-   - Check space: local free space for the archive, and the uploader's free Drive storage (the user reads it from drive.google.com; PC1's account has 400 GB) at least 1.2 x the archive size.
+   - Check space: local free space for the archive, and the uploader's free Drive storage (the user reads it from drive.google.com; PC1's account has 2 TB) at least 1.2 x the archive size.
    - Write the archive into `%NS_TRANSFER%\package\` so Drive uploads it by itself.
    - Print the 7-Zip command for the user; **the user runs it and types the password**. Never ask for the password.
    - SHA-256 of every archive part into the checkpoint; wait until Drive shows the upload finished.

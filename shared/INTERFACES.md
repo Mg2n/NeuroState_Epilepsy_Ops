@@ -40,7 +40,7 @@ NS_DATA/
 
 - Confirmed 28 Nov (from PC1 checkpoint 00): signals stored in **microvolts** (float16 can't hold volts); `labels.csv` = `pid, group, label` for the diagnosis patients only (stage 1 seizure patients are in `meta.csv`, the `tusz_*` splits and `seizure/`); Nigeria and Guinea-Bissau have `windows10/` only; `seizure/<pid>.npz` `y` is int8; split files that list only patients have one column `pid`, while `run_*_extra.csv` and `*_val.csv` also carry `label`.
 - The 10-channel copy is re-referenced to the average of its own 10 channels (matches Nigeria / Guinea-Bissau).
-- Stage 1 `seizure/`: every window of each TUSZ recording (no minute cap), 1,000 µV limit, `y = 1` if at least half the window is seizure, partially overlapping windows dropped; `start_s` restarts at 0 per recording (also in `windows19/`).
+- Stage 1 `seizure/`: every window of each TUSZ recording after the first 60 s (no minute cap), clipped at +/- 800 µV (29 Nov), `y = 1` if at least half the window is seizure, partially overlapping windows dropped; `start_s` restarts at 0 per recording (also in `windows19/`).
 - T1 folds: `StratifiedGroupKFold(5, shuffle=True, random_state=100*r)`; validation: stratified 15% of the training patients with `random_state=100*r+f`.
 - `label` values: `epilepsy`, `no_epilepsy`, `normal_eeg`. `group` values: `tuep_epi`, `tuep_ctrl`, `tueg_y`, `tusz_y`, `tuab_train`, `tuab_eval`, `tusz_seiz`, `nigeria`, `guinea_bissau`.
 - Channel order (19): `FP1 FP2 F7 F3 FZ F4 F8 T3 C3 CZ C4 T4 T5 P3 PZ P4 T6 O1 O2`. Channel order (10): `F7 F3 F4 F8 T3 T4 T5 T6 O1 O2`.
@@ -54,7 +54,7 @@ NS_DATA/
 | `labels.py`, `splits.py`, `preprocess.py`, `seizure_cut.py`, `package.py` | PC1 | Label tables, split files, preprocessing, seizure removal, data package + manifest |
 | `stage1.py` | PC1 | Seizure pretraining and detector inference |
 | `models/` (`eegnet.py` wrapper, `braindecode_models.py`, `hybrid.py`, `seqcnn.py`, `foundation.py`, `pooling.py`) | PC2 | Model wrappers, attention pooling |
-| `sampler.py` | PC2 | Balanced batches (window level) and patient bags (attention pooling) |
+| `sampler.py` | PC2 | The same number of windows per patient per epoch, balanced batches (window level), patient bags (attention pooling) |
 | `train.py` | PC2 | Fit and predict for every deep model: from scratch or from a stage 1 checkpoint, both pooling modes, early stopping |
 | `scoring.py`, `stats.py` | PC3 | Patient-level metrics, bootstrap, corrected t-test, seizure metrics |
 | `run_job.py`, `jobs.py`, `progress.py` | PC3 | Job runner, job ID parsing, progress saving / resume |
@@ -118,7 +118,9 @@ s1_eegnet_s3                       stage 1 checkpoint, saved as NS_CKPT/s1_eegne
 NS_RESULTS/<job_id>/
   results.json          settings, seeds, commit, GPU, driver, CUDA, torch, minutes   (may be summarised in git)
   fold_metrics.csv      one row per fold and model: auc, bal_acc, sens_at_90spec ... (aggregate: may go in git)
-  oof_predictions.csv   one row per patient: pid, test (T1 / T2 / T3), label, prob   (NEVER in git: encrypted Drive archive only)
+  oof_predictions.csv   one row per patient: pid, test (T1 / T2 / T3), label, prob (all clean minutes),
+                        prob_1m, prob_2m, prob_5m, prob_10m (score from the first 1 / 2 / 5 / 10 clean minutes only)
+                        (NEVER in git: encrypted Drive archive only)
   log.txt
   progress.pt           resume point                                                 (never in git)
 ```

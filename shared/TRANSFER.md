@@ -8,13 +8,14 @@ Team decision, 28 Nov 2026 (replaces the SSD plan). Recommended: confirm with th
 
 - One Google Drive folder, `NeuroState_Transfer`, owned by Nawaf (5 TB account).
 - Shared **by name** only with the Google accounts of people who signed the TUH data-use agreement: **Editor** for PC1-PC3 (they upload), Editor or Viewer for PC4. General access: **Restricted**. Never "anyone with the link".
-- **Storage counts against the uploader's account**, not the folder owner's: a file uploaded by PC1 uses PC1's Drive storage. PC1's account has 400 GB, enough for the package (about 40-60 GB), the stage 1 checkpoints and the predictions. Downloading uses no storage, so PC2-PC4 can use free accounts as long as they upload only small files (predictions, a few MB). Before every upload, check that the uploader's free Drive storage is at least 1.2 x the archive size.
+- **Storage counts against the uploader's account**, not the folder owner's: a file uploaded by PC1 uses PC1's Drive storage. PC1's account has 2 TB (29 Nov), enough for the package, the stage 1 checkpoints, the predictions and the raw archives (about 310 GB). Downloading uses no storage, so PC2-PC4 can use free accounts as long as they upload only small files (predictions, a few MB). Before every upload, check that the uploader's free Drive storage is at least 1.2 x the archive size.
 - Subfolders:
   ```
   NeuroState_Transfer/
     package/        data package archives (from PC1)
     stage1/         stage 1 checkpoint archives (from PC1, or PC2 for seeds it trains)
     predictions/    per-patient prediction archives (from PC1-PC3, to PC4)
+    raw/            optional raw EDF archives, one subfolder per dataset: tuep/, tusz/, tueg_y/, tuab/ (from PC1, after the package)
   ```
 - Each PC syncs it with **Google Drive for desktop** into `%NS_WORKSPACE%\transfer` (set `NS_TRANSFER` to that path). Nothing else is synced.
 
@@ -22,7 +23,8 @@ Team decision, 28 Nov 2026 (replaces the SSD plan). Recommended: confirm with th
 
 | Allowed (encrypted archives only) | Never |
 |---|---|
-| The prepared data package (windows, labels, splits, meta) | Raw EDF files or anything copied from `G:\NeuroState\TUH` |
+| The prepared data package (windows, labels, splits, meta) | Unencrypted raw EDF files, or raw files of patients outside the study |
+| Raw EDF files of the study's patients, one archive set per dataset, **only once TUH's OK is recorded in `shared/DECISIONS.md`** | Raw files before that OK is recorded |
 | Stage 1 checkpoints (`.pt`) | Unencrypted files of any kind |
 | Per-patient predictions (`oof_predictions.csv`), packed per PC and round | Passwords, or notes with patient codes |
 
@@ -47,7 +49,7 @@ Other cloud uses stay forbidden: no Colab, Kaggle, RunPod or cloud GPUs for TUH 
 3. Claude Code computes the SHA-256 of every part (`.7z.001`, `.7z.002`, ...) and writes them into the checkpoint under *Transferred*.
 4. Wait until Google Drive for desktop shows the upload finished. Record that in the checkpoint.
 
-Names: `package_v<k>_<date>.7z`, `s1_<model>_s<seed>_<date>.7z`, `pred_<PC>_<round>_<date>.7z`.
+Names: `package_v<k>_<date>.7z`, `s1_<model>_s<seed>_<date>.7z`, `pred_<PC>_<round>_<date>.7z`, `raw_<dataset>_<date>.7z`.
 
 ## Unpacking (receiver)
 

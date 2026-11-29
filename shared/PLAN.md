@@ -43,7 +43,7 @@ Validation patients for early stopping come from the TUEP training folds only.
 
 ## Preprocessing (identical for every recording)
 
-19 standard electrodes (drop EKG, EMG, eye, photic, IBI/BURSTS/SUPPR), average reference, 128 Hz, 4-s windows (19 x 512), drop recordings under 1 minute, windows over 300 µV peak-to-peak and photic-stimulation windows, 5 clean minutes per patient from the start of each session; 1-2 missing or flat electrodes interpolated, 3+ dropped. Timed seizures cut with 1 minute either side; TUEG Y seizures removed with the stage 1 detector. A 10-channel copy for T4. Stored at half precision, loaded as 32-bit.
+19 standard electrodes (drop EKG, EMG, eye, photic, IBI/BURSTS/SUPPR), average reference, 128 Hz, 4-s windows (19 x 512); skip the first 60 s of each recording; clip at +/- 800 µV; drop recordings under 1 minute, flat stretches and photic-stimulation windows; an equal cap of M clean minutes per patient (M set from the data, 5-20, see `shared/DECISIONS.md`); 1-2 missing or flat electrodes interpolated, 3+ dropped. Every epoch draws the same number of windows per patient. Timed seizures cut with 1 minute either side; TUEG Y seizures removed with the stage 1 detector. A 10-channel copy for T4. Stored at half precision, loaded as 32-bit.
 
 ## Model ladder
 
@@ -62,6 +62,8 @@ Every deep model: with and without stage 1 seizure pretraining; attention poolin
 - **Confirmation:** chosen setting per level, both pretraining arms, 15 folds x 5 seeds (75 units), then T2, T3, and finally T4 once.
 
 Preregistered comparisons (corrected resampled t-test on T1 AUC, patient bootstrap 95% intervals): run B vs A, run C vs B; with vs without pretraining per deep model; each level vs the level below; hybrid vs EEGNet.
+
+Secondary analysis, no retraining: the same models scored on the first 1, 2, 5, 10 and M clean minutes of each test patient.
 
 ## Machines
 
