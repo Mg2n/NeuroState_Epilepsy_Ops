@@ -26,9 +26,10 @@ Write and test, on the fake package, every deep model of levels 1 and 2 behind t
    - from scratch: Adam lr 1e-3, weight decay 1e-3, cosine schedule, dropout 0.5, class-weighted cross-entropy as a back-up, up to 40 epochs, early stopping on validation AUC (patience 8);
    - pretrained arm: load the encoder from `init_ckpt`, new head; train the head only for `head_epochs` at 1e-3, then the whole network at 1e-4 with the same early stopping;
    - full 32-bit, `cudnn.deterministic=True`, `benchmark=False`, seeds from `cfg`;
+   - data read through PC3's memory-mapped `PatientSet` (float16 on disk, float32 per batch; `shared/INTERFACES.md`, *Loading*), never a full 32-bit copy in RAM;
    - calls `progress.save(...)` after every epoch and resumes from `progress.load()`. PC3 writes `progress.py`; until it exists, use a tiny local stand-in in the tests with the same two functions.
 6. **Tests** on the fake package: every model's forward shape and parameter count; one epoch of `fit` for each model in both pooling modes; the pretrained arm loads a fake stage 1 checkpoint and changes only the head in the head-only epochs; two runs with the same seed on this GPU give identical predictions; resume after a simulated crash gives the same result as an uninterrupted run.
-7. **Timing on fake data**: training windows per second and peak GPU memory for each model at batch 64 (window mode) and for attention pooling (bag mode).
+7. **Timing on fake data**: training windows per second and peak GPU memory for each model at batch 64 (window mode) and for attention pooling (bag mode). Then run 1, 2 and 3 EEGNet jobs side by side (separate processes): windows per second per job and in total, and whether results stay identical to a single run (decided 29 Nov: side-by-side runs are kept only if they don't slow each job down).
 8. Commit and push in small commits; record hashes.
 
 ## Done when

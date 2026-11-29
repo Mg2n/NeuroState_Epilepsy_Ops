@@ -19,13 +19,15 @@ Write and test, on the fake package, the code that turns a job ID into a finishe
 3. **`stats.py`**: patient bootstrap 95% intervals (stratified, 2000 resamples, seed 12345); Nadeau-Bengio corrected resampled t-test over folds (test/train ratio from the real fold sizes), as in `confirmation.py`; paired differences per fold for the preregistered comparisons.
 4. **`jobs.py`**:
    - Parse and build job IDs exactly as in `shared/INTERFACES.md`; reject anything else.
-   - `PatientSet` (interface in `shared/INTERFACES.md`) that loads windows lazily from `NS_DATA`.
+   - `PatientSet` (interface in `shared/INTERFACES.md`) that **memory-maps** windows from `NS_DATA` (float16 on disk, float32 per batch), so several jobs on one PC share the file cache (decided 29 Nov).
    - From a job ID, assemble: training patients (T1 training fold, plus `run_B_extra` or `run_C_extra`, minus the fold's validation patients), validation patients, T1 test patients, T2 and T3 held-out patients.
    - Before anything, verify the split files against `splits/LOCK.sha256`; stop if they don't match.
    - `make_job_list(round, models, runs, repeats, folds, seeds, arms, assignment)` writes `jobs.csv` (columns as in the GPU split v2, section 8). The machine assignment comes from a small file the director provides; for testing, use any.
 5. **`progress.py`**: `save(state)` after every epoch and `load()` to resume (model, optimiser, scheduler, epoch, best score, all RNG states), written atomically so a crash mid-save can't corrupt it.
 6. **`run_job.py`**: `python -m experiments.epilepsy.run_job --job <id>` or `--jobs jobs.csv --machine PC3`:
    - skips jobs already finished (never overwrites); resumes unfinished ones;
+   - `--parallel k`: runs up to k small-model jobs at once in separate processes (default 1; the foundation model always 1);
+   - **units:** runs all compared versions of one unit (fold, repeat, seed) on this PC; `--pool` takes unclaimed units from the shared pool using the claim procedure in `shared/INTERFACES.md`;
    - calls `train.fit` / `train.predict_patients` (PC2). **Until PC2's `train.py` exists, test with a stub** (e.g. logistic regression on mean band power) that has the same two functions; keep the stub only in `tests/`;
    - writes `results.json` (job ID, settings, seeds, commit, machine name, GPU, driver, CUDA, torch, minutes, split-lock hash), `fold_metrics.csv`, `oof_predictions.csv` (T1, T2, T3 rows, with `prob` from all clean minutes and `prob_1m` / `prob_2m` / `prob_5m` / `prob_10m` from the first 1 / 2 / 5 / 10 clean minutes: the secondary analysis decided 29 Nov), `log.txt`, as in `shared/INTERFACES.md`;
    - Level 0 jobs (`l0_...`) are PC4's; `run_job.py` only needs to recognise and refuse them.

@@ -14,7 +14,7 @@ Team decision, 28 Nov 2026 (replaces the SSD plan). Recommended: confirm with th
   NeuroState_Transfer/
     package/        data package archives (from PC1)
     stage1/         stage 1 checkpoint archives (from PC1, or PC2 for seeds it trains)
-    predictions/    per-patient prediction archives (from PC1-PC3, to PC4)
+    predictions/    per-patient prediction archives (from PC1-PC3, to PC4), one archive per PC per round
     raw/            optional raw EDF archives, one subfolder per dataset: tuep/, tusz/, tueg_y/, tuab/ (from PC1, after the package)
   ```
 - Each PC syncs it with **Google Drive for desktop** into `%NS_WORKSPACE%\transfer` (set `NS_TRANSFER` to that path). Nothing else is synced.

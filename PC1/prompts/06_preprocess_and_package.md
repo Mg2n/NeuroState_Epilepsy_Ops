@@ -10,7 +10,7 @@ Build the full data package (19 and 10 channels), cut the timed seizures, write 
 
 ## Steps
 
-1. Pull both repos; record the NeuroState_V2 commit.
+1. Pull both repos; record the NeuroState_V2 commit. **Fast folder (decided 29 Nov):** ask the user whether the package may live in a folder on the C: NVMe drive (e.g. `C:\NeuroState_Fast\epilepsy\data`) instead of G: (hard disk). If yes, that folder becomes part of the workspace and `NS_DATA` points to it; record it in the checkpoint. The locked tables are copied there unchanged and checked against their hashes.
 2. **Reuse the locked tables** (decided 28 Nov): add a `package.py` mode (e.g. `--reuse-tables`) that keeps the existing `labels.csv`, `meta.csv` and `splits/` in `NS_DATA`, checks them against the SHA-256 values in checkpoint 04 (labels, meta, `LOCK.sha256` `576f9795...`) and stops if any differs, then writes only the windows, `PACKAGE_INFO.json` and `MANIFEST.sha256`. Test it on the fake package; push.
 3. Run `package.py --reuse-tables` on every group except `tueg_y` seizure removal (TUEG has no seizure times: that happens after stage 1, in phase 2). Settings (`shared/DECISIONS.md`, 28-29 Nov): skip the first 60 s of every recording; clip at +/- 800 µV (no amplitude rejection, diagnosis and stage 1 alike); flat rules as before; photic-stimulation windows removed; missing or whole-recording-flat electrodes interpolated if 1-2, recording dropped if 3 or more; **clean minutes per patient as recorded in `shared/DECISIONS.md` after checkpoint 05** (same cap for every patient; patients with fewer keep what they have). Use 10 processes; keep the PC awake.
 4. Cut timed seizures +/- 60 s for TUEP (16 patients) and TUSZ Y (104 patients) with `seizure_cut.py`.

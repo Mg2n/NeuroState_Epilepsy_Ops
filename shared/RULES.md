@@ -32,13 +32,14 @@ git diff --cached | grep -E "[a-z]{8}_s[0-9]{3}"                                
 8. **Never tune on a test set.** Settings are chosen on validation patients from the training folds (or TUSZ dev) only. Thresholds for T2-T4 are fixed on T1 validation data.
 9. **T4 (Nigeria, Guinea-Bissau) is opened once**, at the very end, when the director's prompt says so.
 10. **Report every result**, including weak or negative ones, with confidence intervals. Never rerun something until it "looks better".
-11. **Every compared version of a job unit runs on the same machine** (scratch vs pretrained, runs A/B/C, model levels being compared). Moving work means moving whole fold-blocks, never one arm.
+11. **Every compared version of a job unit runs on the same machine.** A unit = one outer fold of one repeat with one network seed, with all its compared versions (runs A-C, both pretraining arms, every model level). Once a PC has run or claimed any part of a unit, it owns the whole unit, including levels released later. Moving work means moving whole units, never one arm, run or level.
 
 ## Reproducibility
 
 12. Same `NeuroState_V2` commit for all jobs of a comparison. Record the commit hash in every checkpoint and every `results.json`.
 13. Fixed seeds: fold seed = 100 x repeat + fold; network seed offsets 1000 x k (k = 0..4).
-14. `torch.backends.cudnn.deterministic = True`, `torch.backends.cudnn.benchmark = False`. Full 32-bit for CNNs. The foundation model may use mixed precision, with the same setting for both arms, recorded in `results.json`.
+14. `torch.backends.cudnn.deterministic = True`, `torch.backends.cudnn.benchmark = False`. Full 32-bit for CNNs. The foundation model uses bf16 mixed precision (decided 29 Nov) on every PC and in both arms, recorded in `results.json`.
+14a. Nobody looks at confirmation T1 / T2 / T3 metrics until every confirmation unit of every level is done. Rolling merges before that report completeness and errors only, never scores.
 15. A finished job is never rerun under the same job ID. A rerun gets a new ID and a note.
 16. Every `results.json` records GPU name, driver, CUDA and PyTorch versions.
 

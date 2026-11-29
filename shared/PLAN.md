@@ -85,7 +85,7 @@ Secondary analysis, no retraining: the same models scored on the first 1, 2, 5, 
 | 4. Confirmation | Stage 1 for chosen models, seeds 0-4 (PC2 may take 3-4); 6 fold-blocks | 6 fold-blocks | 3 fold-blocks | Level 0 confirmation, late fusion, rolling merge |
 | 5. Final tests | 10-channel copies | 10-channel copies | Helps if behind | T2, T3, T4 once; statistics, tables, figures |
 
-A fold-block = one fold of one repeat with all 5 seeds. The 6 / 6 / 3 split is fixed after the timing test.
+**Updated 29 Nov (faster split, `shared/DECISIONS.md`):** the unit is one fold of one repeat with one seed (75 units), all compared versions on one PC. Shared by measured speed, about 29 / 29 / 17 units for PC1 / PC2 / PC3, longest first; the last 8-10 in a shared pool. Stage 1 seeds 1-4 are trained during screening (foundation model on PC2, small models on PC4). Confirmation is released level by level. Foundation model in bf16. 2-3 small-model jobs side by side per GPU if the timing test allows. Target: about 1 week of computing instead of 2. All numbers are estimates until the PC2 and PC3 timing tests.
 
 ## Because the PCs are in different places
 

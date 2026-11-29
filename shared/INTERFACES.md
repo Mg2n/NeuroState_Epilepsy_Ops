@@ -44,6 +44,7 @@ NS_DATA/
 - T1 folds: `StratifiedGroupKFold(5, shuffle=True, random_state=100*r)`; validation: stratified 15% of the training patients with `random_state=100*r+f`.
 - `label` values: `epilepsy`, `no_epilepsy`, `normal_eeg`. `group` values: `tuep_epi`, `tuep_ctrl`, `tueg_y`, `tusz_y`, `tuab_train`, `tuab_eval`, `tusz_seiz`, `nigeria`, `guinea_bissau`.
 - Channel order (19): `FP1 FP2 F7 F3 FZ F4 F8 T3 C3 CZ C4 T4 T5 P3 PZ P4 T6 O1 O2`. Channel order (10): `F7 F3 F4 F8 T3 T4 T5 T6 O1 O2`.
+- Loading (29 Nov): jobs **memory-map** the `.npz` / `.npy` files (float16 on disk) and convert to float32 per batch; they never copy a whole training set into RAM as 32-bit. Several jobs on one PC then share the operating system's file cache.
 - 128 Hz, average reference, 4-s windows, no overlap. Both bands are cut from the same cleaned continuous signal, so `x[i]` and `x_ms[i]` are the same 4 seconds.
 - The foundation model may need another sampling rate (LaBraM and CBraMod are reported to use 200 Hz): it resamples `x` on the fly inside its wrapper; the package stays at 128 Hz.
 
@@ -126,5 +127,7 @@ NS_RESULTS/<job_id>/
 ```
 
 Every T1 job also predicts the T2 and T3 held-out patients (they are never used for any choice), so the final tests need no retraining. T4 is predicted only by the 10-channel jobs at the end (round `t4`).
+
+**Shared pool of units (29 Nov).** The last 8-10 confirmation units are in a pool. Before starting a pool unit, a PC writes `PCn/units/claims.md` (one line: unit, PC, time), commits, `git pull --rebase`, pushes, then checks every PC's `claims.md`: if another PC claimed the same unit earlier, it drops the claim and takes the next one. A claimed unit belongs to that PC for all its levels (rule 11).
 
 A finished job is never overwritten. A rerun gets a new ID with suffix `_rerun1`.

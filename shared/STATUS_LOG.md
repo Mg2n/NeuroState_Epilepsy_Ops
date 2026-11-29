@@ -19,6 +19,11 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 
 ## Log
 
+### 29 Nov 2026, PC1's faster-split proposal
+- Points 1-7 accepted with conditions (`shared/DECISIONS.md`); rule 11 reworded (unit = fold, repeat, seed, all compared versions; a claimed unit belongs to one PC for all levels); new rule 14a (no confirmation scores until every level is done); bf16 for the foundation model after PC2/02's check; memory-mapped loading; shared pool with claims. 3 seeds for the foundation model: not now.
+- Prompts updated: PC2/01 (side-by-side timing, memory-mapped data), PC2/02 (bf16 check), PC3/01 (memory-mapped `PatientSet`, `--parallel`, units and pool), PC1/06 (fast folder on C:).
+- **PC2, PC3 and PC4 have not started yet** (no checkpoints). Their setup and code prompts are the main thing holding up phase 1 timing tests now.
+
 ### 29 Nov 2026, after PC1 checkpoint 04 and PC1's questions on raw upload and minutes
 - PC1 04 DONE: labels rebuilt (2,414 patients; the normal-EEG patient with a TUSZ seizure annotation moved to stage 1 only), `--expect` 0 mismatches, every leak check 0, splits locked (`576f9795...`).
 - Reviewed the 28 Nov cleaning choices against the literature. **Changed:** skip the first 60 s and clip at +/- 800 µV (standard TUH preprocessing) instead of no skip and a 300 µV rejection; minutes per patient no longer 5 but an equal cap M (5-20) set from the data by a fixed rule (most interictal activity appears only within the first 20 minutes). **Kept:** conflict exclusion, interpolation of 1-2 electrodes, photic removal. Training draws the same number of windows per patient per epoch. Secondary analysis: scores from the first 1 / 2 / 5 / 10 / M minutes.
