@@ -51,5 +51,5 @@ Because no two writers share a file, `git pull --rebase` before every push is al
 
 ## Before anyone starts
 
-- Every person using PC1-PC4 has signed the TUH data-use agreement, and copies to PC2-PC4 are confirmed allowed.
+- Every person using PC1-PC5 has signed the TUH data-use agreement, and copies to PC2-PC5 are confirmed allowed.
 - Everyone has push access to this repo and to `NeuroState_V2`.
