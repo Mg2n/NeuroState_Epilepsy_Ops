@@ -7,7 +7,7 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 | PC | Prompts released | Next to run | Waiting for |
 |---|---|---|---|
 | PC1 | 00-04 (DONE), 05, 06, 07 | `05_cleaning_and_minutes` | nothing for 05; 06 waits for M and the signer list; 07 waits for 06 and TUH's OK |
-| PC2 | 00 (run, not yet on GitHub), 01 | `01_model_code` | PC2 checkpoint 00 pushed (needs write access to the ops repo) |
+| PC2 | 00 (PARTIAL, accepted: Python 3.14.3), 01 | `01_model_code` | nothing; needs write access to NeuroState_V2 to push its code |
 | PC3 | 00, 01 | `00_setup` | nothing |
 | PC4 | 00 (DONE), 01 (PARTIAL: code not pushed, no access), 02 | `02_merge_code` | PC3 checkpoint 01; write access to NeuroState_V2 to push its code; free disk space before the package |
 | PC5 | 00, 01 | `00_setup` | nothing (joined 29 Nov) |
@@ -19,6 +19,9 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 **PC1/04 released 28 Nov and DONE.** Splits locked: `LOCK.sha256` `576f9795...`.
 
 ## Log
+
+### 30 Nov 2026, PC2 checkpoint 00 on GitHub
+- PC2 00 pushed after `qqbq` got write access to the ops repo. PARTIAL only for Python 3.14.3: accepted (decision of 30 Nov). RTX 5070, speed 1.04 of PC1, workspace `C:\NeuroState_Workspace` (NVMe SSD, 236 GB free). **PC2 may run `01_model_code` now.**
 
 ### 30 Nov 2026, after PC1 checkpoint 05, PC4 checkpoint 01 and PC2's setup (seen as a screenshot)
 - PC1 05 DONE (64 tests): cleaning changes pushed; clean minutes measured for all 2,097 patients. **M = 14** set by the rule (15 fails in three groups). Package at M = 14 about 48 GB, build about 1.3 h plus stage 1. Answers: skip also on the external sets; clip after the filter; add `clip_frac` and `side_variables.csv`; stage 1 sampling defined; `NS_TRANSFER` is `H:\My Drive\NeuroState_Transfer`. PC1/06 updated.
