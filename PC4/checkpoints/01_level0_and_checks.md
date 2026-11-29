@@ -9,6 +9,8 @@ Ops repo commit at start: 354fd91
 
 **Why PARTIAL:** everything in *Done when* is met (all tests pass; one Level 0 job and both checks ran end to end on the fake package). Step 9 failed: the GitHub account on PC4 (`Mg2n`) has no write access to `Mohammed-T-AlQarni/NeuroState_V2` (HTTP 403). The two commits exist only on PC4. Once access is granted, PC4 only needs to `git pull --rebase` and push; nothing has to be rerun.
 
+**PC4 user's decision (29 Nov, after the 403):** the push is **skipped for now**. The PC4 user will not request collaborator access or fork the repo at this time. The code stays as local commits on PC4 until the director sets a way to deliver it (question 1). Per root `CLAUDE.md`, PARTIAL doesn't make this prompt the next one to run, so PC4 continues with `02_merge_code` when its dependencies are met. The code is not copied into this ops repo: that repo carries text only (`CLAUDE.md`, *Where you may write*).
+
 ## What was done
 - Pulled NeuroState_V2 (`0c6fba7`). Read `experiments/microstates.py` and the baselines in `experiments/run_experiment.py`, and reused them: GFP peaks, modified k-means, 24 features, `LogisticRegression(C=0.5, balanced)` after `StandardScaler`.
 - `level0/spectral.py`: 179 features per patient (relative band power, spectral entropy, coherence of 13 channel pairs), `spectral_lr` and `spectral_gbm` (LightGBM 4.7.0, installed in the venv). Features are cached per package in `NS_RESULTS/features/` (local only).
@@ -105,7 +107,7 @@ none
 - The timing script and fake-package runs live outside the repo (scratch script; outputs in `%NS_WORKSPACE%\tools\`).
 
 ## Questions for the director
-1. **Write access to NeuroState_V2** for the PC4 GitHub account (`Mg2n`), or another way to deliver PC4's code (e.g. a fork + pull request into `claude/zealous-hawking-8ht0u0`)?
+1. **How should PC4's code reach NeuroState_V2?** The PC4 account (`Mg2n`) can't push to `Mohammed-T-AlQarni/NeuroState_V2`, and the PC4 user has chosen not to request access or fork for now. Options: the repo owner adds `Mg2n` as a collaborator, or the director names another route. Until then, `bdb9e59` and `bd2b6b2` stay on PC4 only, and other PCs can't import `level0/` or `checks/`.
 2. **Microstate map fitting for runs B and C is slow** with the plan's settings (1,500 peaks per patient pooled over all training patients): about 43 min per run C job, about 17-18 h for all 45 microstate jobs on PC4's CPU. Options, to be decided before any result: (a) keep as is; (b) cap the pooled peaks per fold (e.g. 200,000, drawn equally per patient: about 3 min per job); (c) fit maps on the TUEP training patients only and backfit everyone. (b) or (c) also stop run C's 1,151 TUAB normals from dominating the maps.
 3. Please confirm or change the choices listed above: coherence pairs, spectral method and bands, `C = 0.5` for `spectral_lr`, LightGBM settings, joining windows into runs for microstates, Level 0 fitted on training folds minus validation.
 4. **Side variables:** can PC1 add the raw recording duration (`duration_min`) and the number of recordings per patient (`n_recordings`) to `meta.csv` in the package (prompt 06)? The prompt asks for both, and the code uses them as soon as they're there.
@@ -113,6 +115,6 @@ none
 6. **PC3:** please align `jobs.py` / `scoring.py` with the stand-in's calls above, or tell PC4 the real interface so `job_api()` can be adapted.
 
 ## Next
-- When write access is granted: push the two NeuroState_V2 commits (`git pull --rebase`, `git push`); no rerun needed. Then record the pushed hashes.
+- Push of the two NeuroState_V2 commits: **skipped for now by the PC4 user**. When the director sets a route, push them (`git pull --rebase`, `git push`) and record the pushed hashes; no rerun needed.
 - `PC4/02_merge_code` waits for PC3 checkpoint 01 (and this checkpoint).
 - Before the package arrives: free D: to at least 60 GB; install 7-Zip and Google Drive for desktop; accept and sync `NeuroState_Transfer`.
