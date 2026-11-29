@@ -29,8 +29,8 @@ Write the chosen paths into checkpoint 00. Later prompts use them.
 |---|---|
 | 0 | Setup, benchmark; code for Level 0, the shortcut checks and the merge |
 | 1 | Side-variable model, dataset detector, Level 0 run A |
-| 2 | Level 0 runs B and C once TUEG Y is cleaned |
-| 3 | Merge; pick the best setting per level on validation data only; write the choice down |
+| 2 | Stage 1 seeds 1-4 of the small deep models (EEGNet, Deep4, Shallow, hybrid, sequence CNN; scored on TUSZ dev only); Level 0 runs B and C once TUEG Y is cleaned |
+| 3 | Merge; pick the best setting per level on validation data only, level by level; write each choice down |
 | 4 | Level 0 confirmation, late fusion, rolling merge to catch missing jobs |
 | 5 | T2 and T3 (thresholds fixed on T1 validation data), T4 once, statistics, tables, figures |
 

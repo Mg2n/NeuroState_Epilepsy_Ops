@@ -54,7 +54,8 @@ NS_DATA/
 |---|---|---|
 | `labels.py`, `splits.py`, `preprocess.py`, `seizure_cut.py`, `package.py` | PC1 | Label tables, split files, preprocessing, seizure removal, data package + manifest |
 | `stage1.py` | PC1 | Seizure pretraining and detector inference |
-| `models/` (`eegnet.py` wrapper, `braindecode_models.py`, `hybrid.py`, `seqcnn.py`, `foundation.py`, `pooling.py`) | PC2 | Model wrappers, attention pooling |
+| `models/` (`eegnet.py` wrapper, `braindecode_models.py`, `hybrid.py`, `seqcnn.py`, `pooling.py`) | PC2 | Model wrappers, attention pooling |
+| `models/foundation.py`, `requirements_foundation.txt` | PC5 | LaBraM / CBraMod wrappers and their packages |
 | `sampler.py` | PC2 | The same number of windows per patient per epoch, balanced batches (window level), patient bags (attention pooling) |
 | `train.py` | PC2 | Fit and predict for every deep model: from scratch or from a stage 1 checkpoint, both pooling modes, early stopping |
 | `scoring.py`, `stats.py` | PC3 | Patient-level metrics, bootstrap, corrected t-test, seizure metrics |

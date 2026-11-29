@@ -4,7 +4,7 @@ Operations repo for the NeuroState epilepsy study on the TUH data: **who runs wh
 
 - The **model code** lives in [`Mohammed-T-AlQarni/NeuroState_V2`](https://github.com/Mohammed-T-AlQarni/NeuroState_V2) (shared branch, see `shared/PLAN.md`). This repo holds no code, no data and no results per patient.
 - The **plan** is the *Final Epilepsy Plan* (24 Nov 2026) and the *GPU Work Split v2* (27 Nov 2026). `shared/PLAN.md` is the short version Claude Code works from.
-- The four PCs are in **different places**. They share this repo (text only) and one private Google Drive folder for encrypted archives (data package, model weights, per-patient predictions): see `shared/TRANSFER.md`.
+- The five PCs are in **different places**. They share this repo (text only) and one private Google Drive folder for encrypted archives (data package, model weights, per-patient predictions): see `shared/TRANSFER.md`.
 
 Research use only: none of this is a diagnostic test.
 
@@ -20,7 +20,7 @@ shared/
   TRANSFER.md              how data, weights and predictions move between PCs (encrypted, private Drive)
   STATUS_LOG.md            the director's log: what is done, what is next
   CHECKPOINT_TEMPLATE.md   the form every checkpoint fills in
-PC1/ PC2/ PC3/ PC4/
+PC1/ PC2/ PC3/ PC4/ PC5/
   CLAUDE.md                that PC's role, paths and current phase
   STATUS.md                that PC's current state (updated at every checkpoint)
   prompts/                 the prompts for that PC, in order (00_, 01_, ...)
@@ -44,7 +44,7 @@ The director (Claude, in the planning chat) reads every checkpoint, updates `sha
 
 | Who | Writes |
 |---|---|
-| PC1 ... PC4 | only their own `PCn/` folder (STATUS.md, checkpoints/, task folders) |
+| PC1 ... PC5 | only their own `PCn/` folder (STATUS.md, checkpoints/, task folders) |
 | Director | `shared/`, every `PCn/prompts/`, every `PCn/CLAUDE.md` |
 
 Because no two writers share a file, `git pull --rebase` before every push is always clean.

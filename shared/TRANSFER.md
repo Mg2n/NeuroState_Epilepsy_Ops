@@ -8,8 +8,8 @@ Team decision, 28 Nov 2026 (replaces the SSD plan). Recommended: confirm with th
 
 - One Google Drive folder, `NeuroState_Transfer`, **owned by the PC1 user** in their own 2 TB Drive (decided 29 Nov: PC1 uploads almost everything, and uploads count against the uploader).
 - In the share settings, turn **off** "Editors can change permissions and share".
-- Shared **by name** only with the Google accounts of people who signed the TUH data-use agreement (the list of signers is kept by the team, by first name, in `shared/DECISIONS.md`; email addresses never go in the repo): **Editor** for PC1-PC3 (they upload), Editor or Viewer for PC4. General access: **Restricted**. Never "anyone with the link".
-- **Storage counts against the uploader's account**, not the folder owner's: a file uploaded by PC1 uses PC1's Drive storage. PC1's account has 2 TB (29 Nov), enough for the package, the stage 1 checkpoints, the predictions and the raw archives (about 310 GB). Downloading uses no storage, so PC2-PC4 can use free accounts as long as they upload only small files (predictions, a few MB). Before every upload, check that the uploader's free Drive storage is at least 1.2 x the archive size.
+- Shared **by name** only with the Google accounts of people who signed the TUH data-use agreement (the list of signers is kept by the team, by first name, in `shared/DECISIONS.md`; email addresses never go in the repo): **Editor** for PC1-PC3 and PC5 (they upload), Editor or Viewer for PC4. General access: **Restricted**. Never "anyone with the link".
+- **Storage counts against the uploader's account**, not the folder owner's: a file uploaded by PC1 uses PC1's Drive storage. PC1's account has 2 TB (29 Nov), enough for the package, the stage 1 checkpoints, the predictions and the raw archives (about 310 GB). Downloading uses no storage, so PC2-PC5 can use free accounts as long as they upload only small files (predictions, a few MB). Before every upload, check that the uploader's free Drive storage is at least 1.2 x the archive size.
 - Subfolders:
   ```
   NeuroState_Transfer/

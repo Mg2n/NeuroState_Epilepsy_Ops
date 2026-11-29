@@ -6,10 +6,11 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 
 | PC | Prompts released | Next to run | Waiting for |
 |---|---|---|---|
-| PC1 | 00-04 (DONE), 05, 06, 07 | `05_cleaning_and_minutes` | nothing for 05; 06 waits for M (director, after checkpoint 05); 07 waits for 06 and the recorded TUH OK |
-| PC2 | 00, 01, 02 | `00_setup` | nothing: PC1 checkpoint 00 is DONE |
-| PC3 | 00, 01 | `00_setup` | nothing: PC1 checkpoint 00 is DONE |
+| PC1 | 00-04 (DONE), 05, 06, 07 | `05_cleaning_and_minutes` | nothing for 05; 06 waits for M and the signer list; 07 waits for 06 and TUH's OK |
+| PC2 | 00, 01 | `00_setup` | nothing |
+| PC3 | 00, 01 | `00_setup` | nothing |
 | PC4 | 00, 01, 02 | `00_setup` | nothing (02 also waits for PC3 checkpoint 01) |
+| PC5 | 00, 01 | `00_setup` | nothing (joined 29 Nov) |
 
 **Code:** NeuroState_V2, branch `claude/zealous-hawking-8ht0u0`. Setup and benchmark commit: `8c6824e`. The commit for each comparison is fixed here before phase 2.
 
@@ -18,6 +19,10 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 **PC1/04 released 28 Nov and DONE.** Splits locked: `LOCK.sha256` `576f9795...`.
 
 ## Log
+
+### 29 Nov 2026, PC5 joins
+- PC5 (RTX 4070 Ti SUPER, memory to confirm) added: folder, `CLAUDE.md`, prompts 00 (setup) and 01 (foundation-model wrappers, bf16 check, LaBraM vs CBraMod report, moved from PC2/02).
+- New split (`shared/PLAN.md`): screening folds 0-1 PC2, 2-3 PC5, 4 PC3, PC1 free for stage 1 and the TUEG seizure cut; stage 1 FM seeds 1-2 PC2, 3-4 PC5, small-model seeds 1-4 PC4; confirmation about 17 / 22 / 12 / 24 units for PC1 / PC2 / PC3 / PC5 plus the pool. Together about 3.6-3.9 RTX 5070s.
 
 ### 29 Nov 2026, PC1's faster-split proposal
 - Points 1-7 accepted with conditions (`shared/DECISIONS.md`); rule 11 reworded (unit = fold, repeat, seed, all compared versions; a claimed unit belongs to one PC for all levels); new rule 14a (no confirmation scores until every level is done); bf16 for the foundation model after PC2/02's check; memory-mapped loading; shared pool with claims. 3 seeds for the foundation model: not now.

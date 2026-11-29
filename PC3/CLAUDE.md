@@ -29,9 +29,9 @@ Write the chosen paths into checkpoint 00. Later prompts use them.
 |---|---|
 | 0 | Setup, benchmark; code for scoring, statistics, the job runner and progress saving |
 | 1 | Timing test on real data, including the foundation model on 8 GB |
-| 2 | Screening fold 2, run A |
-| 3 | Screening fold 2, runs B and C |
-| 4 | 3 confirmation fold-blocks |
+| 2 | Screening fold 4, run A |
+| 3 | Screening fold 4, runs B and C |
+| 4 | Its confirmation units (about 12 of 75; small models if the foundation model doesn't fit in 8 GB), then the shared pool |
 | 5 | Helps if another PC is behind |
 
 ## Task folders

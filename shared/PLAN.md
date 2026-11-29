@@ -65,27 +65,32 @@ Preregistered comparisons (corrected resampled t-test on T1 AUC, patient bootstr
 
 Secondary analysis, no retraining: the same models scored on the first 1, 2, 5, 10 and M clean minutes of each test patient.
 
-## Machines
+## Machines (updated 29 Nov: PC5 joined)
 
 | PC | GPU | Speed vs 5070 | Role |
 |---|---|---|---|
-| PC1 (data PC, holds the TUH drive) | RTX 5070, 12 GB; i5-14400F, 32 GB RAM | 1.0 | Label tables, splits, preprocessing, seizure removal, stage 1 pretraining, then GPU units |
-| PC2 | RTX 5070, 12 GB | ~1.0 | GPU units incl. the foundation model |
-| PC3 | RTX 3070, 8 GB | ~0.6 (to measure) | GPU units; foundation-model batch size to check on 8 GB |
-| PC4 | RTX 2060, 6 GB (or 12) | ~0.3 (to measure) | Level 0 (CPU), shortcut checks, late fusion, merging, statistics, figures; light GPU jobs |
+| PC1 (data PC, holds the TUH drive) | RTX 5070, 12 GB; i5-14400F, 32 GB RAM | 1.0 | Labels, splits, package, seizure removal, stage 1 seed 0 for every deep model, then GPU units |
+| PC2 | RTX 5070, 12 GB | ~1.0 | Model code; GPU units incl. the foundation model; stage 1 foundation-model seeds 1-2 |
+| PC3 | RTX 3070, 8 GB | ~0.6 (to measure) | Scoring and job runner; GPU units (small models if the foundation model doesn't fit in 8 GB) |
+| PC4 | RTX 2060, 6 GB (or 12) | ~0.3 (to measure) | Level 0 (CPU), shortcut checks, merging, statistics; stage 1 seeds 1-4 of the small deep models |
+| PC5 | RTX 4070 Ti SUPER, 16 GB (to confirm) | ~1.0-1.1 (to measure) | Foundation-model wrappers and report; GPU units incl. the foundation model; stage 1 foundation-model seeds 3-4 |
+
+Together about 3.6-3.9 RTX 5070s (2.7-2.9 before PC5).
 
 ## Phases (who does what)
 
-| Phase | PC1 | PC2 | PC3 | PC4 |
-|---|---|---|---|---|
-| 0. Before anything | Setup, version check, benchmark script, code for labels / splits / preprocessing | Setup, version check, benchmark, code for model wrappers + foundation model | Setup, version check, benchmark, code for scoring + job runner | Setup, version check, benchmark, code for Level 0, shortcut checks, merge |
-| 1. Prepare | Label tables, split files, preprocessing (19 + 10 ch), timed seizures cut, checksums, **data package uploaded (encrypted) to the shared Drive** | Timing test on real data (incl. foundation model) | Timing test on real data (foundation model on 8 GB) | Side-variable model, dataset detector, Level 0 run A |
-| 2. Stage 1 + screening run A | Stage 1, every deep model, seed 0; score once on TUSZ eval; detector over TUEG Y; cut seizures | Screening folds 0-1, run A | Screening fold 2, run A | Level 0 runs B, C once TUEG Y is cleaned |
-| 3. Screening runs B, C | Screening folds 3-4, runs A-C | Folds 0-1, runs B, C | Fold 2, runs B, C | Merge; pick best setting per level on validation data |
-| 4. Confirmation | Stage 1 for chosen models, seeds 0-4 (PC2 may take 3-4); 6 fold-blocks | 6 fold-blocks | 3 fold-blocks | Level 0 confirmation, late fusion, rolling merge |
-| 5. Final tests | 10-channel copies | 10-channel copies | Helps if behind | T2, T3, T4 once; statistics, tables, figures |
+| Phase | PC1 | PC2 | PC3 | PC4 | PC5 |
+|---|---|---|---|---|---|
+| 0. Before anything | Setup, benchmark, data code (done) | Setup; model code, pooling, sampler, training | Setup; scoring, statistics, job runner | Setup; Level 0, shortcut checks, merge | Setup; foundation-model wrappers, bf16 check, report |
+| 1. Prepare | Cleaning + minutes (M); package; **encrypted upload** | Download; timing test | Download; timing test (foundation model on 8 GB) | Download; side-variable model, dataset detector, Level 0 run A | Download; timing test (foundation model first) |
+| 2. Stage 1 + screening run A | Stage 1 seed 0, every deep model; score once on TUSZ eval; detector over TUEG Y; seizure cut | Screening folds 0-1, run A; stage 1 FM seeds 1-2 | Screening fold 4, run A | Stage 1 seeds 1-4 of the small deep models; Level 0 runs B, C once TUEG Y is cleaned | Screening folds 2-3, run A; stage 1 FM seeds 3-4 |
+| 3. Screening runs B, C | Helps where behind (whole folds) | Folds 0-1, runs B, C | Fold 4, runs B, C | Merge; best setting per level on validation data, level by level | Folds 2-3, runs B, C |
+| 4. Confirmation (75 units, level by level) | ~17 units | ~22 units | ~12 units | Level 0 confirmation, late fusion, rolling merge (completeness only) | ~24 units |
+| 5. Final tests | 10-channel copies | 10-channel copies | Helps if behind | T2, T3, T4 once; statistics, tables, figures | 10-channel copies |
 
-**Updated 29 Nov (faster split, `shared/DECISIONS.md`):** the unit is one fold of one repeat with one seed (75 units), all compared versions on one PC. Shared by measured speed, about 29 / 29 / 17 units for PC1 / PC2 / PC3, longest first; the last 8-10 in a shared pool. Stage 1 seeds 1-4 are trained during screening (foundation model on PC2, small models on PC4). Confirmation is released level by level. Foundation model in bf16. 2-3 small-model jobs side by side per GPU if the timing test allows. Target: about 1 week of computing instead of 2. All numbers are estimates until the PC2 and PC3 timing tests.
+Screening uses one repeat (r0), 5 folds, seed 0; a screening fold keeps all its versions on one PC. If the foundation model doesn't fit on PC3, fold 4 moves whole to PC1. Confirmation shares are fixed after the timing tests (by measured speed, longest units first); the last 8-10 units go in the shared pool. A unit = one fold of one repeat with one seed (rule 11).
+
+**Updated 29 Nov (faster split, `shared/DECISIONS.md`):** foundation model in bf16; 2-3 small-model jobs side by side per GPU if the timing test allows; stage 1 seeds 1-4 trained during screening; confirmation released level by level. Target: about 4-5 days of computing. All numbers are estimates until the timing tests.
 
 ## Because the PCs are in different places
 

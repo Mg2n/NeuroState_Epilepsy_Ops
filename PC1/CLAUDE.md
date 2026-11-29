@@ -30,9 +30,9 @@ If the work would be faster with prepared files on the 2 TB SSD, ask the user fi
 |---|---|
 | 0 | Setup, the shared benchmark (`bench_gpu.py`), the fake data package (`fake_data.py`), code for labels, splits, preprocessing, seizure removal, data package |
 | 1 | Real label tables and split files; preprocessing (19 + 10 channels); timed seizures cut; data package + checksum list; **encrypted upload to the shared Drive** |
-| 2 | Stage 1 seizure pretraining (every deep model, seed 0), scored once on TUSZ eval; detector over TUEG Y; seizure cut; updated package |
-| 3 | Screening folds 3-4, runs A-C |
-| 4 | Stage 1 for the chosen models, seeds 0-4; 6 confirmation fold-blocks |
+| 2 | Stage 1 seizure pretraining, seed 0 for every deep model, scored once on TUSZ eval; detector over TUEG Y; seizure cut; updated package |
+| 3 | Helps where screening is behind (whole folds) |
+| 4 | Its confirmation units (about 17 of 75), then the shared pool |
 | 5 | 10-channel copies of the final models |
 
 PC1 is on the critical path: other PCs wait for its data package and stage 1 checkpoints. Report delays in the checkpoint as soon as you see them.

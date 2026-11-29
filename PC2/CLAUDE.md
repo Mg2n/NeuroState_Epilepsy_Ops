@@ -1,4 +1,4 @@
-# PC2: RTX 5070, GPU units and the foundation model
+# PC2: RTX 5070, model code and GPU units
 
 Read the root `CLAUDE.md` and everything in `shared/` first. This file adds what is specific to PC2.
 
@@ -26,17 +26,16 @@ Write the chosen paths into checkpoint 00. Later prompts use them.
 
 | Phase | PC2 does |
 |---|---|
-| 0 | Setup, benchmark; code for the model wrappers, attention pooling, balanced sampler; foundation-model wrappers and the LaBraM vs CBraMod report |
+| 0 | Setup, benchmark; code for the model wrappers, attention pooling, sampler and training (the foundation-model wrappers moved to PC5 on 29 Nov) |
 | 1 | Timing test on real data, including the foundation model |
-| 2 | Screening folds 0-1, run A (scratch first, pretrained arms as checkpoints arrive) |
+| 2 | Screening folds 0-1, run A (scratch first, pretrained arms as checkpoints arrive); stage 1 foundation-model seeds 1-2 |
 | 3 | Screening folds 0-1, runs B and C |
-| 4 | 6 confirmation fold-blocks; may take stage 1 seeds 3-4 from PC1 |
+| 4 | Its confirmation units (about 22 of 75), then the shared pool |
 | 5 | 10-channel copies of the final models |
 
 ## Task folders
 
 - `model_wrappers/`: notes, parameter counts, timings for the model code.
-- `foundation_model/`: the LaBraM vs CBraMod report and timings.
 - `units/`: PC2's job list and aggregate fold metrics.
 
 Only aggregate numbers go in these folders. Per-patient files stay in `NS_RESULTS` and travel only as encrypted archives through the shared Drive (`shared/TRANSFER.md`).
