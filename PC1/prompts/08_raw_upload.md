@@ -1,7 +1,7 @@
-# PC1 / 07: upload the raw recordings the study uses (encrypted)
+# PC1 / 08: upload the raw recordings the study uses (encrypted)
 
 Phase: 1
-Depends on: `PC1/checkpoints/06_preprocess_and_package.md` (the package is uploaded first); `shared/DECISIONS.md` records TUH's authorization for sharing within the team (recorded 29 Nov)
+Depends on: `PC1/checkpoints/07_core_verify_and_upload.md` (the package is uploaded first); `shared/DECISIONS.md` records TUH's authorization for sharing within the team (recorded 29 Nov)
 Writes code to: nothing (a local list of files to pack is fine, kept outside git)
 
 ## Goal

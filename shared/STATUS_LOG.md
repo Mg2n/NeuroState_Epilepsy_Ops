@@ -7,7 +7,7 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 | PC | Prompts released | Next to run | Waiting for |
 |---|---|---|---|
 | PC1 | 00-04 (DONE), 05, 06, 07 | `05_cleaning_and_minutes` | nothing for 05; 06 waits for M and the signer list; 07 waits for 06 and TUH's OK |
-| PC2 | 00 (PARTIAL, accepted: Python 3.14.3), 01 | `01_model_code` | nothing; needs write access to NeuroState_V2 to push its code |
+| PC2 | 00 (PARTIAL, accepted), 01 (PARTIAL: code not pushed, 403) | none released | write access to NeuroState_V2 (then `git push` of its 3 commits); the package |
 | PC3 | 00, 01 | `00_setup` | nothing |
 | PC4 | 00 (DONE), 01 (PARTIAL: code not pushed, no access), 02 | `02_merge_code` | PC3 checkpoint 01; write access to NeuroState_V2 to push its code; free disk space before the package |
 | PC5 | 00, 01 | `00_setup` | nothing (joined 29 Nov) |
@@ -19,6 +19,12 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 **PC1/04 released 28 Nov and DONE.** Splits locked: `LOCK.sha256` `576f9795...`.
 
 ## Log
+
+### 30 Nov 2026, after PC2 checkpoint 01 and PC1 checkpoint 06
+- PC2 01 PARTIAL only for the push (403): all level 1-2 models train and predict through `fit` / `predict_patients`; deterministic; side-by-side EEGNet jobs give 1.37x (2) and 1.77x (3) total throughput with identical results. Its 6 questions answered (`shared/DECISIONS.md`).
+- PC1 06 PARTIAL: **package built**, 43.42 GB, 5,166 files, verify OK, locked tables unchanged; 2,094 of 2,097 patients have windows (64 under 14 min, 3 none); stage 1 1,045,396 windows (36,094 seizure), 541 / 47 / 43 patients. Built with NeuroState_V2 `e0e68f8`. Upload waits for the Drive sharing. Its 6 questions answered.
+- New PC1 prompt **07_core_verify_and_upload** (`--verify --core`, then the upload); raw upload renumbered **08**. INTERFACES: four window keys, window count, `windows_at`, stage 1 checkpoint format, one Koenig-matched map function. PC3/01 updated.
+- **Blocking:** write access to NeuroState_V2 for `qqbq` (PC2) and `Mg2n` (PC4); Drive folder shared with the five members; PC3 and PC5 not started.
 
 ### 30 Nov 2026, PC2 checkpoint 00 on GitHub
 - PC2 00 pushed after `qqbq` got write access to the ops repo. PARTIAL only for Python 3.14.3: accepted (decision of 30 Nov). RTX 5070, speed 1.04 of PC1, workspace `C:\NeuroState_Workspace` (NVMe SSD, 236 GB free). **PC2 may run `01_model_code` now.**

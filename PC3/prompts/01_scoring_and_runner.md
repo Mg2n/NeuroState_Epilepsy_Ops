@@ -19,7 +19,8 @@ Write and test, on the fake package, the code that turns a job ID into a finishe
 3. **`stats.py`**: patient bootstrap 95% intervals (stratified, 2000 resamples, seed 12345); Nadeau-Bengio corrected resampled t-test over folds (test/train ratio from the real fold sizes), as in `confirmation.py`; paired differences per fold for the preregistered comparisons.
 4. **`jobs.py`**:
    - Parse and build job IDs exactly as in `shared/INTERFACES.md`; reject anything else.
-   - `PatientSet` (interface in `shared/INTERFACES.md`) that **memory-maps** windows from `NS_DATA` (float16 on disk, float32 per batch), so several jobs on one PC share the file cache (decided 29 Nov).
+   - `PatientSet` (interface in `shared/INTERFACES.md`) that **memory-maps** windows from `NS_DATA` (float16 on disk, float32 per batch), so several jobs on one PC share the file cache (decided 29 Nov), with `windows_at(pid, idx, band)` that reads only the given windows (PC2's `train.py` uses it: about a third faster). Window files have four keys; read by name.
+   - Microstate maps: once per fold and run, call PC4's map-fitting function (`shared/INTERFACES.md`, *Stage 1 checkpoints and microstate maps*) on the training patients only and pass the maps to Level 0 and to `hybrid` / `seqcnn`. Until PC4's code is on NeuroState_V2, use a stand-in in `tests/` only.
    - From a job ID, assemble: training patients (T1 training fold, plus `run_B_extra` or `run_C_extra`, minus the fold's validation patients), validation patients, T1 test patients, T2 and T3 held-out patients.
    - Before anything, verify the split files against `splits/LOCK.sha256`; stop if they don't match.
    - `make_job_list(round, models, runs, repeats, folds, seeds, arms, assignment)` writes `jobs.csv` (columns as in the GPU split v2, section 8). The machine assignment comes from a small file the director provides; for testing, use any.
