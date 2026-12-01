@@ -1,10 +1,10 @@
-# PC3: RTX 3070, scoring, job runner and GPU units
+# PC3: RTX 3060 Ti, scoring, job runner and GPU units
 
 Read the root `CLAUDE.md` and everything in `shared/` first. This file adds what is specific to PC3.
 
 ## The machine
 
-- RTX 3070 (8 GB). About 0.6x the speed of a 5070 (estimate; measured in 00). CPU, RAM and disk: recorded in checkpoint 00. Windows (assumed; confirm in 00).
+- RTX 3060 Ti (8 GB), i7-9700K, 15.9 GB RAM. 0.65x the training speed of PC1 (measured in checkpoint 00). Workspace `E:\NeuroState_Workspace` on a hard disk; C: has little space, so caches are on E:.
 - No raw TUH files. PC3 works on the data package from the shared Drive, and on the fake package until then.
 - 8 GB may be tight for the foundation model: smaller batches, measured in phase 1.
 

@@ -8,7 +8,7 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 |---|---|---|---|
 | PC1 | 00-04 (DONE), 05, 06, 07 | `05_cleaning_and_minutes` | nothing for 05; 06 waits for M and the signer list; 07 waits for 06 and TUH's OK |
 | PC2 | 00 (PARTIAL, accepted), 01 (PARTIAL: code not pushed, 403) | none released | write access to NeuroState_V2 (then `git push` of its 3 commits); the package |
-| PC3 | 00, 01 | `00_setup` | nothing |
+| PC3 | 00 (DONE), 01 | `01_scoring_and_runner` | nothing; the Drive folder shared with this account before the package |
 | PC4 | 00 (DONE), 01 (PARTIAL: code not pushed, no access), 02 | `02_merge_code` | PC3 checkpoint 01; write access to NeuroState_V2 to push its code; free disk space before the package |
 | PC5 | 00, 01 | `00_setup` | nothing (joined 29 Nov) |
 
@@ -19,6 +19,10 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 **PC1/04 released 28 Nov and DONE.** Splits locked: `LOCK.sha256` `576f9795...`.
 
 ## Log
+
+### 1 Dec 2026, after PC1 checkpoint 07 and PC3 checkpoint 00
+- PC1 07 PARTIAL: `package.py --verify --core` added (NeuroState_V2 `15e4510`, 70 tests); core verify (4,535 files, 631 `seizure/` skipped) and full verify (5,166) pass. Upload waits for the sharing confirmation; then the user asks PC1 to **run PC1 prompt 07** again (a PARTIAL is not picked automatically).
+- PC3 00 DONE: RTX 3060 Ti 8 GB (not 3070), speed 0.65, all 51 packages identical, Python 3.14.0, workspace on a hard disk. Package stays on the hard disk until the timing test (option b). Names updated.
 
 ### 30 Nov 2026, after PC2 checkpoint 01 and PC1 checkpoint 06
 - PC2 01 PARTIAL only for the push (403): all level 1-2 models train and predict through `fit` / `predict_patients`; deterministic; side-by-side EEGNet jobs give 1.37x (2) and 1.77x (3) total throughput with identical results. Its 6 questions answered (`shared/DECISIONS.md`).

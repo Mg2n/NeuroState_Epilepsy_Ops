@@ -71,7 +71,7 @@ Secondary analysis, no retraining: the same models scored on the first 1, 2, 5, 
 |---|---|---|---|
 | PC1 (data PC, holds the TUH drive) | RTX 5070, 12 GB; i5-14400F, 32 GB RAM | 1.0 | Labels, splits, package, seizure removal, stage 1 seed 0 for every deep model, then GPU units |
 | PC2 | RTX 5070, 12 GB | ~1.0 | Model code; GPU units incl. the foundation model; stage 1 foundation-model seeds 1-2 |
-| PC3 | RTX 3070, 8 GB | ~0.6 (to measure) | Scoring and job runner; stage 1 seeds 1-4 of the small deep models; GPU units (small models if the foundation model doesn't fit in 8 GB) |
+| PC3 | RTX 3060 Ti, 8 GB; 15.9 GB RAM | 0.65 (measured) | Scoring and job runner; stage 1 seeds 1-4 of the small deep models; GPU units (small models if the foundation model doesn't fit in 8 GB) |
 | PC4 | RTX 2060, 6 GB; 15.8 GB RAM | 0.53 (measured) | Level 0 (CPU), shortcut checks, merging, statistics; small-model pool units at the end if free |
 | PC5 | RTX 4070 SUPER, 12 GB | ~1.0 (to measure) | Foundation-model wrappers and report; GPU units incl. the foundation model; stage 1 foundation-model seeds 3-4 |
 
