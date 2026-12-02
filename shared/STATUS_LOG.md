@@ -6,11 +6,11 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 
 | PC | Prompts released | Next to run | Waiting for |
 |---|---|---|---|
-| PC1 | 00-04 (DONE), 05, 06, 07 | `05_cleaning_and_minutes` | nothing for 05; 06 waits for M and the signer list; 07 waits for 06 and TUH's OK |
-| PC2 | 00 (PARTIAL, accepted), 01 (PARTIAL: code not pushed, 403) | none released | write access to NeuroState_V2 (then `git push` of its 3 commits); the package |
-| PC3 | 00 (DONE), 01 | `01_scoring_and_runner` | nothing; the Drive folder shared with this account before the package |
-| PC4 | 00 (DONE), 01 (PARTIAL: code not pushed, no access), 02 | `02_merge_code` | PC3 checkpoint 01; write access to NeuroState_V2 to push its code; free disk space before the package |
-| PC5 | 00, 01 | `00_setup` | nothing (joined 29 Nov) |
+| PC1 | 00-07 (DONE), 08 (PARTIAL, raw upload running), 09 | finish `08_raw_upload`, then `09_stage1_code` | 09 waits for PC2, PC3 and PC4 code on GitHub |
+| PC2 | 00, 01 (PARTIAL: push), 02 | `02_download_and_timing` | **write access to NeuroState_V2** for `qqbq`; code of PC3 and PC4 on GitHub |
+| PC3 | 00 (DONE), 01 (PARTIAL: push), 02 | `02_download_and_timing` | **write access** for `MohammedAAlasad`; code of PC2 and PC4 on GitHub; an SSD before phase 2 |
+| PC4 | 00 (DONE), 01 (PARTIAL: push), 02, 03 | `02_merge_code` | **write access** for `Mg2n`; code of PC2 and PC3 on GitHub |
+| PC5 | 00, 01 | `00_setup` | **not started** |
 
 **Code:** NeuroState_V2, branch `claude/zealous-hawking-8ht0u0`. Setup and benchmark commit: `8c6824e`. The commit for each comparison is fixed here before phase 2.
 
@@ -19,6 +19,12 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 **PC1/04 released 28 Nov and DONE.** Splits locked: `LOCK.sha256` `576f9795...`.
 
 ## Log
+
+### 2 Dec 2026, after PC1 checkpoints 07-08 and PC3 checkpoint 01
+- PC1 07 DONE: package uploaded (core 22.68 GB, stage 1 17.12 GB, 19 parts), Drive folder shared with the five members, password changed after exposure in a chat. G: backup incident found and cleaned (see `shared/DECISIONS.md`). PC1 08 PARTIAL: raw TUEP (20.78 GB) and TUAB (14.98 GB) uploaded; TUSZ and TUEG Y in progress.
+- PC3 01 PARTIAL (push only): runner, scoring, statistics, `PatientSet` with memory map / file / preload modes, progress and resume; 135 tests. Hard disk too slow for run C. Its 7 questions answered.
+- Released: PC1/09 (stage 1 code), PC2/02 and PC3/02 (push, download, real-data timing), PC4/03 (core download, shortcut checks, Level 0 run A). PC4/02 now accepts PC3/01 PARTIAL-for-push.
+- **The single biggest blocker: write access to NeuroState_V2** for `qqbq` (PC2), `MohammedAAlasad` (PC3) and `Mg2n` (PC4). Their code (models, runner, Level 0) exists but only on their PCs, and every phase 1-2 prompt needs all three on GitHub.
 
 ### 1 Dec 2026, after PC1 checkpoint 07 and PC3 checkpoint 00
 - PC1 07 PARTIAL: `package.py --verify --core` added (NeuroState_V2 `15e4510`, 70 tests); core verify (4,535 files, 631 `seizure/` skipped) and full verify (5,166) pass. Upload waits for the sharing confirmation; then the user asks PC1 to **run PC1 prompt 07** again (a PARTIAL is not picked automatically).

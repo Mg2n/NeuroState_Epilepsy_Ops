@@ -1,7 +1,7 @@
 # PC4 / 02: merge, late fusion and the report tables
 
 Phase: 0
-Depends on: `PC4/checkpoints/01_level0_and_checks.md`; `PC3/checkpoints/01_scoring_and_runner.md` (for `scoring.py`, `stats.py`, `jobs.py`)
+Depends on: `PC4/checkpoints/01_level0_and_checks.md` and `PC3/checkpoints/01_scoring_and_runner.md` (DONE, or PARTIAL only because the code push was refused); the shared branch of NeuroState_V2 contains the pushed code of PC2 (`train.py`, `models/`), PC3 (`run_job.py`, `jobs.py`, `scoring.py`) and PC4 (`level0/`, `checks/`): check with `git log origin/claude/zealous-hawking-8ht0u0` after `git fetch`; if any is missing, stop and say which
 Writes code to: NeuroState_V2 `experiments/epilepsy/merge.py`, `report.py`, `tests/test_merge.py`
 
 ## Goal
