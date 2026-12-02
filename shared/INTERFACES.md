@@ -104,7 +104,7 @@ progress.save(state: dict)   # after every epoch: model, optimiser, epoch, best 
 state = progress.load()      # None if no resume point
 ```
 
-Model names: `spectral_lr`, `spectral_gbm`, `microstates_lr`, `eegnet`, `deep4`, `shallow`, `hybrid`, `seqcnn`, `late_fusion`, `labram` or `cbramod`.
+Model names: `spectral_lr`, `spectral_gbm`, `microstates_lr`, `eegnet`, `deep4`, `shallow`, `hybrid`, `seqcnn`, `late_fusion`, `labram` (chosen 3 Dec; `cbramod` exists in the code but is not run).
 
 ## Stage 1 checkpoints and microstate maps (30 Nov)
 

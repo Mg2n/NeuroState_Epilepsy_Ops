@@ -10,15 +10,18 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 | PC2 | 00, 01 (PARTIAL: push), 02 | `02_download_and_timing` | **push its own code** (access for `qqbq`); PC3 code on GitHub |
 | PC3 | 00, 01 (PARTIAL: push), 02 | `02_download_and_timing` | **push its own code** (access for `MohammedAAlasad`); PC2 code on GitHub; an SSD before phase 2 |
 | PC4 | 00, 01 (DONE, pushed), 02, 03 | `02_merge_code` | PC2 and PC3 code on GitHub |
-| PC5 | 00, 01 (DONE, pushed), 02 | `02_download_and_timing` | the team's LaBraM / CBraMod choice; PC2 and PC3 code on GitHub |
+| PC5 | 00, 01 (DONE, pushed), 02 | `02_download_and_timing` | PC2 and PC3 code on GitHub (LaBraM chosen 3 Dec) |
 
 **Code:** NeuroState_V2, branch `claude/zealous-hawking-8ht0u0`. Setup and benchmark commit: `8c6824e`. The commit for each comparison is fixed here before phase 2.
 
-**Team decisions still open** (see `shared/DECISIONS.md`, *Open*): data-use agreement and Drive sharing for PC2-PC4 (before PC1 uploads); training defaults and preregistration (before phase 2); LaBraM or CBraMod (after PC2/02).
+**Team decisions still open** (see `shared/DECISIONS.md`, *Open*): data-use agreement and Drive sharing for PC2-PC4 (before PC1 uploads); training defaults and preregistration (before phase 2).
 
 **PC1/04 released 28 Nov and DONE.** Splits locked: `LOCK.sha256` `576f9795...`.
 
 ## Log
+
+### 3 Dec 2026, foundation model chosen
+- **The team chose LaBraM** (`shared/DECISIONS.md`, 3 Dec): T2 stays free of pretraining overlap and it is slightly faster. PC5/02's choice condition is met; PC5/02 still waits for PC2's and PC3's code on GitHub.
 
 ### 3 Dec 2026, after PC1/08, PC4/01 (pushed) and PC5/00-01
 - PC1 08 DONE: all four raw sets uploaded (172.9 GB, 88 parts). PC4 01 DONE: Level 0 and checks pushed (`a14d6ab`). PC5 00 DONE (RTX 4070 SUPER, 1.11 of PC1, 95 GB RAM, NVMe) and 01 DONE: LaBraM and CBraMod wrappers pushed (`ce124ad`), report complete; bf16 check failed for both.

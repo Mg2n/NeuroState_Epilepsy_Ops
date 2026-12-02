@@ -52,7 +52,7 @@ Validation patients for early stopping come from the TUEP training folds only.
 | 0 | Spectral features + logistic regression / gradient boosting; microstates + logistic regression (CPU) |
 | 1 | EEGNet (ours); Deep4 and Shallow ConvNet (braindecode) |
 | 2 | EEGNet + microstate hybrid; microstate sequence CNN; late fusion (ours) |
-| 3 | One foundation model: LaBraM or CBraMod, chosen before any test result |
+| 3 | One foundation model: **LaBraM** (chosen 3 Dec, before any test result) |
 
 Every deep model: with and without stage 1 seizure pretraining; attention pooling; balanced training (equal minutes, balanced batches). Fine-tuning: new output layer at lr 1e-3, then the whole network at 1e-4. Settings otherwise as in NeuroState_V2 (Adam, wd 1e-3, cosine, dropout 0.5, up to 40 epochs, patience 8).
 
