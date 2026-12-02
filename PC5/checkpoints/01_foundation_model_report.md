@@ -1,13 +1,13 @@
 # Checkpoint: PC5 / 01_foundation_model_report.md
 
-Status: PARTIAL
-Date and time: 2026-12-03 00:25 (local; started 2026-12-02 23:00)
+Status: DONE
+Date and time: 2026-12-03 00:25 (local; started 2026-12-02 23:00). Code pushed later on 2026-12-03, after write access was given.
 Machine: PC5 (NVIDIA GeForce RTX 4070 SUPER, 12 GB)
 Who ran it: PC5 user, via Claude Code
-NeuroState_V2 commit used: ce124ad (branch claude/zealous-hawking-8ht0u0, on top of origin's a14d6ab), **committed locally, not pushed**
+NeuroState_V2 commit used: ce124ad (branch claude/zealous-hawking-8ht0u0, on top of a14d6ab), **pushed**
 Ops repo commit at start: 5b58ade
 
-PARTIAL only because the code could not be pushed. NeuroState_V2 refused the push (403): the PC5 GitHub account `BoMaNa3` has write access to the ops repo but not to `Mohammed-T-AlQarni/NeuroState_V2` (`shared/DECISIONS.md`, 30 Nov, *Code access*). Both wrappers are built and tested, and `REPORT.md` is complete. The test through PC2's `fit` / `predict_patients` is still to do, because PC2's code is not on the branch (the prompt allows this). After access is given, a plain `git push` sends the commit.
+First committed as PARTIAL (ops `9866a62`) only because NeuroState_V2 refused the push (403: `BoMaNa3` had no write access yet). Access was given on 3 Dec and `ce124ad` is now on origin, so the checkpoint is DONE. Both wrappers are built and tested, and `REPORT.md` is complete. The test through PC2's `fit` / `predict_patients` is still to do, because PC2's code is not on the branch; the prompt allows that, with a short follow-up.
 
 ## What was done
 - Found both models' official code and weights. LaBraM: github.com/935963004/LaBraM (MIT, `labram-base.pth` in the repo). CBraMod: github.com/wjq-learning/CBraMod (MIT), weights on Hugging Face `weighting666/CBraMod` (Apache-2.0). Downloaded the two weight files with the user's OK to `NS_WORKSPACE\epilepsy\foundation_weights` (not in git).
@@ -68,14 +68,13 @@ Sources: parameters and speeds from `capacity12.json`; 8 GB limits from `capacit
 | No real data used | yes: fake package and synthetic tensors only |
 
 ## Code pushed to NeuroState_V2
-None pushed (403 for `BoMaNa3`). Committed locally on `claude/zealous-hawking-8ht0u0`, 1 ahead of origin:
-- `ce124ad` epilepsy: LaBraM / CBraMod wrappers, requirements_foundation.txt, tests (PC5/01)
+- `ce124ad` epilepsy: LaBraM / CBraMod wrappers, requirements_foundation.txt, tests (PC5/01). Pushed on 3 Dec (`a14d6ab..ce124ad`), after the first push was refused (403) before access was given.
 
 ## Transferred (shared Drive, `shared/TRANSFER.md`)
 none. The weight files are public and come from the authors' sources; each PC downloads them itself and the SHA-256 check confirms the same file (`python -m experiments.epilepsy.models.foundation --where`).
 
 ## Problems and deviations
-- **Code push refused (403)**, as for PC2 and PC4 before. The commit stays local; no fork, no copy elsewhere.
+- **Code push first refused (403)**, as for PC2 and PC4 before. Solved on 3 Dec: write access given, `ce124ad` pushed unchanged.
 - **Integration through PC2's `fit` / `predict_patients` not done**: PC2's `train.py` and `models/` are not on the branch. The tests use their own minimal loop. `foundation.py` sits in `models/` without a `models/__init__.py` (that file is PC2's), so PC2's `build_model` has to send `labram` / `cbramod` to `models.foundation.build_model`.
 - **bf16 check not passed**, so `AMP_DEFAULT = False` (32-bit), as the prompt says. bf16 is available with `amp=True`.
 - **The fake package has no class signal**, so its AUCs are near 0.5. I added two synthetic-signal variants inside the measurement script (the package is unchanged). The first (10 uV, 25% of windows, 4 epochs) learned nothing; the follow-up (40 uV, 50%, 8 epochs) was fixed after that result and before running it. All runs are reported.
@@ -93,8 +92,8 @@ none. The weight files are public and come from the authors' sources; each PC do
 4. **What the two arms mean for the foundation model.** I assume both arms start from the published weights: `scratch` = fine-tune directly, `pre` = stage 1 seizure pretraining first, then fine-tune. Is that right? Is a randomly initialised control also wanted (24 Nov: "always compared with the same task from scratch")? `build_model(..., pretrained=False)` supports it.
 5. **Fine-tuning recipe.** The authors use AdamW with layer-wise lr decay 0.65, lr 5e-4, weight decay 0.05 and batch 512 (LaBraM), or AdamW lr 1e-4, weight decay 5e-2, gradient clipping 1 and batch 64 (CBraMod). The plan uses the same Adam settings for every deep model. Keep the plan's settings (fair comparison), or use the chosen model's own recipe? This is for the preregistration.
 6. **Sysmem fallback on every Windows PC.** When a job needs more GPU memory than the card has, the NVIDIA driver silently spills into system RAM and the job runs 5-10x slower instead of failing. Two options: each PC user sets *CUDA - Sysmem Fallback Policy: Prefer No Sysmem Fallback* in the NVIDIA Control Panel (a system setting; nothing was changed on PC5), or batch sizes stay well under the limits in `REPORT.md`. Which?
-7. **Write access to NeuroState_V2** for `BoMaNa3` (PC5).
+7. ~~Write access to NeuroState_V2 for `BoMaNa3` (PC5).~~ Solved on 3 Dec; code pushed.
 8. **`lightgbm`.** PC4's Level 0 code needs it, but it is not in any requirements file on the branch, so 4 of PC4's tests fail on PC5's reference environment.
 
 ## Next
-Waiting for: write access to NeuroState_V2 (then `git push`), the team's choice of foundation model, and the director's answers to questions 2-5 and a follow-up prompt for the integration test once PC2's code is on the branch. PC5's phase 1 prompt (download and timing test) is not released yet. Before the data package arrives: add `NeuroState_Transfer` to My Drive and set `NS_TRANSFER` (checkpoint 00, question 1).
+Waiting for: the team's choice of foundation model, and the director's answers to questions 2-5 and a follow-up prompt for the integration test once PC2's code is on the branch. PC5's phase 1 prompt (download and timing test) is not released yet. Before the data package arrives: add `NeuroState_Transfer` to My Drive and set `NS_TRANSFER` (checkpoint 00, question 1).

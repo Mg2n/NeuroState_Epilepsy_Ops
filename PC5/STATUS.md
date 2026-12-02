@@ -1,10 +1,9 @@
 # PC5 status
 
 Phase: 0
-Last checkpoint: `01_foundation_model_report` PARTIAL (2026-12-03), only because the code push was refused (403). LaBraM and CBraMod wrappers built and tested (26 tests), `foundation_model/REPORT.md` complete. Both models meet the 4 pre-agreed criteria. The bf16 check did not pass, so the wrappers default to 32-bit. Earlier: `00_setup` DONE (speed 1.11 of PC1).
+Last checkpoint: `01_foundation_model_report` DONE (2026-12-03; first PARTIAL for the push, code pushed as NeuroState_V2 `ce124ad` once access was given). LaBraM and CBraMod wrappers built and tested (26 tests), `foundation_model/REPORT.md` complete. Both models meet the 4 pre-agreed criteria. The bf16 check did not pass, so the wrappers default to 32-bit. Earlier: `00_setup` DONE (speed 1.11 of PC1).
 Next prompt: none released yet (`PC5/prompts/` ends at 01)
 Waiting for:
-- write access to NeuroState_V2 for `BoMaNa3`; then `git push` sends local commit `ce124ad`;
 - the team's choice of LaBraM or CBraMod (`foundation_model/REPORT.md`);
 - the director's answers to checkpoint 01 questions 2-6 (bf16, input scaling and wiring with PC2's code, the two arms, fine-tuning recipe, sysmem fallback);
 - a follow-up for the integration test through PC2's `fit` / `predict_patients` (PC2's code is not on the branch yet).
