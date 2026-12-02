@@ -1,7 +1,7 @@
 # PC4 / 03: download the core package and run the shortcut checks on real data
 
 Phase: 1
-Depends on: `PC1/checkpoints/07_core_verify_and_upload.md`; `PC4/checkpoints/02_merge_code.md`; the shared branch of NeuroState_V2 contains the pushed code of PC2 (`train.py`, `models/`), PC3 (`run_job.py`, `jobs.py`, `scoring.py`) and PC4 (`level0/`, `checks/`): check with `git log origin/claude/zealous-hawking-8ht0u0` after `git fetch`; if any is missing, stop and say which
+Depends on: `PC1/checkpoints/07_core_verify_and_upload.md`; `PC4/checkpoints/02_merge_code.md`; the shared branch of NeuroState_V2 contains the pushed code of PC2 (`train.py`, `models/`) and PC3 (`run_job.py`, `jobs.py`, `scoring.py`) (check with `git log origin/claude/zealous-hawking-8ht0u0` after `git fetch`; if any is missing, stop and say which). This PC's own code was pushed in prompt 02
 Writes code to: bug fixes in own files only
 
 ## Goal

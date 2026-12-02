@@ -1,7 +1,7 @@
 # PC3 / 02: push code, download the package, timing test on real data
 
 Phase: 1
-Depends on: `PC1/checkpoints/07_core_verify_and_upload.md`; the shared branch of NeuroState_V2 contains the pushed code of PC2 (`train.py`, `models/`), PC3 (`run_job.py`, `jobs.py`, `scoring.py`) and PC4 (`level0/`, `checks/`): check with `git log origin/claude/zealous-hawking-8ht0u0` after `git fetch`; if any is missing, stop and say which
+Depends on: `PC1/checkpoints/07_core_verify_and_upload.md`; the shared branch of NeuroState_V2 contains the pushed code of PC2 (`train.py`, `models/`) and PC4 (`level0/`, `checks/`) (check with `git log origin/claude/zealous-hawking-8ht0u0` after `git fetch`; if any is missing, stop and say which). This PC's own unpushed commits are pushed in step 1
 Writes code to: nothing new (push only the commits already made)
 
 ## Goal

@@ -1,7 +1,7 @@
 # PC4 / 02: merge, late fusion and the report tables
 
 Phase: 0
-Depends on: `PC4/checkpoints/01_level0_and_checks.md` and `PC3/checkpoints/01_scoring_and_runner.md` (DONE, or PARTIAL only because the code push was refused); the shared branch of NeuroState_V2 contains the pushed code of PC2 (`train.py`, `models/`), PC3 (`run_job.py`, `jobs.py`, `scoring.py`) and PC4 (`level0/`, `checks/`): check with `git log origin/claude/zealous-hawking-8ht0u0` after `git fetch`; if any is missing, stop and say which
+Depends on: `PC4/checkpoints/01_level0_and_checks.md` and `PC3/checkpoints/01_scoring_and_runner.md` (DONE, or PARTIAL only because the code push was refused); the shared branch of NeuroState_V2 contains the pushed code of PC2 (`train.py`, `models/`) and PC3 (`run_job.py`, `jobs.py`, `scoring.py`) (check with `git log origin/claude/zealous-hawking-8ht0u0` after `git fetch`; if any is missing, stop and say which). This PC's own unpushed commits are pushed in step 1
 Writes code to: NeuroState_V2 `experiments/epilepsy/merge.py`, `report.py`, `tests/test_merge.py`
 
 ## Goal
@@ -10,7 +10,7 @@ Write and test, on fake results, the code that collects every PC's job folders, 
 
 ## Steps
 
-1. Pull NeuroState_V2. Read PC3's `scoring.py`, `stats.py`, `jobs.py`, and `experiments/confirmation.py`, `make_figures.py`. Use PC3's functions; don't copy them.
+1. **Push your own local commits** from prompt 01 (`git pull --rebase`, `git push`; record the hashes), then pull NeuroState_V2. Read PC3's `scoring.py`, `stats.py`, `jobs.py`, and `experiments/confirmation.py`, `make_figures.py`. Use PC3's functions; don't copy them.
 2. **`merge.py`** `--results <folders...> --jobs jobs.csv`:
    - reads every `results/<job_id>/` (results.json, fold_metrics.csv, oof_predictions.csv);
    - **checks**, and writes a merge report with every problem: expected jobs missing; jobs present twice; jobs whose split-lock hash differs; both arms (and every compared version) of a unit not from the same machine; different NeuroState_V2 commits inside one comparison; T4 predictions present before the final round;
