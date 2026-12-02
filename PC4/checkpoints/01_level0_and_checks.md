@@ -1,11 +1,13 @@
 # Checkpoint: PC4 / 01_level0_and_checks.md
 
-Status: PARTIAL
-Date and time: 2026-11-29 23:10 (local)
+Status: DONE
+Date and time: 2026-11-29 23:10 (local); push completed 2026-12-03
 Machine: PC4 (NVIDIA GeForce RTX 2060, 6 GB)
 Who ran it: PC4 user, via Claude Code
-NeuroState_V2 commit used: bd2b6b2f146aef6a6d21ee8ed172fdb79f8c9ba5 (branch claude/zealous-hawking-8ht0u0, on top of 0c6fba7). **Local only: the push was refused (see Problems).**
+NeuroState_V2 commit used: a14d6ab72f7896cd5ae1da27220d48b899edc662 (branch claude/zealous-hawking-8ht0u0, pushed 3 Dec on top of 15e4510). Originally committed locally as bd2b6b2 on top of 0c6fba7.
 Ops repo commit at start: 354fd91
+
+**Update 3 Dec 2026: pushed, status PARTIAL -> DONE.** `Mg2n` now has write access to NeuroState_V2. The two local commits were rebased onto the branch tip `15e4510` (PC1/06-07 code) without conflicts. The full test suite then passed (**90 passed, 0 failed**, 125.4 s), and the privacy check on the two commits passed (12 code / text files; the pattern search printed nothing). Pushed `15e4510..a14d6ab`. The code is the same as before; only the commit hashes changed with the rebase: `e6a212e` (was `bdb9e59`) and `a14d6ab` (was `bd2b6b2`). The text below is the original report of 29 Nov.
 
 **Why PARTIAL:** everything in *Done when* is met (all tests pass; one Level 0 job and both checks ran end to end on the fake package). Step 9 failed: the GitHub account on PC4 (`Mg2n`) has no write access to `Mohammed-T-AlQarni/NeuroState_V2` (HTTP 403). The two commits exist only on PC4. Once access is granted, PC4 only needs to `git pull --rebase` and push; nothing has to be rerun.
 
@@ -91,9 +93,11 @@ Unit costs on the i7-10700 (same output): spectral features 0.25 ms per window; 
 | Side-variable pipeline on fake data against a permutation null (rows shuffled across patients, 20 times, run C r0) | null AUC mean 0.486 (sd 0.148). The unshuffled fake run gave 0.69 / 0.67 / 0.84 (runs A / B / C, mean of 3 repeats), from chance associations among the 24 fake TUEP patients (single fake variables reach AUC 0.29-0.71). **Fake-data AUCs mean nothing**; this only shows the pipeline doesn't leak. |
 
 ## Code pushed to NeuroState_V2
-**Not pushed (HTTP 403).** Local commits on `claude/zealous-hawking-8ht0u0`, 2 ahead of `origin`:
-- `bdb9e59` epilepsy: Level 0 models (spectral LR / LightGBM, microstates LR), run_l0 job runner, tests (PC4/01)
-- `bd2b6b2` epilepsy: shortcut checks (side-variable model, dataset detector) and tests (PC4/01)
+**Pushed 3 Dec 2026** to `claude/zealous-hawking-8ht0u0` (`15e4510..a14d6ab`):
+- `e6a212e995d6b41683860918e632abfca05b5565` epilepsy: Level 0 models (spectral LR / LightGBM, microstates LR), run_l0 job runner, tests (PC4/01)
+- `a14d6ab72f7896cd5ae1da27220d48b899edc662` epilepsy: shortcut checks (side-variable model, dataset detector) and tests (PC4/01)
+
+(On 29 Nov these were local commits `bdb9e59` / `bd2b6b2`; the push was refused with HTTP 403 until write access was granted.)
 
 ## Transferred (shared Drive, `shared/TRANSFER.md`)
 none
@@ -115,6 +119,6 @@ none
 6. **PC3:** please align `jobs.py` / `scoring.py` with the stand-in's calls above, or tell PC4 the real interface so `job_api()` can be adapted.
 
 ## Next
-- Push of the two NeuroState_V2 commits: **skipped for now by the PC4 user**. When the director sets a route, push them (`git pull --rebase`, `git push`) and record the pushed hashes; no rerun needed.
+- Push of the two NeuroState_V2 commits: done on 3 Dec (`e6a212e`, `a14d6ab`). Not done yet: the 200,000-peak cap for microstate maps (director's answer, 30 Nov), which is left for the next PC4 prompt that changes Level 0 code.
 - `PC4/02_merge_code` waits for PC3 checkpoint 01 (and this checkpoint).
 - Before the package arrives: free D: to at least 60 GB; install 7-Zip and Google Drive for desktop; accept and sync `NeuroState_Transfer`.
