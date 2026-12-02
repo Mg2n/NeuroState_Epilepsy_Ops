@@ -10,7 +10,7 @@ Write and test, on fake results, the code that collects every PC's job folders, 
 
 ## Steps
 
-1. **Push your own local commits** from prompt 01 (`git pull --rebase`, `git push`; record the hashes), then pull NeuroState_V2. Read PC3's `scoring.py`, `stats.py`, `jobs.py`, and `experiments/confirmation.py`, `make_figures.py`. Use PC3's functions; don't copy them.
+1. **Push your own local commits** from prompt 01 if any are left (`git pull --rebase`, `git push`; record the hashes), then pull NeuroState_V2. Add `experiments/epilepsy/requirements_level0.txt` with the exact `lightgbm` version you use (3 Dec: PC5's tests failed without it) and push it. Read PC3's `scoring.py`, `stats.py`, `jobs.py`, and `experiments/confirmation.py`, `make_figures.py`. Use PC3's functions; don't copy them.
 2. **`merge.py`** `--results <folders...> --jobs jobs.csv`:
    - reads every `results/<job_id>/` (results.json, fold_metrics.csv, oof_predictions.csv);
    - **checks**, and writes a merge report with every problem: expected jobs missing; jobs present twice; jobs whose split-lock hash differs; both arms (and every compared version) of a unit not from the same machine; different NeuroState_V2 commits inside one comparison; T4 predictions present before the final round;

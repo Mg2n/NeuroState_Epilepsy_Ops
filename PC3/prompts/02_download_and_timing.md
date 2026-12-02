@@ -11,7 +11,8 @@ Get PC3 ready for phase 2: its own code on GitHub, the real package on its disk 
 ## Steps
 
 1. **Push any local NeuroState_V2 commits** from earlier prompts (`git pull --rebase`, `git push`); record the pushed hashes. Pull the shared branch.
-2. **Install** `requirements_models.txt` and `requirements_foundation.txt` if they exist on the branch; check that torch and numpy didn't change.
+2. **Install** `requirements_models.txt`, `requirements_foundation.txt` and `requirements_level0.txt` if they exist on the branch; check that torch and numpy didn't change.
+2a. **Runner update** (3 Dec, your files): job IDs accept the arm `rand` for `labram` / `cbramod` in the `scr` round only (refused anywhere else); `cfg["amp"]` is False for every model. Test and push.
 3. **Download** both archive sets (`package_core_2026-12-01` and `package_stage1_2026-12-01`) from `NeuroState_Transfer/package/` (`shared/TRANSFER.md`). Check every part against the SHA-256 list in `PC1/checkpoints/07_core_verify_and_upload.md`; any mismatch: stop.
 4. **Unpack**: print the 7-Zip extract command; **the user runs it and types the password** (never type it into this chat). Unpack into `NS_DATA`.
 5. **Verify**: `package.py --verify %NS_DATA%`. Compare `MANIFEST.sha256` and `PACKAGE_INFO.json` hashes with PC1's checkpoint 06. Make `NS_DATA` read-only. Delete the downloaded archive parts from the local disk afterwards (Drive keeps them).

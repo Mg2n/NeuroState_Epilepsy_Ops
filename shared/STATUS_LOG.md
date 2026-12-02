@@ -6,11 +6,11 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 
 | PC | Prompts released | Next to run | Waiting for |
 |---|---|---|---|
-| PC1 | 00-07 (DONE), 08 (PARTIAL, raw upload running), 09 | finish `08_raw_upload`, then `09_stage1_code` | 09 waits for PC2, PC3 and PC4 code on GitHub |
-| PC2 | 00, 01 (PARTIAL: push), 02 | `02_download_and_timing` | **write access to NeuroState_V2** for `qqbq`; code of PC3 and PC4 on GitHub |
-| PC3 | 00 (DONE), 01 (PARTIAL: push), 02 | `02_download_and_timing` | **write access** for `MohammedAAlasad`; code of PC2 and PC4 on GitHub; an SSD before phase 2 |
-| PC4 | 00 (DONE), 01 (PARTIAL: push), 02, 03 | `02_merge_code` | **write access** for `Mg2n`; code of PC2 and PC3 on GitHub |
-| PC5 | 00, 01 | `00_setup` | **not started** |
+| PC1 | 00-08 (DONE), 09 | `09_stage1_code` | PC2 and PC3 code on GitHub |
+| PC2 | 00, 01 (PARTIAL: push), 02 | `02_download_and_timing` | **push its own code** (access for `qqbq`); PC3 code on GitHub |
+| PC3 | 00, 01 (PARTIAL: push), 02 | `02_download_and_timing` | **push its own code** (access for `MohammedAAlasad`); PC2 code on GitHub; an SSD before phase 2 |
+| PC4 | 00, 01 (DONE, pushed), 02, 03 | `02_merge_code` | PC2 and PC3 code on GitHub |
+| PC5 | 00, 01 (DONE, pushed), 02 | `02_download_and_timing` | the team's LaBraM / CBraMod choice; PC2 and PC3 code on GitHub |
 
 **Code:** NeuroState_V2, branch `claude/zealous-hawking-8ht0u0`. Setup and benchmark commit: `8c6824e`. The commit for each comparison is fixed here before phase 2.
 
@@ -19,6 +19,12 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 **PC1/04 released 28 Nov and DONE.** Splits locked: `LOCK.sha256` `576f9795...`.
 
 ## Log
+
+### 3 Dec 2026, after PC1/08, PC4/01 (pushed) and PC5/00-01
+- PC1 08 DONE: all four raw sets uploaded (172.9 GB, 88 parts). PC4 01 DONE: Level 0 and checks pushed (`a14d6ab`). PC5 00 DONE (RTX 4070 SUPER, 1.11 of PC1, 95 GB RAM, NVMe) and 01 DONE: LaBraM and CBraMod wrappers pushed (`ce124ad`), report complete; bf16 check failed for both.
+- Answers (`shared/DECISIONS.md`): foundation model 32-bit, batch 64, same recipe as the other deep models, `in_uv=50`; arms `scratch` (published weights, fine-tuned) and `pre` (stage 1 first), plus a `rand` control in screening only; NVIDIA sysmem fallback off on every PC; `requirements_level0.txt` (PC4).
+- Released PC5/02; PC2/02, PC3/02 and PC4/02 got small wiring steps.
+- **Still blocking:** PC2 (`qqbq`) and PC3 (`MohammedAAlasad`) code not on GitHub. Everything in phase 1 except downloads waits for it. **The team must choose LaBraM or CBraMod.**
 
 ### 2 Dec 2026, after PC1 checkpoints 07-08 and PC3 checkpoint 01
 - PC1 07 DONE: package uploaded (core 22.68 GB, stage 1 17.12 GB, 19 parts), Drive folder shared with the five members, password changed after exposure in a chat. G: backup incident found and cleaned (see `shared/DECISIONS.md`). PC1 08 PARTIAL: raw TUEP (20.78 GB) and TUAB (14.98 GB) uploaded; TUSZ and TUEG Y in progress.

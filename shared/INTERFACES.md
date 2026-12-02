@@ -58,7 +58,8 @@ NS_DATA/
 | `labels.py`, `splits.py`, `preprocess.py`, `seizure_cut.py`, `package.py` | PC1 | Label tables, split files, preprocessing, seizure removal, data package + manifest |
 | `stage1.py` | PC1 | Seizure pretraining and detector inference |
 | `models/` (`eegnet.py` wrapper, `braindecode_models.py`, `hybrid.py`, `seqcnn.py`, `pooling.py`) | PC2 | Model wrappers, attention pooling |
-| `models/foundation.py`, `requirements_foundation.txt` | PC5 | LaBraM / CBraMod wrappers and their packages |
+| `models/foundation.py`, `requirements_foundation.txt` | PC5 | LaBraM / CBraMod wrappers and their packages (`build_model` in PC2's `models/__init__.py` routes `labram` / `cbramod` here) |
+| `requirements_level0.txt` | PC4 | `lightgbm` and any other Level 0 package (3 Dec) |
 | `sampler.py` | PC2 | The same number of windows per patient per epoch, balanced batches (window level), patient bags (attention pooling) |
 | `train.py` | PC2 | Fit and predict for every deep model: from scratch or from a stage 1 checkpoint, both pooling modes, early stopping |
 | `scoring.py`, `stats.py` | PC3 | Patient-level metrics, bootstrap, corrected t-test, seizure metrics |
@@ -120,7 +121,7 @@ l0_microstates_lr_B_r1_f2          Level 0: no seed, no arm
 s1_eegnet_s3                       stage 1 checkpoint, saved as NS_CKPT/s1_eegnet_s3.pt
 ```
 
-`round`: `scr`, `conf`, `l0`, `s1`, `t4`. `run`: `A`, `B`, `C`. `arm`: `scratch`, `pre`.
+`round`: `scr`, `conf`, `l0`, `s1`, `t4`. `run`: `A`, `B`, `C`. `arm`: `scratch`, `pre`, and for the foundation model in screening only `rand` (random initialisation, 3 Dec). For the foundation model, `scratch` means fine-tuning the published weights directly.
 
 ## Results of one job
 

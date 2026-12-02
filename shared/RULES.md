@@ -41,7 +41,7 @@ git diff --cached | grep -E "[a-z]{8}_s[0-9]{3}"                                
 
 12. Same `NeuroState_V2` commit for all jobs of a comparison. Record the commit hash in every checkpoint and every `results.json`.
 13. Fixed seeds: fold seed = 100 x repeat + fold; network seed offsets 1000 x k (k = 0..4).
-14. `torch.backends.cudnn.deterministic = True`, `torch.backends.cudnn.benchmark = False`. Full 32-bit for CNNs. The foundation model uses bf16 mixed precision (decided 29 Nov) on every PC and in both arms, recorded in `results.json`.
+14. `torch.backends.cudnn.deterministic = True`, `torch.backends.cudnn.benchmark = False`. Full 32-bit for every model, including the foundation model (3 Dec: the bf16 check failed); the precision is recorded in `results.json`.
 14a. Nobody looks at confirmation T1 / T2 / T3 metrics until every confirmation unit of every level is done. Rolling merges before that report completeness and errors only, never scores.
 15. A finished job is never rerun under the same job ID. A rerun gets a new ID and a note.
 16. Every `results.json` records GPU name, driver, CUDA and PyTorch versions.
@@ -50,4 +50,4 @@ git diff --cached | grep -E "[a-z]{8}_s[0-9]{3}"                                
 
 17. Small, clear commits in `NeuroState_V2`; `git pull --rebase` before every push. Only touch the files your prompt names; if you need to change a file another PC owns (see `shared/INTERFACES.md`, *Code ownership*), stop and ask in the checkpoint.
 18. Ask the user (in chat) before anything that can't be undone, that costs money, or that sends anything outside this PC.
-19. Windows: use the `if __name__ == "__main__":` guard, keep data-loader workers at 0-2, set sleep to Never while plugged in, and pause Windows Update on training days.
+19. Windows: set NVIDIA *CUDA - Sysmem Fallback Policy* to *Prefer No Sysmem Fallback* (3 Dec); use the `if __name__ == "__main__":` guard, keep data-loader workers at 0-2, set sleep to Never while plugged in, and pause Windows Update on training days.
