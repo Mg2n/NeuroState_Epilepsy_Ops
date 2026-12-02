@@ -1,7 +1,7 @@
 # Checkpoint: PC1 / 07_core_verify_and_upload
 
-Status: PARTIAL (steps 1-3 done: both archives uploaded to `NeuroState_Transfer/package/` and checked against Drive's own checksums. Still open: sharing the folder with the four other authorized members; today it is private to the PC1 user.)
-Date and time: 2026-11-30 (steps 1-2), 2026-12-02 01:16 (upload finished)
+Status: DONE (both archives are uploaded to `NeuroState_Transfer/package/` and checked against Drive's own checksums. The folder is shared with exactly the five authorized members, and the team password was given by phone or in person.)
+Date and time: 2026-11-30 (steps 1-2), 2026-12-02 01:16 (upload finished), 2026-12-02 (sharing confirmed)
 Machine: PC1 (RTX 5070)
 Who ran it: PC1 user, via Claude Code
 NeuroState_V2 commit used: 15e4510 (branch claude/zealous-hawking-8ht0u0), unchanged since 30 Nov
@@ -88,7 +88,13 @@ f926df7257eb65839314580e114f7344c0922ae8fffa698df1d8660b32d03ca2  package_stage1
 
 Unpack (receiver): core only: `7z x "%NS_TRANSFER%\package\package_core_2026-12-01.7z.001" -o"%NS_DATA%"`, then `package.py --verify %NS_DATA% --core`. Full package: also `7z x "...\package_stage1_2026-12-01.7z.001" -o"%NS_DATA%"`, then `package.py --verify %NS_DATA%`.
 
-Sharing: **not yet**. The folder is private to the PC1 user (General access: Restricted, no one added). The PC1 user will add the four other authorized members (Nawaf Alghamdi, Abdulrahman Sunni, Maan Alghamdi, Mohammed Alasad) by account, as Editors, with "Editors can change permissions and share" off. The PC1 user chose to upload before sharing because the others could not be reached. A private folder is stricter than the planned sharing.
+Sharing, confirmed by the PC1 user on 2 Dec, after the upload:
+- `NeuroState_Transfer` is owned by the PC1 user (Mohammed Alqarni).
+- It is shared by account with Nawaf Alghamdi, Abdulrahman Sunni, Maan Alghamdi and Mohammed Alasad, all Editors.
+- General access: Restricted. "Editors can change permissions and share": off.
+- Three of the four accounts were seen in Drive's *Who has access* panel. The PC1 user then added the fourth and confirmed the two settings.
+- The team password was given by phone or in person.
+- The upload ran while the folder was still private to the PC1 user, which is stricter than the planned sharing.
 
 ## Problems and deviations
 - **Incident: unencrypted backup of G: to the PC1 user's Drive.**
@@ -101,7 +107,8 @@ Sharing: **not yet**. The folder is private to the PC1 user (General access: Res
   - The archives were remade with a new password, and the date in the names changed to 2026-12-01.
   - The old parts (`*_2026-11-30.7z.*`, 21 parts, about 42 GB) were never put into `NeuroState_Transfer`. They are still in `NS_WORKSPACE\epilepsy\transfer_out\package`, waiting for the PC1 user's OK to delete them.
   - Their encrypted copies were also caught by the G: backup above and deleted with it.
-- **Upload before sharing:** prompt 07 asks for the sharing confirmation first. The folder was kept private instead (only the owner can open it), and sharing follows.
+- **Upload before sharing:** prompt 07 asks for the sharing confirmation first. The folder was kept private instead (only the owner could open it), and was shared with the four members after the upload.
+- **Drive storage after cleanup:** 42.45 GB of 2 TB used, which is about the package (39.8 GB) plus the PC1 user's own files. This confirms the G: backup copy is gone.
 - **Archive size:** the final set is about 5% smaller than the first set made from the same files with `-mx=1` on the command line (22.68 vs 23.80 GB core, 17.12 vs 18.20 GB stage 1). The 7-Zip window's "Fastest" setting likely compresses a little differently. The archive was not tested with the password on PC1. Each receiver's `--verify` is the check.
 - **Archive folder:** the archives are made in the workspace (`NS_WORKSPACE\epilepsy\transfer_out\package`) and then copied to `NS_TRANSFER\package\`, as planned in the 30 Nov version of this checkpoint.
 
@@ -110,6 +117,6 @@ Sharing: **not yet**. The folder is private to the PC1 user (General access: Res
 2. PC4 needs only the core. Is Editor fine for all four, or Viewer for PC4 (`shared/TRANSFER.md` allows either)?
 
 ## Next
-- The PC1 user shares `NeuroState_Transfer` with the four other members and confirms it. Then this checkpoint becomes DONE.
+- PC2-PC5 can download now: PC2, PC3 and PC5 take both archives, PC4 only the core. They check the parts against the list above, unpack, and run `--verify`.
 - Delete the old `*_2026-11-30.7z.*` parts once the PC1 user says yes.
 - Then `08_raw_upload`.

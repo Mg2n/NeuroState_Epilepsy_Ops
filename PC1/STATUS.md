@@ -1,7 +1,7 @@
 # PC1 status
 
 Phase: 1
-Last checkpoint: `07_core_verify_and_upload` PARTIAL (2 Dec 2026).
+Last checkpoint: `07_core_verify_and_upload` DONE (2 Dec 2026). `NeuroState_Transfer` is shared with exactly the five authorized members (Restricted, resharing off), and the password was given by phone or in person. PC2-PC5 can download.
 - The data package is on Drive in `NeuroState_Transfer/package/`, uploaded 2 Dec, 01:16:
   - `package_core_2026-12-01.7z`, 11 parts, 22.68 GB;
   - `package_stage1_2026-12-01.7z`, 8 parts, 17.12 GB;
@@ -13,9 +13,8 @@ Before that: `06_preprocess_and_package` PARTIAL (30 Nov 2026). The full package
 - 43.42 GB, 5,166 files;
 - `MANIFEST.sha256` db91187f7ddf..., `PACKAGE_INFO.json` ba31768512af....
 
-Next prompt: `08_raw_upload`, after prompt 07 is closed.
+Next prompt: `08_raw_upload`.
 Waiting for:
-- The PC1 user to share `NeuroState_Transfer` with the four other authorized members and confirm it (today it is private to the PC1 user). PC2-PC5 can download once it is shared and they have the password (by phone or in person).
 - The PC1 user's OK to delete the old `*_2026-11-30.7z.*` parts, which used the dropped password, from the workspace.
 
 Open problems / questions:
