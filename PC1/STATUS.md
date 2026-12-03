@@ -1,7 +1,15 @@
 # PC1 status
 
 Phase: 1
-Last checkpoint: `08_raw_upload` DONE (2 Dec 2026, 23:20). All four raw sets are on Drive in `NeuroState_Transfer/raw/`, encrypted with the same team password; every part is hashed and Drive's MD5 matches for all 88 parts:
+Last checkpoint: `09_stage1_code` DONE (3 Dec 2026).
+- `stage1.py` is on NeuroState_V2 (`9336384`) with 18 tests passing. It covers stage 1 training, a checkpoint `train.load_encoder` reads, event scoring (TUSZ eval for seed 0 only) and the TUEG Y detector.
+- Speed check: EEGNet trains at 3,100-4,200 windows/s, 12-16 s per epoch of 49,088 windows.
+- Before hybrid / seqcnn stage 1:
+  - Koenig matching in the shared map function (PC4);
+  - the director's OK on the derived `x_ms` for `seizure/`.
+- PC3 is asked to route `s1_` IDs in `run_job.py`.
+
+Before that: `08_raw_upload` DONE (2 Dec 2026, 23:20). All four raw sets are on Drive in `NeuroState_Transfer/raw/`, encrypted with the same team password; every part is hashed and Drive's MD5 matches for all 88 parts:
 - TUEP: 11 parts, 20.78 GB, 2,670 files;
 - TUAB: 8 parts, 14.98 GB, 1,406 files;
 - TUSZ: 21 parts, 41.74 GB, 22,650 files;
@@ -20,7 +28,8 @@ Before that: `06_preprocess_and_package` PARTIAL (30 Nov 2026). The full package
 - 43.42 GB, 5,166 files;
 - `MANIFEST.sha256` db91187f7ddf..., `PACKAGE_INFO.json` ba31768512af....
 
-Next: no PC1 prompt is left without a checkpoint. PC1 waits for the director's next prompt (Phase 2, stage 1 seizure pretraining).
+Next: no PC1 prompt is left without a checkpoint. PC1 waits for the director's next prompt (Phase 2, stage 1 runs) and the answers in checkpoint 09.
+- For the PC1 user: OK to install `braindecode` and `lightgbm` (pinned in `requirements_models.txt` / `requirements_level0.txt`) into the workspace venv; add `C:\Program Files\Git\cmd` to the PATH.
 Waiting for:
 - The PC1 user's OK to delete the old `*_2026-11-30.7z.*` parts, which used the dropped password, from the workspace.
 
