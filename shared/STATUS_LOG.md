@@ -6,11 +6,11 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 
 | PC | Prompts released | Next to run | Waiting for |
 |---|---|---|---|
-| PC1 | 00-08 (DONE), 09 | `09_stage1_code` | PC2 and PC3 code on GitHub |
-| PC2 | 00, 01 (PARTIAL: push), 02 | `02_download_and_timing` | **push its own code** (access for `qqbq`); PC3 code on GitHub |
-| PC3 | 00, 01 (PARTIAL: push), 02 | `02_download_and_timing` | **push its own code** (access for `MohammedAAlasad`); PC2 code on GitHub; an SSD before phase 2 |
-| PC4 | 00, 01 (DONE, pushed), 02, 03 | `02_merge_code` | PC2 and PC3 code on GitHub |
-| PC5 | 00, 01 (DONE, pushed), 02 | `02_download_and_timing` | PC2 and PC3 code on GitHub (LaBraM chosen 3 Dec) |
+| PC1 | 00-09 (DONE), 10 | `10_stage1_checks` | nothing (PC1 user's OK for installs) |
+| PC2 | 00, 01 (PARTIAL: push, now pushed), 02 | `02_download_and_timing` | nothing: **run it now** (wires `labram` into `build_model`) |
+| PC3 | 00-02 (DONE), 03 | `03_stage1_routing` | nothing; an SSD before phase 2 |
+| PC4 | 00, 01 (DONE), 02, 03 | `02_merge_code` (now with step 1b: Koenig order, 200k cap, test fixes) | nothing: **run it now** |
+| PC5 | 00, 01 (DONE), 02 | `02_download_and_timing` | PC2/02 DONE (LaBraM wiring) |
 
 **Code:** NeuroState_V2, branch `claude/zealous-hawking-8ht0u0`. Setup and benchmark commit: `8c6824e`. The commit for each comparison is fixed here before phase 2.
 
@@ -19,6 +19,12 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 **PC1/04 released 28 Nov and DONE.** Splits locked: `LOCK.sha256` `576f9795...`.
 
 ## Log
+
+### 3 Dec 2026, after PC1/09 and PC3/02
+- PC3 02 DONE: code pushed (`92e2d5e`), package verified, timing on real data (`PC3/units/timing.md`): reading-limited on its hard disk (7-44% of GPU speed); LaBraM fits in 8 GB. PC1 09 DONE: `stage1.py` pushed (`9336384`), EEGNet stage 1 at 3,100-4,200 windows/s.
+- PC2's code is on the branch (`qqbq`, 3 commits). All PCs' code is now on GitHub.
+- Answers (`shared/DECISIONS.md`, 3 Dec): s1 routing in PC3's runner; Koenig A-D order and a 200,000-peak total cap in PC4's map function before any hybrid / seqcnn job; derived `x_ms` for stage 1 (checked by PC1/10); stage 1 early stopping on TUSZ dev window AUC; patients without windows; `label` 0 / 1 in predictions; PC3's units after an SSD.
+- Released PC1/10, PC3/03; PC4/02 gets step 1b; PC5/02 now also waits for PC2/02.
 
 ### 3 Dec 2026, foundation model chosen
 - **The team chose LaBraM** (`shared/DECISIONS.md`, 3 Dec): T2 stays free of pretraining overlap and it is slightly faster. PC5/02's choice condition is met; PC5/02 still waits for PC2's and PC3's code on GitHub.

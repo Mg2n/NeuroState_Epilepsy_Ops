@@ -1,7 +1,7 @@
 # PC5 / 02: wiring check, download the package, timing test on real data
 
 Phase: 1
-Depends on: `PC5/checkpoints/01_foundation_model_report.md`; `PC1/checkpoints/07_core_verify_and_upload.md`; `shared/DECISIONS.md` records the team's choice of **LaBraM or CBraMod** (if it still lists it under *Open*, stop); the shared branch of NeuroState_V2 contains the pushed code of PC2 (`train.py`, `models/__init__.py`) and PC3 (`run_job.py`, `jobs.py`, `scoring.py`) (check with `git log origin/claude/zealous-hawking-8ht0u0` after `git fetch`; if any is missing, stop and say which)
+Depends on: `PC5/checkpoints/01_foundation_model_report.md`; `PC2/checkpoints/02_download_and_timing.md` (DONE: `build_model` routes `labram` to your wrapper, added 3 Dec because PC1 and PC3 found it missing); `PC1/checkpoints/07_core_verify_and_upload.md`; `shared/DECISIONS.md` records the team's choice of **LaBraM or CBraMod** (if it still lists it under *Open*, stop); the shared branch of NeuroState_V2 contains the pushed code of PC2 (`train.py`, `models/__init__.py`) and PC3 (`run_job.py`, `jobs.py`, `scoring.py`) (check with `git log origin/claude/zealous-hawking-8ht0u0` after `git fetch`; if any is missing, stop and say which)
 Writes code to: `models/foundation.py` and its tests only if the integration needs a fix
 
 ## Goal

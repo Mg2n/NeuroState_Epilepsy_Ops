@@ -109,7 +109,9 @@ Model names: `spectral_lr`, `spectral_gbm`, `microstates_lr`, `eegnet`, `deep4`,
 ## Stage 1 checkpoints and microstate maps (30 Nov)
 
 - Stage 1 models are saved as the state dict of `build_model(name)` (the same wrapper as fine-tuning), so `train.load_encoder` loads everything except the head and the maps.
-- Microstate maps for Level 0 and the deep hybrids (`hybrid`, `seqcnn`) come from **one function** (PC4's Level 0 map fitting): at most 200,000 GFP peaks drawn equally per training patient of the fold and run (validation and test patients never), K = 4, then **labelled A-D by matching to the Koenig 2002 templates**, so map k means the same state in every fit (the one-hot channels of `seqcnn` depend on it). PC3's job runner calls it once per fold and run and passes the maps to Level 0 and Level 2 alike. Stage 1 hybrids use maps fitted the same way on the TUSZ stage 1 training patients; fine-tuning switches to the fold's maps.
+- Microstate maps for Level 0 and the deep hybrids (`hybrid`, `seqcnn`) come from **one function** (PC4's Level 0 map fitting): at most 200,000 GFP peaks drawn equally per training patient of the fold and run (validation and test patients never), K = 4, then **labelled A-D by matching to the Koenig 2002 templates**, so map k means the same state in every fit (the one-hot channels of `seqcnn` depend on it). PC3's job runner calls it once per fold and run and passes the maps to Level 0 and Level 2 alike. Stage 1 hybrids use maps fitted the same way on the TUSZ stage 1 training patients; fine-tuning switches to the fold's maps. The cap of 200,000 peaks is on the **total**; the Koenig template (4 x 19, average reference) is a file in NeuroState_V2 next to the function, and the per-map match |r| is saved with the maps (3 Dec).
+- `seizure/` holds `x` only. Stage 1 hybrid / seqcnn derive `x_ms` from `x` with the package's 2-20 Hz filter and cache it per patient in `NS_WORKSPACE\epilepsy\seizure_ms_cache` (3 Dec). Stage 1 early stopping: window AUC on TUSZ dev.
+- A fit patient without a windows file is dropped and counted (`fit_without_windows` in `results.json`); a validation or test patient without windows stops the job (3 Dec).
 
 ## Job IDs
 
@@ -129,7 +131,7 @@ s1_eegnet_s3                       stage 1 checkpoint, saved as NS_CKPT/s1_eegne
 NS_RESULTS/<job_id>/
   results.json          settings, seeds, commit, GPU, driver, CUDA, torch, minutes   (may be summarised in git)
   fold_metrics.csv      one row per fold and model: auc, bal_acc, sens_at_90spec ... (aggregate: may go in git)
-  oof_predictions.csv   one row per patient: pid, test (T1 / T2 / T3), label, prob (all clean minutes),
+  oof_predictions.csv   one row per patient: pid, test (T1 / T2 / T3), label (int: 1 = epilepsy, 0 = not; 3 Dec), prob (all clean minutes),
                         prob_1m, prob_2m, prob_5m, prob_10m (score from the first 1 / 2 / 5 / 10 clean minutes only)
                         (NEVER in git: encrypted Drive archive only)
   log.txt
