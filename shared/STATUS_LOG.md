@@ -6,7 +6,7 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 
 | PC | Prompts released | Next to run | Waiting for |
 |---|---|---|---|
-| PC1 | 00-09 (DONE), 10 | `10_stage1_checks` | nothing (PC1 user's OK for installs) |
+| PC1 | 00-10 (DONE) | none | phase 2 prompts (after the preregistration) |
 | PC2 | 00, 01 (PARTIAL: push, now pushed), 02 | `02_download_and_timing` | nothing: **run it now** (wires `labram` into `build_model`) |
 | PC3 | 00-02 (DONE), 03 | `03_stage1_routing` | nothing; an SSD before phase 2 |
 | PC4 | 00, 01 (DONE), 02, 03 | `02_merge_code` (now with step 1b: Koenig order, 200k cap, test fixes) | nothing: **run it now** |
@@ -19,6 +19,11 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 **PC1/04 released 28 Nov and DONE.** Splits locked: `LOCK.sha256` `576f9795...`.
 
 ## Log
+
+### 3 Dec 2026, after PC1/10
+- PC1 10 DONE: derived stage 1 `x_ms` vs stored on 159 T1 patients (33,187 windows): median correlation **0.9991** (p5 0.9905), RMS ratio 0.995, so the derived band is used (rule of 3 Dec met). Weak only at run edges (1.5% of windows) and clipped windows (0.6%). braindecode 2.1.0 and lightgbm 4.7.0 installed, torch / numpy unchanged; Git on the PATH. Suite: 264 passed, 5 failed (all PC4, fixed in PC4/02 step 1b), 3 skipped.
+- Accepted: PC1's `NS_S1_MS_CACHE` on its fast SSD (`C:\NeuroState_Fast\epilepsy\seizure_ms_cache`), next to the package, not inside it.
+- No checkpoints yet from PC2/02, PC3/03, PC4/02 (released 3 Dec morning).
 
 ### 3 Dec 2026, after PC1/09 and PC3/02
 - PC3 02 DONE: code pushed (`92e2d5e`), package verified, timing on real data (`PC3/units/timing.md`): reading-limited on its hard disk (7-44% of GPU speed); LaBraM fits in 8 GB. PC1 09 DONE: `stage1.py` pushed (`9336384`), EEGNet stage 1 at 3,100-4,200 windows/s.
