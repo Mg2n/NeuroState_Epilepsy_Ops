@@ -6,11 +6,11 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 
 | PC | Prompts released | Next to run | Waiting for |
 |---|---|---|---|
-| PC1 | 00-10 (DONE) | none | phase 2 prompts (after the preregistration) |
-| PC2 | 00, 01 (PARTIAL: push, now pushed), 02 | `02_download_and_timing` | nothing: **run it now** (wires `labram` into `build_model`) |
-| PC3 | 00-02 (DONE), 03 | `03_stage1_routing` | nothing; an SSD before phase 2 |
-| PC4 | 00, 01 (DONE), 02, 03 | `02_merge_code` (now with step 1b: Koenig order, 200k cap, test fixes) | nothing: **run it now** |
-| PC5 | 00, 01 (DONE), 02 | `02_download_and_timing` | PC2/02 DONE (LaBraM wiring) |
+| PC1 | 00-10 (DONE), 11 | `11_koenig_template` | nothing |
+| PC2 | 00-02 (DONE), 03 | `03_phase1_wrapup` | nothing |
+| PC3 | 00-02 (DONE), 03 | `03_stage1_routing` (now also: commit fallback, template, fingerprint) | nothing; an SSD before phase 2 |
+| PC4 | 00-02 (DONE), 03 | `03_download_and_checks` | **60 GB free on D:** (17.7 GB now) |
+| PC5 | 00, 01 (DONE), 02 | `02_download_and_timing` | nothing: **run it now** (PC2/02 DONE) |
 
 **Code:** NeuroState_V2, branch `claude/zealous-hawking-8ht0u0`. Setup and benchmark commit: `8c6824e`. The commit for each comparison is fixed here before phase 2.
 
@@ -19,6 +19,13 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 **PC1/04 released 28 Nov and DONE.** Splits locked: `LOCK.sha256` `576f9795...`.
 
 ## Log
+
+### 4 Dec 2026, after PC2/02 and PC4/02
+- PC2 02 DONE: package verified, LaBraM wired through `build_model` / `train.fit` (`9861ca5`). Hours per confirmation unit on PC2: 4.0 / 5.6 / 7.9 at 15 / 25 / 40 epochs (3.1 / 4.3 / 6.2 with 3 small jobs side by side). LaBraM 1,267 w/s at batch 64.
+- PC4 02 DONE: map function with the 200,000-peak total cap and Koenig A-D order; merge.py, report.py, 15 merge tests (`1f44b4a`). Suite 295 passed, 5 failed (4 cbramod on Turing, not run; 1 git on PATH).
+- Answers (`shared/DECISIONS.md`, 4 Dec): `in_uv = 1`; LaBraM batch 64; 3 side by side on PC2; model fingerprints on every PC; Koenig template fetched locally (no licence); commit fallback without git; archive parts may be deleted.
+- **Password, rule 5a:** the PC2 user wrote password attempts in Claude Code's chat while unpacking. If the current team password was among them, it counts as exposed: PC1's user changes it and remakes the archives before PC4 and PC5 download. Waiting for the PC2 user's answer.
+- Released PC1/11, PC2/03; steps added to PC3/03, PC4/03, PC5/02.
 
 ### 3 Dec 2026, after PC1/10
 - PC1 10 DONE: derived stage 1 `x_ms` vs stored on 159 T1 patients (33,187 windows): median correlation **0.9991** (p5 0.9905), RMS ratio 0.995, so the derived band is used (rule of 3 Dec met). Weak only at run edges (1.5% of windows) and clipped windows (0.6%). braindecode 2.1.0 and lightgbm 4.7.0 installed, torch / numpy unchanged; Git on the PATH. Suite: 264 passed, 5 failed (all PC4, fixed in PC4/02 step 1b), 3 skipped.
