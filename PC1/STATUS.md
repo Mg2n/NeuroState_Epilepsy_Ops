@@ -47,7 +47,12 @@ Waiting for:
 
 Open problems / questions:
 - **Checkpoint 11:**
-  - Koenig B/C match below 0.5: is there a minimum?
+  - **Microstate maps aren't stable** (follow-up check in checkpoint 11):
+    - In every fit 2 of 4 maps match Koenig well and 2 poorly, and which two changes from fit to fit.
+    - Main-study fold 0: "A" matches Koenig A at only 0.20 (B 0.81, C 0.90).
+    - Not caused by recording length or by seizure windows.
+    - PC1 recommends a study template from independent patients, a stability test before phase 2 and Koenig as a secondary analysis.
+    - This needs a director / team decision.
   - Same fingerprint hash recipe on every PC?
   - Point the PC1 `NS_DATA` user variable at `C:\NeuroState_Fast\epilepsy\data`? The G: folder has only `splits/`. Changing it needs the user's OK.
 - **Incident (2 Dec):** Drive for desktop backed up the G: drive, raw TUH files included, unencrypted, into the PC1 user's private Drive. The backup was stopped and deleted. The director is asked whether to report it to NEDC (checkpoint 07).

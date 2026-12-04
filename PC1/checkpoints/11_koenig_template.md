@@ -100,5 +100,51 @@ none
 3. **Fingerprint hash recipe.** The prompt doesn't fix the exact serialisation. PC1 used the JSON recipe above. Should every PC use the same recipe so the hashes can be compared?
 4. **`NS_DATA` on PC1:** should it point at `C:\NeuroState_Fast\epilepsy\data` permanently? That needs the PC1 user's OK.
 
+## Follow-up check: why the Koenig match is weak (4 Dec, added at the PC1 user's request)
+
+Run after the checkpoint. It wrote only to PC1's session scratch folder: nothing in `NS_RESULTS`, the package or the cache was changed.
+- Every fit used the shared map function (`fit_fold_maps`, seed 0, n_init 20, 200,000-peak cap) with the pinned Koenig template.
+- The stage 1 window draws here differ from the official one, which used `stage1_maps`' own seeded draw.
+
+### Results
+
+| Fit | Patients | Windows | GEV | Match \|r\| A / B / C / D | Mean |
+|---|---|---|---|---|---|
+| Official stage 1 maps (above) | 541 | 3,780 | 0.491 | 0.71 / 0.47 / 0.49 / 0.54 | 0.55 |
+| Stage 1, 7 windows per patient, another random draw | 540 | 3,780 | 0.454 | 0.66 / 0.35 / 0.49 / 0.44 | 0.48 |
+| Stage 1, 7 per patient, seizure windows removed | 538 | 3,765 | 0.417 | 0.55 / 0.43 / 0.75 / 0.47 | 0.55 |
+| Stage 1, 28 per patient (4× more) | 540 | 15,120 | 0.423 | 0.73 / 0.51 / 0.50 / 0.45 | 0.55 |
+| Stage 1, 28 per patient, seizure windows removed | 538 | 15,042 | 0.373 | 0.66 / 0.43 / 0.39 / 0.79 | 0.57 |
+| **Main study:** T1 repeat 0, training patients of fold 0, stored `x_ms`, all windows | 159 | 33,187 | 0.453 | **0.20** / 0.81 / 0.90 / 0.45 | 0.59 |
+
+Other aggregate numbers from the same run:
+- 150 of the 541 TUSZ training patients have any seizure window.
+- The package `x_ms` is average-referenced: the channel mean is 0 in both the T1 package and the derived stage 1 cache.
+- The Koenig maps on 19 channels are already similar to one another: |r| 0.49-0.67 between maps, except A-B at 0.11.
+
+### What this shows
+1. **Not recording length:** 4× more windows per patient raises the mean match only from 0.48 to 0.55, and GEV goes down.
+2. **Not the seizure windows:** removing them changes which maps match, but brings no consistent gain.
+3. **The maps aren't stable:**
+   - With the same settings and a different random window draw, B moves from 0.47 to 0.35.
+   - In every fit two maps match well and two poorly, and which two changes from fit to fit.
+4. **The main-study fold maps have the same problem.** In fold 0, B and C match very well, but the map labelled "A" matches Koenig A at only 0.20. The A-D labels therefore don't mean the same thing in every fold.
+5. **The models aren't affected:** they learn from whatever maps the fold gives. What is affected:
+   - which map gets which name, and so whether the 24 features line up across folds;
+   - every explanation of the kind "state X is shorter in epilepsy".
+
+### PC1's recommendation (for the director and the team; changes DECISIONS 3 Dec, so it needs a decision)
+1. **One study template from independent patients:**
+   - fit 4 maps once, with more peaks and more repeats, on patients in none of T1-T4 (TUSZ train is the natural candidate if its overlap with T1-T4 is checked and empty);
+   - number them 1-4 and report each map's closest Koenig map and |r|.
+2. **Models unchanged:** each fold still fits its own maps on its training patients. Only the ordering step changes: fold maps are matched to the study template instead of Koenig.
+3. **Stability test before phase 2:**
+   - maps from all 5 folds and from random half-splits must each match the study template at or above a preregistered threshold (for example |r| ≥ 0.80);
+   - if one map keeps failing, the team decides, before any result is seen, whether K = 4 stays or another K is tried.
+4. **Koenig as a secondary analysis:** also compute the 24 features by backfitting the fixed Koenig maps (the same for every patient). This keeps the study comparable with published work.
+5. **Preregistration:** write the chosen rule and threshold into the preregistration, which is still open.
+
+PC1 can run the overlap check and a first stability test (about 30 min, scratch only) if a prompt asks for it.
+
 ## Next
 No PC1 prompt is left without a checkpoint. PC1 waits for the phase 2 prompts (stage 1 runs). LaBraM stage 1 needs the published weights (needs the PC1 user's OK).
