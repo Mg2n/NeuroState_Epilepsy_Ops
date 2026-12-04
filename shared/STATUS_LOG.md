@@ -6,11 +6,11 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 
 | PC | Prompts released | Next to run | Waiting for |
 |---|---|---|---|
-| PC1 | 00-10 (DONE), 11 | `11_koenig_template` | nothing |
-| PC2 | 00-02 (DONE), 03 | `03_phase1_wrapup` | nothing |
-| PC3 | 00-02 (DONE), 03 | `03_stage1_routing` (now also: commit fallback, template, fingerprint) | nothing; an SSD before phase 2 |
-| PC4 | 00-02 (DONE), 03 | `03_download_and_checks` | **60 GB free on D:** (17.7 GB now) |
-| PC5 | 00, 01 (DONE), 02 | `02_download_and_timing` | nothing: **run it now** (PC2/02 DONE) |
+| PC1 | 00-11 (DONE), 12 | `12_stage1_maps_background` | nothing |
+| PC2 | 00-02 (DONE), 03 (PARTIAL: user steps) | none | the PC2 user: clean PowerShell history; answer whether the real password was written in the chat |
+| PC3 | 00-03 (DONE) | none | SSD; rule 19 confirmation; clear `%TEMP%\pytest-of-*` on C: (3.1 GB free) |
+| PC4 | 00-02 (DONE), 03 | `03_download_and_checks` | 60 GB free on D: |
+| PC5 | 00, 01 (DONE), 02 | `02_download_and_timing` | the password answer (before downloading) |
 
 **Code:** NeuroState_V2, branch `claude/zealous-hawking-8ht0u0`. Setup and benchmark commit: `8c6824e`. The commit for each comparison is fixed here before phase 2.
 
@@ -19,6 +19,12 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 **PC1/04 released 28 Nov and DONE.** Splits locked: `LOCK.sha256` `576f9795...`.
 
 ## Log
+
+### 4 Dec 2026 evening, after PC1/11, PC2/03, PC3/03
+- Koenig template fetched on PC1, PC2, PC3 (same SHA-256). All PCs build the same networks (parameter counts equal; PC1 = PC2 hashes). Deep4 gap explained: deterministic cuDNN is slow on PC3's card, not a different network.
+- PC3 03 DONE: `s1_` jobs through the runner, commit read from `.git` without git (`ffc58da`); suite 308 passed, 0 failed.
+- Stage 1 maps (all windows): GEV 0.49, Koenig |r| 0.47-0.71; decided: refit on background windows only (PC1/12), and compare stage 1 vs fold maps before any hybrid / seqcnn stage 1 run (PC4/03).
+- Fingerprint format fixed (PC1/11 recipe). Tests must not write to the real `NS_CKPT`.
 
 ### 4 Dec 2026, after PC2/02 and PC4/02
 - PC2 02 DONE: package verified, LaBraM wired through `build_model` / `train.fit` (`9861ca5`). Hours per confirmation unit on PC2: 4.0 / 5.6 / 7.9 at 15 / 25 / 40 epochs (3.1 / 4.3 / 6.2 with 3 small jobs side by side). LaBraM 1,267 w/s at batch 64.
