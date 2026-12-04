@@ -7,10 +7,10 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 | PC | Prompts released | Next to run | Waiting for |
 |---|---|---|---|
 | PC1 | 00-11 (DONE), 12 | `12_stage1_maps_background` | nothing |
-| PC2 | 00-02 (DONE), 03 (PARTIAL: user steps) | none | the PC2 user: clean PowerShell history; answer whether the real password was written in the chat |
+| PC2 | 00-02 (DONE), 03 (PARTIAL: user steps) | none | phase 2 prompts |
 | PC3 | 00-03 (DONE) | none | SSD; rule 19 confirmation; clear `%TEMP%\pytest-of-*` on C: (3.1 GB free) |
 | PC4 | 00-02 (DONE), 03 | `03_download_and_checks` | 60 GB free on D: |
-| PC5 | 00, 01 (DONE), 02 | `02_download_and_timing` | the password answer (before downloading) |
+| PC5 | 00, 01 (DONE), 02 | `02_download_and_timing` | nothing: **run it now** |
 
 **Code:** NeuroState_V2, branch `claude/zealous-hawking-8ht0u0`. Setup and benchmark commit: `8c6824e`. The commit for each comparison is fixed here before phase 2.
 
@@ -19,6 +19,9 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 **PC1/04 released 28 Nov and DONE.** Splits locked: `LOCK.sha256` `576f9795...`.
 
 ## Log
+
+### 4 Dec 2026, 22:40
+- Team decision: the password written in PC2's Claude Code chat is accepted; no new password, no new archives. PC5/02 can run.
 
 ### 4 Dec 2026 evening, after PC1/11, PC2/03, PC3/03
 - Koenig template fetched on PC1, PC2, PC3 (same SHA-256). All PCs build the same networks (parameter counts equal; PC1 = PC2 hashes). Deep4 gap explained: deterministic cuDNN is slow on PC3's card, not a different network.
