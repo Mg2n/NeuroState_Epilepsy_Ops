@@ -6,7 +6,7 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 
 | PC | Prompts released | Next to run | Waiting for |
 |---|---|---|---|
-| PC1 | 00-11 (DONE), 12 | `12_stage1_maps_background` | nothing |
+| PC1 | 00-11 (DONE), 12 | `12_study_template` (replaces `12_stage1_maps_background`) | nothing |
 | PC2 | 00-02 (DONE), 03 (PARTIAL: user steps) | none | phase 2 prompts |
 | PC3 | 00-03 (DONE) | none | SSD; rule 19 confirmation; clear `%TEMP%\pytest-of-*` on C: (3.1 GB free) |
 | PC4 | 00-02 (DONE), 03 | `03_download_and_checks` | 60 GB free on D: |
@@ -19,6 +19,10 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 **PC1/04 released 28 Nov and DONE.** Splits locked: `LOCK.sha256` `576f9795...`.
 
 ## Log
+
+### 4 Dec 2026, 23:50, microstate maps
+- PC1's follow-up (`a67d012`): fitted maps are unstable (2 of 4 match Koenig, which two changes per draw); T1 fold 0 "A" vs Koenig A = 0.20.
+- Decided (`shared/DECISIONS.md`): one fixed **study template** from TUSZ train background windows of patients outside T1-T4, used everywhere; stability (half-splits, |r| >= 0.90) and GEV (within 0.05 of fold maps) checks; Koenig backfitting secondary. PC1/12 rewritten as `12_study_template`; PC4/03 runs spectral Level 0 only until the switch.
 
 ### 4 Dec 2026, 22:40
 - Team decision: the password written in PC2's Claude Code chat is accepted; no new password, no new archives. PC5/02 can run.
