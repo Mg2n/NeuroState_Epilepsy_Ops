@@ -2,15 +2,15 @@
 
 Newest entry first. The director updates this after reading the checkpoints. PCs read it; they don't edit it.
 
-## Current phase: 0 (before anything)
+## Current phase: 2 (stage 1), from 4 Dec 2026
 
-| PC | Prompts released | Next to run | Waiting for |
-|---|---|---|---|
-| PC1 | 00-11 (DONE), 12 | `12_study_template` (replaces `12_stage1_maps_background`) | nothing |
-| PC2 | 00-02 (DONE), 03 (PARTIAL: user steps) | none | phase 2 prompts |
-| PC3 | 00-03 (DONE) | none | SSD; rule 19 confirmation; clear `%TEMP%\pytest-of-*` on C: (3.1 GB free) |
-| PC4 | 00-02 (DONE), 03 | `03_download_and_checks` | 60 GB free on D: |
-| PC5 | 00, 01 (DONE), 02 | `02_download_and_timing` | nothing: **run it now** |
+| PC | Member | Prompts released | Next to run | Waiting for |
+|---|---|---|---|---|
+| PC1 | Mohammed Alqarni | 00-11 (DONE), 12, 13 | `12_study_template`, then `13_stage1_seed0` | nothing |
+| PC2 | Abdulrahman Sunni | 00-03, 04 | `04_stage1_labram` | nothing |
+| PC3 | Mohammed Alasad | 00-03 (DONE), 04 | `04_stage1_small_seeds` | nothing (SSD still needed for screening units) |
+| PC4 | Nawaf Alghamdi | 00-02 (DONE), 03 | `03_download_and_checks` | 60 GB free on D: |
+| PC5 | Maan Alghamdi | 00, 01 (DONE), 02, 03 | `02_download_and_timing`, then `03_stage1_labram` | nothing |
 
 **Code:** NeuroState_V2, branch `claude/zealous-hawking-8ht0u0`. Setup and benchmark commit: `8c6824e`. The commit for each comparison is fixed here before phase 2.
 
@@ -19,6 +19,11 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 **PC1/04 released 28 Nov and DONE.** Splits locked: `LOCK.sha256` `576f9795...`.
 
 ## Log
+
+### 4 Dec 2026, preregistration dated, phase 2 opens
+- **Preregistration approved by all five members and dated 4 Dec 2026** (`shared/PREREGISTRATION.md`). Members per PC recorded.
+- Phase 2 starts with stage 1 for eegnet, deep4, shallow, labram (code `ffc58da`): PC1 seed 0 (+ TUSZ eval once, detector choice on dev), PC3 CNN seeds 1-4, PC2 LaBraM seeds 1-2, PC5 LaBraM seeds 3-4. Hybrid / seqcnn stage 1 waits for the study template switch.
+- Released PC1/13, PC2/04, PC3/04, PC5/03.
 
 ### 4 Dec 2026, 23:50, microstate maps
 - PC1's follow-up (`a67d012`): fitted maps are unstable (2 of 4 match Koenig, which two changes per draw); T1 fold 0 "A" vs Koenig A = 0.20.
