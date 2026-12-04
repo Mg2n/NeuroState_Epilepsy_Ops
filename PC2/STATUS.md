@@ -1,11 +1,11 @@
 # PC2 status
 
-Phase: 0
-Last checkpoint: `01_model_code` PARTIAL (2026-11-30): models, pooling, sampler, train.py done; 113 tests pass on the GPU; code committed locally (NeuroState_V2 `3785d29`), push refused (403)
+Phase: 1 (done; ready for phase 2)
+Last checkpoint: `02_download_and_timing` DONE (2026-12-04): code pushed (`9861ca5`), package unpacked and verified (5,166 files), timing table in `PC2/units/timing.md` (3.1-6.2 h per unit with 3 small jobs side by side)
 Next prompt: none released yet
-Waiting for: write access to NeuroState_V2 (to push the 3 commits); director's answers to checkpoint 01 *Questions* (sampling in runs B / C, side-by-side rule, stage 1 file format, who fits the hybrid's maps, `windows_at`, augmentation)
+Waiting for: the director's answers to checkpoint 02 *Questions* (in_uv, LaBraM batch, 3 jobs side by side, deep4 check, sysmem fallback); the phase 2 job list
 Open problems:
-- NeuroState_V2 push needs collaborator access for the PC2 user's GitHub account
-- 7-Zip and Google Drive for desktop not installed; `NeuroState_Transfer` not shared with this account yet (needed before the package arrives)
-- Sleep on AC is 15 min; user will set Never
+- Archive password may have been exposed in a chat on PC2 (checkpoint 02, *Problems*): PC2 user to tell PC1's user and the director
+- Local archive parts (37.1 GB) not deleted yet: waiting for the user's OK; C: has 43 GB free
+- NVIDIA sysmem fallback (rule 19) not confirmed on PC2
 - Workspace: `C:\NeuroState_Workspace` (no D: drive on this PC)
