@@ -1,7 +1,15 @@
 # PC1 status
 
-Phase: 1
-Last checkpoint: `11_koenig_template` DONE (4 Dec 2026).
+Phase: 2
+Last checkpoint: `12_study_template` DONE (5 Dec 2026). Steps 2-6 have numbers, but **the template as specified fails both 4 Dec rules**.
+- **Overlap:** TUSZ train has 541 patients. 0 overlap with T1 r0-r2, T2, T3, T4, TUSZ dev and TUSZ eval. 241 are run B/C extras and were left out, so the template used 300 patients (298 with peaks).
+- **Template as specified** (`3ef39684…9021`): GEV 0.463. Half-split minimum |r| 0.013, so stability FAILS. The fold gap is 0.21-0.46 in all 10 folds, so the fold rule FAILS.
+- **Cause:** loud artifact peaks dominate the fit. Dropping the loudest 5.4% of peaks takes Koenig's GEV from 0.23 to 0.54.
+- **Fixes:** V1 clean (`66eb00eb…`) and V3 clean + two-step (`97b3487d…`) pass both rules (stability minimum 0.964 / 0.968; fold gap ≤ 0.008). PC1 recommends V3. The director's choice is pending.
+- **Code:** `study_template.py` + tests on NeuroState_V2 `450acf3`. The suite has 306 passed, 7 skipped.
+- **`NS_DATA`** now points at `C:\NeuroState_Fast\epilepsy\data` (the PC1 user's OK). `NS_CKPT` is empty.
+
+Before that: `11_koenig_template` DONE (4 Dec 2026).
 - **Koenig template:** fetched and checked locally, SHA-256 `56244c30...0f8c` (matches the pinned value). The JSON is in `NS_WORKSPACE\epilepsy\templates\`.
 - **Model fingerprints** (random weights; LaBraM `pretrained=False`) for eegnet, deep4, shallow, hybrid, seqcnn and labram. The table is in the checkpoint.
   - Deep4 GPU-only at batch 64 with `train.py` settings: 8,284 w/s, 0.11 GB.
@@ -37,22 +45,24 @@ Before that: `07_core_verify_and_upload` DONE (2 Dec 2026).
 - The data package is on Drive in `NeuroState_Transfer/package/`: core in 11 parts, stage 1 in 8.
 - The folder is shared with exactly the five authorized members.
 
-Next: no PC1 prompt is left without a checkpoint. PC1 waits for the director's phase 2 prompt (stage 1 runs).
-- EEGNet, Deep4 and Shallow stage 1 can run now.
+Next: `PC1/13_stage1_seed0` (EEGNet, Deep4, Shallow, LaBraM; no microstate maps needed).
 - LaBraM needs its published weights downloaded (PC1 user's OK).
-- Hybrid / seqcnn: the PC4 map function is merged and the stage 1 maps are cached. The low B/C match is a question for the director.
+- The microstate-based models (microstates_lr, hybrid, seqcnn) wait for the director's template choice (checkpoint 12, Question 1).
 
 Waiting for:
 - The PC1 user's OK to delete the old `*_2026-11-30.7z.*` parts, which used the dropped password, from the workspace.
 
 Open problems / questions:
-- **Checkpoint 11:**
+- **Checkpoint 12:**
+  - Which template: V3 clean + two-step (recommended) or V1 clean?
+  - Should cleaning also apply to backfitting (PC4 / PC5)?
+  - Confirm 300 vs 541 patients.
+  - Is Koenig still wanted as a secondary analysis?
+- **Checkpoint 11** (superseded by 12):
   - **Microstate maps aren't stable** (follow-up check in checkpoint 11):
     - In every fit 2 of 4 maps match Koenig well and 2 poorly, and which two changes from fit to fit.
     - Main-study fold 0: "A" matches Koenig A at only 0.20 (B 0.81, C 0.90).
     - Not caused by recording length or by seizure windows.
     - PC1 recommends a study template from independent patients, a stability test before phase 2 and Koenig as a secondary analysis.
     - This needs a director / team decision.
-  - Same fingerprint hash recipe on every PC?
-  - Point the PC1 `NS_DATA` user variable at `C:\NeuroState_Fast\epilepsy\data`? The G: folder has only `splits/`. Changing it needs the user's OK.
 - **Incident (2 Dec):** Drive for desktop backed up the G: drive, raw TUH files included, unencrypted, into the PC1 user's private Drive. The backup was stopped and deleted. The director is asked whether to report it to NEDC (checkpoint 07).
