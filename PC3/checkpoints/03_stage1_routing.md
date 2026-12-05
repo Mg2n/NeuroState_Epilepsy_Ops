@@ -83,3 +83,35 @@ none
 
 ## Next
 No PC3 prompt released after 03. Waiting for: an SSD (then the run C timing rows again); the director's answers.
+
+## Update 2026-12-06 00:45: step 5 done (SSD fitted)
+
+Status of this prompt stays **DONE**; step 5 (skipped on 4 Dec, no SSD) has now run.
+Ops repo commit at start of the update: `20fae73`.
+
+- **SSD:** 1 TB NVMe (SanDisk SSD Plus), drive F:. The PC3 user asked for the package there, outside `E:\NeuroState_Workspace`, in `F:\NeuroState_Fast\epilepsy\data` (named like PC1's fast folder).
+- **Copy:** robocopy from `E:\NeuroState_Workspace\epilepsy\data`: 5,167 files, 46,620,451,346 bytes, 0 failed, 6.4 min. MANIFEST `db91187f7ddf`, PACKAGE_INFO `ba31768512af` (same as checkpoint 02).
+- **Verify:** `python -m experiments.epilepsy.package --verify F:\NeuroState_Fast\epilepsy\data` (NeuroState_V2 `ffc58da`): `verify OK: 5166 files match MANIFEST.sha256`, 116 s.
+- **Read-only:** 5,167 / 5,167 files read-only; a write to `labels.csv` is refused (`UnauthorizedAccessException`).
+- **`NS_DATA`** (user environment variable) changed from `E:\NeuroState_Workspace\epilepsy\data` to `F:\NeuroState_Fast\epilepsy\data`, with the PC3 user's OK. The HDD copy on E: is kept (not deleted).
+- **Run C timing again**: same tool, job, code (`92e2d5e`, checked out separately and removed afterwards), GPU and driver as PC3/02; only the disk differs. Speeds and memory only (rule 14a). Full table in `PC3/units/timing.md` section 6.
+
+| Model, run C, memory map | HDD cold / warm (w/s) | SSD cold / warm (w/s) | Warm gain | SSD warm / GPU only |
+|---|---|---|---|---|
+| eegnet | 1,049 / 1,642 | 2,514 / 3,706 | 2.26x | 24% |
+| deep4 | 734 / 999 | 1,334 / 1,448 | 1.45x | 66% |
+| shallow | 1,093 / 1,746 | 2,967 / 4,125 | 2.36x | 18% |
+| hybrid | (no cold) / 835 | 1,514 / 1,924 | 2.30x | 18% |
+| seqcnn | 1,048 / 1,684 | 2,866 / 3,946 | 2.34x | 21% |
+
+| EEGNet run C side by side | HDD total w/s | SSD total w/s | SSD vs 1 job |
+|---|---|---|---|
+| 1 job | 1,280 | 2,996 | 1.0x |
+| 2 jobs | 2,530 | 4,607 | 1.54x |
+
+- **Hours per confirmation unit** (method of `timing.md` section 5, 2 side by side at the measured 1.54x): 5.3 / 7.8 / 11.5 h at 15 / 25 / 40 epochs per job (HDD: 6.3 / 9.4 / 14.0 h); 1 job at a time 6.9 / 10.0 / 14.8 h.
+- deep4 is now mostly GPU-bound. The light models still reach only 18-24% of their GPU-only speed; most likely the limit is per-batch reading in the main process. Not profiled.
+
+### Questions for the director (update)
+3. PC3 now has the SSD (decision 3 Dec, point 8). Please set PC3's confirmation unit share from the hours above.
+4. The package copy on E: (HDD) is no longer `NS_DATA`. May it be deleted (with the PC3 user's OK), or should it stay as a second copy?

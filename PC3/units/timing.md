@@ -39,7 +39,7 @@ hybrid reads `x` and `x_ms` (2 x 7.5 GB for run C), which can't stay in the file
 
 - Every model is limited by reading, not by the GPU: the warm speed reaches 7-44% of the GPU-only speed (deep4 44%, the others 7-13%).
 - Run A and B fit in RAM: preload is 2.6-6x faster there (cold and warm). Run C doesn't fit (7.5 GB against a budget of max(4 GB, 25% RAM), at most 50%): the memory map is best for run C; `file` mode is worse for run C (no warm gain).
-- After the SSD (decision of 2 Dec): not measured, **no SSD in this PC yet**.
+- After the SSD (decision of 2 Dec): see section 6 (measured 6 Dec 2026, PC3/03 step 5).
 
 ## 3. Side by side: EEGNet run C jobs at once (memory map)
 
@@ -79,3 +79,55 @@ to 40 (cap).
 
 About 12 units (the earlier plan) at 2 side by side: roughly 75-170 h of GPU time on this PC, all of it limited by the hard disk.
 Under the 2 Dec decision PC3 takes no GPU units without an SSD; these numbers show what PC3 would do with this disk.
+
+## 6. Run C again with the package on the SSD (PC3/03 step 5, 6 Dec 2026)
+
+SSD: 1 TB NVMe (SanDisk SSD Plus), drive F:. Package copied from E: (robocopy, 5,167 files, 46,620,451,346 bytes,
+6.4 min), `package.py --verify` passed (5,166 files match MANIFEST.sha256, 116 s), all 5,167 files read-only (a write is
+refused). `NS_DATA` = `F:\NeuroState_Fast\epilepsy\data` (user environment variable, changed with the PC3 user's OK).
+The copy on E: is kept for now.
+
+Same method as sections 1 and 3: same tool, same job (fold 0 of repeat 0, seed 0, scratch arm, 2 epochs), the **same
+code** (`92e2d5e`, checked out separately), same GPU and driver (616.56), cold first epoch after emptying the file cache,
+warm second. Only the disk differs. Speeds and memory only; no score was stored or looked at (rule 14a).
+Outputs: `NS_WORKSPACE\epilepsy\timing\ssd\`.
+
+| Model | HDD cold / warm (section 1) | **SSD cold / warm** | SSD epoch minutes (cold / warm) | Warm gain | GPU only | Warm / GPU only | Peak GPU (reserved) | Peak RAM |
+|---|---|---|---|---|---|---|---|---|
+| eegnet | 1,049 / 1,642 | **2,514 / 3,706** | 0.80 / 0.54 | 2.26x | 15,191 | 24% | 0.29 GB | 4.9 GB |
+| deep4 | 734 / 999 | **1,334 / 1,448** | 1.49 / 1.37 | 1.45x | 2,184 | 66% | 2.66 GB | 4.9 GB |
+| shallow | 1,093 / 1,746 | **2,967 / 4,125** | 0.68 / 0.48 | 2.36x | 22,550 | 18% | 0.15 GB | 4.9 GB |
+| hybrid | (no cold) / 835 | **1,514 / 1,924** | 1.33 / 1.03 | 2.30x | 10,634 | 18% | 0.30 GB | 8.0 GB |
+| seqcnn | 1,048 / 1,684 | **2,866 / 3,946** | 0.72 / 0.50 | 2.34x | 18,497 | 21% | 0.12 GB | 5.0 GB |
+
+Windows/s = training windows drawn per second. hybrid reads two bands per drawn window (`x` and `x_ms`), so its raw read
+counter shows twice these numbers (3,029 / 3,848). Its HDD cold epoch was not comparable (maps were fitted first); on the
+SSD the run C maps came from the PC3/02 cache (same fold, run and code), so its cold epoch is really cold.
+
+Side by side, EEGNet run C, memory map (as section 3):
+
+| Jobs | HDD, all jobs together | **SSD, all jobs together** | SSD vs 1 job | SSD peak RAM per job |
+|---|---|---|---|---|
+| 1 | 1,280 | **2,996** | 1.0x | 4.9 GB |
+| 2 | 2,530 | **4,607** (2,303 + 2,304) | 1.54x | 4.7 GB |
+
+- The SSD makes every run C job 1.5-2.4x faster: 2.3x for the light models, 1.45x for deep4.
+- **deep4 is now mostly GPU-bound**: 66% of its GPU-only speed (deterministic cuDNN, checkpoint 03).
+- The light models still reach only 18-24% of their GPU-only speed. The disk is no longer the main limit; most likely
+  it is the per-batch reading and conversion in the main process (0 loader workers). This was not profiled.
+- hybrid's run C no longer slows down in its warm epoch (HDD: 835 w/s, below its cold epoch). Peak RAM is 8.0 GB.
+- 2 side by side now give 1.54x (HDD 2.0x, when each job mostly waited for the disk). 2 stays the number for PC3 (RAM).
+
+**Hours per confirmation unit with the SSD** (section 5's method, `tools\pc3_unit_hours_ssd.py`): run C speeds from the
+table above; run B at run C's speed (conservative, as before); run A, LaBraM (829 w/s, GPU-bound) and the map times as
+in section 5; 2 side by side at the measured 1.54x.
+
+| Epochs per job | 1 job at a time | 2 small-model jobs side by side (LaBraM alone) | HDD (section 5), 1 / 2 |
+|---|---|---|---|
+| 15 | 6.9 h (small 4.5, LaBraM 2.2, maps 0.2) | 5.3 h | 10.1 / 6.3 h |
+| 25 | 10.0 h (small 6.5, LaBraM 3.4) | 7.8 h | 15.1 / 9.4 h |
+| 40 | 14.8 h (small 9.4, LaBraM 5.1) | 11.5 h | 22.5 / 14.0 h |
+
+With 2 side by side, a unit takes 5.3-11.5 h, against 6.3-14.0 h on the hard disk. At 12 units that is roughly
+65-140 h of GPU time. LaBraM (1 job at a time, GPU-bound) is now 30-45% of a unit. The map times are an overestimate:
+per-fold map fitting has left the job path since the template switch (5 Dec), but they are only 0.2 h.
