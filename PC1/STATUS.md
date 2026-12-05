@@ -1,7 +1,21 @@
 # PC1 status
 
 Phase: 2
-Last checkpoint: `12_study_template` DONE (5 Dec 2026). Steps 2-6 have numbers, but **the template as specified fails both 4 Dec rules**.
+Last checkpoint: `12a_study_template_v3` DONE (5 Dec 2026).
+- **Final study template** (amendment 1: cleaned peaks + two-step, 300 patients, 298 used): SHA-256 `7c321de26a05aac537019f28db895e093ca5ce0df33611a4bdb43d5a5ffbae5b`.
+  - Its maps are identical to the 12 trial candidate.
+  - GEV 0.584 on cleaned peaks.
+  - Closest Koenig map per template map: C 0.87, A 0.88, B 0.91, D 0.50.
+- **Both preregistered rules PASS:**
+  - stability minimum |r| 0.975;
+  - fold gap at most 0.0083 in all 10 folds.
+- **Uploaded encrypted:** `NeuroState_Transfer/templates/study_template_2026-12-05.7z`, 1 part, SHA-256 `2acfb7ef…9ce9c13`.
+- **Code:** NeuroState_V2 `4819e13`.
+  - `study_template.py`: amendment 1 method by default.
+  - `stage1.py`: records the start weights.
+  - Suite: 318 passed, 7 skipped.
+
+Before that: `12_study_template` DONE (5 Dec 2026). Steps 2-6 have numbers, but **the template as specified fails both 4 Dec rules**.
 - **Overlap:** TUSZ train has 541 patients. 0 overlap with T1 r0-r2, T2, T3, T4, TUSZ dev and TUSZ eval. 241 are run B/C extras and were left out, so the template used 300 patients (298 with peaks).
 - **Template as specified** (`3ef39684…9021`): GEV 0.463. Half-split minimum |r| 0.013, so stability FAILS. The fold gap is 0.21-0.46 in all 10 folds, so the fold rule FAILS.
 - **Cause:** loud artifact peaks dominate the fit. Dropping the loudest 5.4% of peaks takes Koenig's GEV from 0.23 to 0.54.
@@ -47,17 +61,17 @@ Before that: `07_core_verify_and_upload` DONE (2 Dec 2026).
 
 Next: `PC1/13_stage1_seed0` (EEGNet, Deep4, Shallow, LaBraM; no microstate maps needed).
 - LaBraM needs its published weights downloaded (PC1 user's OK).
-- The microstate-based models (microstates_lr, hybrid, seqcnn) wait for the director's template choice (checkpoint 12, Question 1).
+- The microstate-based models (microstates_lr, hybrid, seqcnn) wait for the template switch in PC3 / PC4 / PC5 code. The template is ready (checkpoint 12a).
 
 Waiting for:
 - The PC1 user's OK to delete the old `*_2026-11-30.7z.*` parts, which used the dropped password, from the workspace.
 
 Open problems / questions:
-- **Checkpoint 12:**
-  - Which template: V3 clean + two-step (recommended) or V1 clean?
-  - Should cleaning also apply to backfitting (PC4 / PC5)?
-  - Confirm 300 vs 541 patients.
-  - Is Koenig still wanted as a secondary analysis?
+- **Checkpoint 12a:**
+  - Record the template SHA-256 in `shared/DECISIONS.md`.
+  - Add `templates/` to `shared/TRANSFER.md`.
+  - The template switch in the other PCs' code is next.
+- **Checkpoint 12:** answered by amendment 1 (5 Dec).
 - **Checkpoint 11** (superseded by 12):
   - **Microstate maps aren't stable** (follow-up check in checkpoint 11):
     - In every fit 2 of 4 maps match Koenig well and 2 poorly, and which two changes from fit to fit.
