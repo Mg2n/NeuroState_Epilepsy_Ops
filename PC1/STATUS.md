@@ -1,7 +1,12 @@
 # PC1 status
 
 Phase: 2
-Last checkpoint: `15_tuegy_seizure_cut` DONE (5 Dec 2026).
+Last checkpoint: `16_screening_A` DONE (5 Dec 2026).
+- **Screening run A, fold 4** (unit `scr_r0_f4_s0`, claimed in `PC1/units/claims.md`): 13 / 13 jobs done at `faf2ac7` in 14 min.
+- **Completeness merge:** 0 problems. No scores read.
+- **Predictions:** `predictions/pred_PC1_scr_A_2026-12-05.7z`, 1 part.
+
+Before that: `15_tuegy_seizure_cut` DONE (5 Dec 2026).
 - **TUEG Y seizure cut, amendment 2** (NeuroState_V2 `eccd779`).
   - Threshold 0.95: TUSZ dev FA 10.5 per 24 h, sensitivity 0.342. It is the only grid value with FA ≤ 24.
   - Cut: 1.1% of TUEG Y clean minutes (92 of 8,470), so the stop rule passes.
@@ -92,12 +97,15 @@ Before that: `07_core_verify_and_upload` DONE (2 Dec 2026).
 - The data package is on Drive in `NeuroState_Transfer/package/`: core in 11 parts, stage 1 in 8.
 - The folder is shared with exactly the five authorized members.
 
-Next: `PC1/16_screening_A` (run A, fold 4, 13 jobs).
+Next: no prompt left. PC1 waits for:
+- the director's screening run A merge;
+- runs B and C, for fold 4 too (owned by PC1, rule 11).
 
 Waiting for:
 - The PC1 user's OK to delete the old `*_2026-11-30.7z.*` parts, which used the dropped password, from the workspace.
 
 Open problems / questions:
+- **Checkpoint 16:** the commit for fold 4 runs B and C: `faf2ac7`, or a new one for all units?
 - **Checkpoint 15:**
   - The detector at 0.95 is strict (dev sensitivity 0.34). Should this be listed as a limitation, or get a secondary check?
   - Should `--apply-patch` get a `--core` option for PC4?
