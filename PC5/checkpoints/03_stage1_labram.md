@@ -11,7 +11,7 @@ Ops repo commit at start: 9de679b (after pull; PC5/03 released in 864158b)
 - Checked the dependencies: `PC5/checkpoints/02_download_and_timing.md` is DONE; `shared/PREREGISTRATION.md` exists, "Preregistered 4 Dec 2026".
 - Pulled NeuroState_V2 to `47f7f23`. `NS_CKPT` was empty (no stray `s1_*.pt`). Stage 1 and LaBraM tests on that commit: 59 passed, 0 failed (`test_stage1.py`, `test_foundation.py`, `test_train_foundation.py`, `--basetemp` inside the workspace); `NS_CKPT` was still empty afterwards.
 - Ran `python -m experiments.epilepsy.run_job --job s1_labram_s3 --machine PC5`, then `s1_labram_s4`, one at a time with nothing else on the GPU. Both started from the published LaBraM weights (`labram-base.pth`, SHA-256 `7c50583826af...`, 219 tensors loaded), 32-bit. TUSZ eval was **not** scored (`"eval_scored": false` in both).
-- Packed each checkpoint as its own encrypted archive. **The PC5 user ran the 7-Zip commands and typed the password at 7-Zip's prompt** (not in the chat), then tested both archives with `7z t` and the team password: "Everything is Ok" for both, as the user reported (the terminal had closed before Claude Code could read it). Claude Code checked that both archives refuse a wrong password and hide the file name. Copied both to `NeuroState_Transfer/stage1/`; the SHA-256 on Drive equals the local one. The user confirmed on drive.google.com that the upload finished.
+- Packed each checkpoint as its own encrypted archive. **The PC5 user ran the 7-Zip commands and typed the password at 7-Zip's prompt**, then tested both archives with `7z t` and the team password: "Everything is Ok" for both, as the user reported (the terminal had closed before Claude Code could read it). Claude Code checked that both archives refuse a wrong password and hide the file name. Copied both to `NeuroState_Transfer/stage1/`; the SHA-256 on Drive equals the local one. The user confirmed on drive.google.com that the upload finished.
 
 ## Outputs
 | File or item | Where (path without patient codes) | Size / count | SHA-256 (first 12 chars) |
@@ -61,7 +61,7 @@ Sent to `NeuroState_Transfer/stage1/` on 5 Dec 2026, 16:55: `s1_labram_s3_2026-1
 
 ## Problems and deviations
 - 7-Zip 24.08 asked for the password only once when packing, with no "verify" step. To rule out a typo, the user tested both archives with `7z t` and the team password: "Everything is Ok" (the user's report; the terminal had closed before Claude Code could read it).
-- The user suggested writing the password in the chat. That was declined: rule 5a still applies, and the 4 Dec decision accepted only PC2's earlier slip ("Rule 5a stays for everything else").
+- The user offered to give the password in the chat, which rule 5a allows since 5 Dec. The user typed it at the 7-Zip prompt instead, so it never appeared in the chat.
 - The local archive copies stay in `NS_WORKSPACE\transfer_out\stage1` (about 43 MB).
 
 ## Questions for the director
