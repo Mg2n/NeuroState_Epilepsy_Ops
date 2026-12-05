@@ -1,7 +1,15 @@
 # PC1 status
 
 Phase: 2
-Last checkpoint: `13_stage1_seed0` DONE (5 Dec 2026).
+Last checkpoint: `14_stage1_maps_models` DONE (5 Dec 2026).
+- **Stage 1 uses the study template** (NeuroState_V2 `faf2ac7`). A wrong or missing template stops the job. Every s1 checkpoint and `results.json` records its SHA-256.
+- **Suite:** 333 passed, 5 skipped.
+- **Hybrid:** TUSZ dev AUC 0.920, eval 0.922 (event sensitivity 0.65, 68 FA/24h).
+- **Seqcnn:** dev 0.548, eval 0.555. Near chance; a check found no bug. The unsmoothed labels carry little seizure information (simple label features: dev AUC 0.575).
+- **Old map cache deleted** with the PC1 user's OK.
+- **Uploaded encrypted:** `stage1/s1_{hybrid,seqcnn}_s0_2026-12-05.7z`, 1 part each.
+
+Before that: `13_stage1_seed0` DONE (5 Dec 2026).
 - **Stage 1 seed 0:** all four jobs done (code `4819e13`).
 
   | Model | TUSZ dev AUC | TUSZ eval AUC | Eval event sensitivity | Eval FA/24h |
@@ -74,13 +82,16 @@ Before that: `07_core_verify_and_upload` DONE (2 Dec 2026).
 - The data package is on Drive in `NeuroState_Transfer/package/`: core in 11 parts, stage 1 in 8.
 - The folder is shared with exactly the five authorized members.
 
-Next: `PC1/14_stage1_maps_models` (hybrid and seqcnn with the study template). It waits for `PC4/04_template_switch` DONE.
+Next: `PC1/15_tuegy_seizure_cut` (amendment 2), then `PC1/16_screening_A`.
 
 Waiting for:
 - The PC1 user's OK to delete the old `*_2026-11-30.7z.*` parts, which used the dropped password, from the workspace.
 
 Open problems / questions:
-- **Checkpoint 13:** set the detector's threshold or smoothing on TUSZ dev before the TUEG Y run? At 0.5, LaBraM gives about 283 false alarms per 24 h on eval.
+- **Checkpoint 14:**
+  - Should seqcnn's stage 1 pretrained arm and PC3's seqcnn seeds 1-4 still run, given that stage 1 seqcnn is near chance (dev 0.548)?
+  - `jobs._pc4_map_fitter` has no caller any more.
+- **Checkpoint 13:** answered by amendment 2 (the TUEG Y cut threshold is set on TUSZ dev).
 - **Checkpoint 12a:** answered (SHA in DECISIONS, `templates/` in TRANSFER, the switch is PC4/04).
 - **Checkpoint 12:** answered by amendment 1 (5 Dec).
 - **Checkpoint 11** (superseded by 12):
