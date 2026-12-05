@@ -6,11 +6,11 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 
 | PC | Member | Prompts released | Next to run | Waiting for |
 |---|---|---|---|---|
-| PC1 | Mohammed Alqarni | 00-13 (DONE), 14, 15, 16 | `14_stage1_maps_models`, then `15_tuegy_seizure_cut`, then `16_screening_A` (fold 4) | nothing |
-| PC2 | Abdulrahman Sunni | 00-03, 04, 05 | `04_stage1_labram`, then `05_screening_A` (folds 0-1) | 05 waits for PC1/14 |
-| PC3 | Mohammed Alasad | 00-03 (DONE), 04, 05 | `04_stage1_small_seeds`, then `05_foundation_weights_record` | SSD for screening / confirmation units |
-| PC4 | Nawaf Alghamdi | 00-04 (DONE), 05 | `05_l0_rerun_same_commit` | nothing |
-| PC5 | Maan Alghamdi | 00-03 (DONE), 04 | `04_screening_A` (folds 2-3) | PC1/14 |
+| PC1 | Mohammed Alqarni | 00-15 (DONE), 16, 17 | `16_screening_A` (fold 4, claimed), then `17_screening_BC` | nothing |
+| PC2 | Abdulrahman Sunni | 00-03, 04, 05, 06 | `04_stage1_labram`, `05_screening_A` (folds 0-1), `06_screening_BC` | nothing |
+| PC3 | Mohammed Alasad | 00-03 (DONE), 04, 05 | `04_stage1_small_seeds`, then `05_foundation_weights_record` | SSD for confirmation units |
+| PC4 | Nawaf Alghamdi | 00-05 (DONE), 06 | `06_level0_BC` | nothing |
+| PC5 | Maan Alghamdi | 00-03 (DONE), 04, 05 | `04_screening_A` (folds 2-3), then `05_screening_BC` | nothing |
 
 **Code:** NeuroState_V2, branch `claude/zealous-hawking-8ht0u0`. Setup and benchmark commit: `8c6824e`. The commit for each comparison is fixed here before phase 2.
 
@@ -19,6 +19,10 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 **PC1/04 released 28 Nov and DONE.** Splits locked: `LOCK.sha256` `576f9795...`.
 
 ## Log
+
+### 5 Dec 2026, 23:00, seizure cut done; screening B and C released
+- PC1 14 DONE: stage 1 hybrid dev 0.920, seqcnn 0.548 (weak but no fault; kept as preregistered). PC1 15 DONE: TUEG Y cut at threshold 0.95, 1.1% removed; patch uploaded. PC4 05 DONE: Level 0 run A 20 / 20 at one commit.
+- Released screening runs B and C (PC2/06 folds 0-1, PC5/05 folds 2-3, PC1/17 fold 4) and Level 0 runs B and C (PC4/06).
 
 ### 5 Dec 2026 evening, stage 1 seed 0 done; screening run A released
 - PC1 13 DONE: stage 1 seed 0 dev window AUC eegnet 0.913, shallow 0.914, deep4 0.914, labram 0.936 (eval once: 0.907 / 0.923 / 0.901 / 0.936). Detector = LaBraM.

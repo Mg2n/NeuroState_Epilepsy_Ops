@@ -263,3 +263,5 @@ Made before any diagnosis model was trained or scored. Its only input was the st
 | Stop rule | none | if the cut removes more than 15% of TUEG Y clean minutes, stop and report before any training |
 
 TUSZ eval is not used. The dev sensitivity at the chosen threshold, the share of TUEG Y minutes removed and the number of TUEG Y patients left below 14 minutes are reported.
+
+**Result of amendment 2 (5 Dec 2026, PC1 prompt 15).** Only the threshold 0.95 meets the rule (10.5 false alarms per 24 h on TUSZ dev), with dev event sensitivity 0.34. The cut removed 1.1% of TUEG Y clean minutes (92 of 8,470); 295 of 306 patients are unchanged and 3 are below 14 minutes. Added limitation: most seizures in TUEG Y recordings probably remain, so some TUEG Y windows in runs B and C may be ictal. Runs B and C are reported with this caveat; no further analysis is added.
