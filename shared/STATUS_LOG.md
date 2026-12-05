@@ -6,11 +6,11 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 
 | PC | Member | Prompts released | Next to run | Waiting for |
 |---|---|---|---|---|
-| PC1 | Mohammed Alqarni | 00-12a (DONE), 13, 14 | `13_stage1_seed0`, then `14_stage1_maps_models` | 14 waits for PC4/04 |
-| PC2 | Abdulrahman Sunni | 00-03, 04 | `04_stage1_labram` | nothing |
-| PC3 | Mohammed Alasad | 00-03 (DONE), 04, 05 | `04_stage1_small_seeds`, then `05_foundation_weights_record` | nothing (SSD for screening units) |
-| PC4 | Nawaf Alghamdi | 00-03 (DONE), 04 | `04_template_switch` | nothing |
-| PC5 | Maan Alghamdi | 00-02 (DONE), 03 | `03_stage1_labram` | nothing |
+| PC1 | Mohammed Alqarni | 00-13 (DONE), 14, 15, 16 | `14_stage1_maps_models`, then `15_tuegy_seizure_cut`, then `16_screening_A` (fold 4) | nothing |
+| PC2 | Abdulrahman Sunni | 00-03, 04, 05 | `04_stage1_labram`, then `05_screening_A` (folds 0-1) | 05 waits for PC1/14 |
+| PC3 | Mohammed Alasad | 00-03 (DONE), 04, 05 | `04_stage1_small_seeds`, then `05_foundation_weights_record` | SSD for screening / confirmation units |
+| PC4 | Nawaf Alghamdi | 00-04 (DONE), 05 | `05_l0_rerun_same_commit` | nothing |
+| PC5 | Maan Alghamdi | 00-03 (DONE), 04 | `04_screening_A` (folds 2-3) | PC1/14 |
 
 **Code:** NeuroState_V2, branch `claude/zealous-hawking-8ht0u0`. Setup and benchmark commit: `8c6824e`. The commit for each comparison is fixed here before phase 2.
 
@@ -19,6 +19,11 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 **PC1/04 released 28 Nov and DONE.** Splits locked: `LOCK.sha256` `576f9795...`.
 
 ## Log
+
+### 5 Dec 2026 evening, stage 1 seed 0 done; screening run A released
+- PC1 13 DONE: stage 1 seed 0 dev window AUC eegnet 0.913, shallow 0.914, deep4 0.914, labram 0.936 (eval once: 0.907 / 0.923 / 0.901 / 0.936). Detector = LaBraM.
+- PC5 03 DONE: LaBraM s1 seeds 3-4, dev 0.937 / 0.934. PC4 04 DONE: template switch in jobs.py and Level 0; Level 0 microstates run A 10 / 10.
+- Amendment 2 (TUEG Y seizure cut threshold set on TUSZ dev, FA <= 24 / 24 h). Released PC1/15 (cut + patch), PC4/05 (spectral rerun at one commit), screening run A: PC2/05 folds 0-1, PC5/04 folds 2-3, PC1/16 fold 4.
 
 ### 5 Dec 2026, passwords
 - Team decision: users may give passwords and keys to their Claude Code session in the chat; never written into any file or message (rule 5a rewritten; `TRANSFER.md`, root `CLAUDE.md`, open prompts updated). All changed at project end.

@@ -248,3 +248,18 @@ A trial of this method on the same patients passed both rules (stability minimum
 **Reporting rule 1, side-variable baseline.** Recording facts alone (mainly raw duration and number of recordings) separate T1 epilepsy from controls with AUC 0.71-0.76. This baseline is shown as a reference row in every T1 results table. It is not a preregistered comparison.
 
 **Reporting rule 2, TUAB caveat.** Spectral features tell TUAB normals from TUEP controls with AUC 0.83. So run C (TUAB negatives) is judged against run B on T1 only, whose controls are all TUEP, and every run C result on T2 (TUAB eval normals) carries this caveat.
+
+### Amendment 2, 5 December 2026: the seizure cut in TUEG Y
+
+Made before any diagnosis model was trained or scored. Its only input was the stage 1 detector's score on TUSZ dev.
+
+**Why.** The chosen detector (LaBraM, stage 1 seed 0, picked by TUSZ dev window AUC 0.936) gives about 230-280 false alarms per 24 h at window threshold 0.5. At the preregistered threshold 0.3 with ±60 s cut around each event, false alarms alone would remove a large share of normal EEG from TUEG Y patients, and only from that epilepsy group.
+
+| Setting | Before | After |
+| --- | --- | --- |
+| Window probability | raw | mean of 3 consecutive windows (12 s) |
+| Threshold | 0.3 | the lowest value on a 0.05 grid from 0.30 to 0.95 whose **TUSZ dev** false-alarm rate is ≤ 24 per 24 h (any-overlap, minimum event 8 s) |
+| Cut | ±60 s around each event | unchanged |
+| Stop rule | none | if the cut removes more than 15% of TUEG Y clean minutes, stop and report before any training |
+
+TUSZ eval is not used. The dev sensitivity at the chosen threshold, the share of TUEG Y minutes removed and the number of TUEG Y patients left below 14 minutes are reported.
