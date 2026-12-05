@@ -1,7 +1,17 @@
 # PC1 status
 
 Phase: 2
-Last checkpoint: `14_stage1_maps_models` DONE (5 Dec 2026).
+Last checkpoint: `15_tuegy_seizure_cut` DONE (5 Dec 2026).
+- **TUEG Y seizure cut, amendment 2** (NeuroState_V2 `eccd779`).
+  - Threshold 0.95: TUSZ dev FA 10.5 per 24 h, sensitivity 0.342. It is the only grid value with FA ≤ 24.
+  - Cut: 1.1% of TUEG Y clean minutes (92 of 8,470), so the stop rule passes.
+  - Patients: 295 of 306 unchanged; 3 below 14 min (was 2); 0 without a window.
+- **Patch:** `package/package_patch_tuegy_2026-12-05.7z`, 2 parts, applied on PC1. Package MANIFEST is now `b0148b498b50...` (was `db91187f7ddf...`), and verify is OK.
+  - Receivers apply it with `package.py --apply-patch`.
+  - Backup of the replaced files: `NS_WORKSPACE\epilepsy\patch_tuegy\backup_before_patch\`.
+- **Suite:** 340 passed, 4 skipped.
+
+Before that: `14_stage1_maps_models` DONE (5 Dec 2026).
 - **Stage 1 uses the study template** (NeuroState_V2 `faf2ac7`). A wrong or missing template stops the job. Every s1 checkpoint and `results.json` records its SHA-256.
 - **Suite:** 333 passed, 5 skipped.
 - **Hybrid:** TUSZ dev AUC 0.920, eval 0.922 (event sensitivity 0.65, 68 FA/24h).
@@ -82,12 +92,15 @@ Before that: `07_core_verify_and_upload` DONE (2 Dec 2026).
 - The data package is on Drive in `NeuroState_Transfer/package/`: core in 11 parts, stage 1 in 8.
 - The folder is shared with exactly the five authorized members.
 
-Next: `PC1/15_tuegy_seizure_cut` (amendment 2), then `PC1/16_screening_A`.
+Next: `PC1/16_screening_A` (run A, fold 4, 13 jobs).
 
 Waiting for:
 - The PC1 user's OK to delete the old `*_2026-11-30.7z.*` parts, which used the dropped password, from the workspace.
 
 Open problems / questions:
+- **Checkpoint 15:**
+  - The detector at 0.95 is strict (dev sensitivity 0.34). Should this be listed as a limitation, or get a secondary check?
+  - Should `--apply-patch` get a `--core` option for PC4?
 - **Checkpoint 14:**
   - Should seqcnn's stage 1 pretrained arm and PC3's seqcnn seeds 1-4 still run, given that stage 1 seqcnn is near chance (dev 0.548)?
   - `jobs._pc4_map_fitter` has no caller any more.
