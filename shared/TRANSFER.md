@@ -14,7 +14,8 @@ Team decision, 28 Nov 2026 (replaces the SSD plan). **Confirmed by NEDC on 29 No
   ```
   NeuroState_Transfer/
     package/        data package archives (from PC1)
-    stage1/         stage 1 checkpoint archives (from PC1, or PC2 for seeds it trains)
+    stage1/         stage 1 checkpoint archives (from the PC that trained each seed)
+    templates/      the microstate study template (PC1; 4 x 19 numbers, SHA-256 in shared/DECISIONS.md)
     predictions/    per-patient prediction archives (from PC1-PC3, to PC4), one archive per PC per round
     raw/            optional raw EDF archives, one subfolder per dataset: tuep/, tusz/, tueg_y/, tuab/ (from PC1, after the package)
   ```

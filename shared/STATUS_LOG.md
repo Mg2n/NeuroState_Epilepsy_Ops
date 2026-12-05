@@ -6,10 +6,10 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 
 | PC | Member | Prompts released | Next to run | Waiting for |
 |---|---|---|---|---|
-| PC1 | Mohammed Alqarni | 00-12 (DONE), 12a, 13 | `12a_study_template_v3`, then `13_stage1_seed0` | nothing |
+| PC1 | Mohammed Alqarni | 00-12a (DONE), 13, 14 | `13_stage1_seed0`, then `14_stage1_maps_models` | 14 waits for PC4/04 |
 | PC2 | Abdulrahman Sunni | 00-03, 04 | `04_stage1_labram` | nothing |
 | PC3 | Mohammed Alasad | 00-03 (DONE), 04, 05 | `04_stage1_small_seeds`, then `05_foundation_weights_record` | nothing (SSD for screening units) |
-| PC4 | Nawaf Alghamdi | 00-03 (DONE) | none | the template switch (microstates + LR), the screening prompts |
+| PC4 | Nawaf Alghamdi | 00-03 (DONE), 04 | `04_template_switch` | nothing |
 | PC5 | Maan Alghamdi | 00-02 (DONE), 03 | `03_stage1_labram` | nothing |
 
 **Code:** NeuroState_V2, branch `claude/zealous-hawking-8ht0u0`. Setup and benchmark commit: `8c6824e`. The commit for each comparison is fixed here before phase 2.
@@ -19,6 +19,10 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 **PC1/04 released 28 Nov and DONE.** Splits locked: `LOCK.sha256` `576f9795...`.
 
 ## Log
+
+### 5 Dec 2026, study template final
+- PC1 12a DONE: the amended template passes both preregistered rules (stability min 0.975; fold gap max 0.0083); SHA-256 `7c321de2...ffbae5b`, uploaded to `templates/`. Recorded in the preregistration.
+- Released PC4/04 (template switch in Level 0 and the job map step, then Level 0 microstates run A) and PC1/14 (stage 1 with the template, hybrid / seqcnn seed 0).
 
 ### 5 Dec 2026, preregistration amendment 1
 - PC1 12: the template as specified failed both rules (stability min 0.013; fold gap 0.21-0.46); loud artifact peaks were the cause. Cleaned peaks + two-step fit passes both in a trial (0.968; 0.008).

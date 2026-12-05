@@ -88,7 +88,7 @@ All microstate work uses **one fixed study template of K = 4 maps**, fitted once
 - **Stability rule:** 5 random half-splits of the template patients; each half's maps must match the template at **|r| ≥ 0.90 for all 4 maps in all 5 splits**. If a map fails, the team decides K (3-6, by the same test) before phase 2.
 - **Fit rule:** on the training patients of each T1 fold (repeat 0, runs A and C), the template's GEV must be no more than **0.05 below** the GEV of maps fitted to that fold. If it fails, the fallback is per-fold maps ordered by the template, each needing |r| ≥ 0.80.
 - **Use:** the same 4 maps everywhere: Level 0 microstate features (backfitting), the hybrid, the sequence CNN, stage 1 and fine-tuning.
-- The template file (4 x 19 numbers) is kept out of git and shared encrypted; its SHA-256 is written here once it passes: `<to fill>`.
+- The template file (4 x 19 numbers) is kept out of git and shared encrypted; it passed both rules on 5 Dec 2026 (stability minimum 0.975; largest fold gap 0.008); SHA-256 `7c321de26a05aac537019f28db895e093ca5ce0df33611a4bdb43d5a5ffbae5b`.
 
 ## Models
 
@@ -217,7 +217,7 @@ Settled on 4 December 2026:
 - [x] Holm correction on the secondary comparisons, reported beside the uncorrected values; the primary test is not corrected.
 - [x] Headline numbers: mean over the 5 seeds per fold; statistics on seed-averaged fold-repeats.
 - [x] Which member uses which PC (table below).
-- [ ] Study template passes its stability and fit tests (PC1 prompt 12); SHA-256 filled in under *Microstate study template*.
+- [x] Study template passed its stability and fit tests on 5 Dec 2026 (PC1 prompt 12a); SHA-256 filled in under *Microstate study template*.
 
 | Member | PC | Approved |
 | --- | --- | --- |
