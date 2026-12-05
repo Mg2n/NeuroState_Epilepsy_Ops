@@ -1,7 +1,22 @@
 # PC1 status
 
 Phase: 2
-Last checkpoint: `12a_study_template_v3` DONE (5 Dec 2026).
+Last checkpoint: `13_stage1_seed0` DONE (5 Dec 2026).
+- **Stage 1 seed 0:** all four jobs done (code `4819e13`).
+
+  | Model | TUSZ dev AUC | TUSZ eval AUC | Eval event sensitivity | Eval FA/24h |
+  |---|---|---|---|---|
+  | eegnet | 0.913 | 0.907 | 0.70 | 165 |
+  | shallow | 0.914 | 0.923 | 0.79 | 409 |
+  | deep4 | 0.914 | 0.901 | 0.65 | 85 |
+  | labram | 0.936 | 0.936 | 0.75 | 283 |
+
+  Eval scoring used threshold 0.5, 8 s, any-overlap.
+- **Detector for TUEG Y: `labram`** (highest dev AUC). It has not been run yet.
+- **LaBraM published weights:** downloaded; SHA-256 matches the pinned value.
+- **Uploaded encrypted:** `NeuroState_Transfer/stage1/s1_<model>_s0_2026-12-05.7z`, 4 archives of 1 part each. The SHA-256s are in the checkpoint.
+
+Before that: `12a_study_template_v3` DONE (5 Dec 2026).
 - **Final study template** (amendment 1: cleaned peaks + two-step, 300 patients, 298 used): SHA-256 `7c321de26a05aac537019f28db895e093ca5ce0df33611a4bdb43d5a5ffbae5b`.
   - Its maps are identical to the 12 trial candidate.
   - GEV 0.584 on cleaned peaks.
@@ -59,18 +74,14 @@ Before that: `07_core_verify_and_upload` DONE (2 Dec 2026).
 - The data package is on Drive in `NeuroState_Transfer/package/`: core in 11 parts, stage 1 in 8.
 - The folder is shared with exactly the five authorized members.
 
-Next: `PC1/13_stage1_seed0` (EEGNet, Deep4, Shallow, LaBraM; no microstate maps needed).
-- LaBraM needs its published weights downloaded (PC1 user's OK).
-- The microstate-based models (microstates_lr, hybrid, seqcnn) wait for the template switch in PC3 / PC4 / PC5 code. The template is ready (checkpoint 12a).
+Next: `PC1/14_stage1_maps_models` (hybrid and seqcnn with the study template). It waits for `PC4/04_template_switch` DONE.
 
 Waiting for:
 - The PC1 user's OK to delete the old `*_2026-11-30.7z.*` parts, which used the dropped password, from the workspace.
 
 Open problems / questions:
-- **Checkpoint 12a:**
-  - Record the template SHA-256 in `shared/DECISIONS.md`.
-  - Add `templates/` to `shared/TRANSFER.md`.
-  - The template switch in the other PCs' code is next.
+- **Checkpoint 13:** set the detector's threshold or smoothing on TUSZ dev before the TUEG Y run? At 0.5, LaBraM gives about 283 false alarms per 24 h on eval.
+- **Checkpoint 12a:** answered (SHA in DECISIONS, `templates/` in TRANSFER, the switch is PC4/04).
 - **Checkpoint 12:** answered by amendment 1 (5 Dec).
 - **Checkpoint 11** (superseded by 12):
   - **Microstate maps aren't stable** (follow-up check in checkpoint 11):
