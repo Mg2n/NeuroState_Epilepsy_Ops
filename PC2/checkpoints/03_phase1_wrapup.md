@@ -1,13 +1,15 @@
 # Checkpoint: PC2 / 03_phase1_wrapup.md
 
-Status: PARTIAL
+Status: DONE (updated 5 Dec; first written as PARTIAL on 4 Dec)
 Date and time: 2026-12-04 21:10 (local, +03)
 Machine: PC2 (NVIDIA GeForce RTX 5070, 12 GB)
 Who ran it: PC2 user, via Claude Code
 NeuroState_V2 commit used: ffc58da (branch claude/zealous-hawking-8ht0u0, pulled)
 Ops repo commit at start: cae36e0
 
-PARTIAL because 2 of the 6 steps are left open by the PC2 user's choice. The archive parts are kept (step 5), and the PowerShell history is not cleaned yet (step 6). Everything else is done: the template, the fingerprints, and rule 19.
+**Update, 5 Dec:** status changed from PARTIAL to DONE. Step 6, the PowerShell history clean-up, existed only because of the password-exposure rule, which the 5 Dec decision replaced (rule 5a, `shared/DECISIONS.md`). Step 5, deleting the parts, asked for the user's OK, and the user chose to keep them (4 Dec decision (9): optional). Nothing else changed.
+
+First written on 4 Dec as PARTIAL, with steps 5 and 6 open by the PC2 user's choice. Everything else was done: the template, the fingerprints, and rule 19.
 
 ## What was done
 - Pulled NeuroState_V2 to `ffc58da`.
@@ -56,7 +58,7 @@ The prompt didn't fix a format, so a first pass used another one: SHA-256 of the
 | Fingerprints = PC1/11 | 6 / 6 |
 | Rule 19 confirmed | **yes** (by the PC2 user, 4 Dec) |
 | Archive parts deleted | **no**, kept by the user's choice |
-| PowerShell history cleaned | **no**, not yet (user) |
+| PowerShell history cleaned | no; no longer required (rule 5a, 5 Dec) |
 
 ## Code pushed to NeuroState_V2
 none
@@ -65,11 +67,11 @@ none
 none
 
 ## Problems and deviations
-- Steps 5 and 6 are open by the user's choice (see above).
+- Step 5: the parts are kept by the user's choice. Step 6 was superseded by rule 5a (5 Dec).
 - The free space on C: changed by about 295 GB between 02 and 03 for reasons outside the workspace. Measured, not explained.
 
 ## Questions for the director
 none
 
 ## Next
-Waiting for the next PC2 prompt (phase 2). Before phase 2: the PC2 user cleans the PowerShell history. Deleting the archive parts is optional, whenever the user wants.
+PC2/04 (stage 1 LaBraM seeds 1-2). Deleting the archive parts is optional, whenever the user wants.
