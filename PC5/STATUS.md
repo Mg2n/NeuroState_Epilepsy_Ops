@@ -1,14 +1,11 @@
 # PC5 status
 
-Phase: 0
-Last checkpoint: `01_foundation_model_report` DONE (2026-12-03; first PARTIAL for the push, code pushed as NeuroState_V2 `ce124ad` once access was given). LaBraM and CBraMod wrappers built and tested (26 tests), `foundation_model/REPORT.md` complete. Both models meet the 4 pre-agreed criteria. The bf16 check did not pass, so the wrappers default to 32-bit. Earlier: `00_setup` DONE (speed 1.11 of PC1).
-Next prompt: none released yet (`PC5/prompts/` ends at 01)
-Waiting for:
-- the team's choice of LaBraM or CBraMod (`foundation_model/REPORT.md`);
-- the director's answers to checkpoint 01 questions 2-6 (bf16, input scaling and wiring with PC2's code, the two arms, fine-tuning recipe, sysmem fallback);
-- a follow-up for the integration test through PC2's `fit` / `predict_patients` (PC2's code is not on the branch yet).
+Phase: 1 (done), ready for phase 2
+Last checkpoint: `02_download_and_timing` DONE (2026-12-05). Package downloaded and checked (19/19 parts, `--verify` OK, hashes = PC1/06), `NS_DATA` read-only. LaBraM runs through `run_job.py` in all arms and pools. Fingerprints equal PC1's. Timing in `units/timing.md`: 4.3-8.8 h per confirmation unit (3.4-6.9 h with 3 small jobs side by side). Earlier: `01_foundation_model_report` DONE (LaBraM chosen 3 Dec), `00_setup` DONE.
+Next prompt: none released yet (`PC5/prompts/` ends at 02)
+Waiting for: the phase 2 prompt (screening folds 2-3, stage 1 LaBraM seeds 3-4); the director's answers to checkpoint 02 questions (weights in `results.json`, Deep4 speed on Ada, 3 jobs side by side).
 Open problems:
-- `NS_TRANSFER` not set: `NeuroState_Transfer` is shared with the PC5 account but not yet added to My Drive (Drive for desktop in streaming mode on `G:`). Needed before the data package download (checkpoint 00, question 1).
-- 7-Zip is a copy in the user's Downloads folder, not on PATH: printed commands must use its full path.
-- PC4's Level 0 tests need `lightgbm`, which is not installed here and not in any requirements file (4 tests fail on PC5).
-- Windows CUDA sysmem fallback is on (driver default): a job that outgrows GPU memory slows down instead of failing.
+- Deep4 is about 10x slower under deterministic cuDNN on this GPU (2,519 vs 24,699 w/s GPU only); about 1.5 h per unit.
+- `NS_TRANSFER` is the shortcut target folder under `G:\.shortcut-targets-by-id\...` (the decided `G:\My Drive\NeuroState_Transfer` is a `.lnk` file here); set in `ns_env.ps1` only.
+- 7-Zip is a copy in the user's Downloads folder, not on PATH: printed commands use its full path.
+Fixed: Drive backup folders removed (4 Dec); sysmem fallback off (checked); `lightgbm` installed; Koenig template fetched.
