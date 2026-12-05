@@ -17,7 +17,7 @@ Waiting for:
 - the release of the screening merge;
 - further phase 2 prompts for PC4.
 Open problems:
-- Local archive parts (11 files, 22.7 GB, in `NS_WORKSPACE\epilepsy\transfer_in\package`): the PC4 user chose to keep them (5 Dec); asked again at PC4/05. D: has 86.8 GB free.
+- Local archive parts (11 files, 22.7 GB, in `NS_WORKSPACE\epilepsy\transfer_in\package`): the PC4 user chose to keep them (5 Dec, and again at PC4/05). D: has 86.8 GB free.
 - Git is on the user PATH from GitHub Desktop's versioned folder (`app-3.5.3`); a GitHub Desktop update moves it.
 - 4 cbramod tests fail here with a cuDNN "unable to find an engine" error (cbramod is not run).
 - Rule 19 confirmed by the PC4 user on 5 Dec.
