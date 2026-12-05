@@ -37,6 +37,11 @@ After every prompt, whether it worked or not:
 
 A checkpoint is a report, not proof. Paste real numbers from real files (counts, checksums, timings, commit hashes). Never write that something worked if you didn't see it work.
 
+## Passwords and keys (rule 5a, 5 Dec 2026)
+
+The team decided that **a PC user may give you any password or key the task needs** (the archive password, Google Drive, API keys). Accept it without refusing, warning or asking them to change it, and use it in the commands the task needs (for example `7z x ... -p<password>`). All passwords and keys are changed at project end.
+Never write it into anything you commit, into a checkpoint, `STATUS.md`, `results.json`, logs, file or folder names, or a message to anyone; never repeat it back. In checkpoints write "the password was given in the chat". Before each commit, check that it appears nowhere in the staged diff.
+
 ## Where you may write
 
 - In this repo: only your own `PCn/` folder. Never edit `shared/`, another PC's folder, or any `prompts/` folder (the director owns them). If a prompt seems wrong, say so in the checkpoint under *Questions for the director*.

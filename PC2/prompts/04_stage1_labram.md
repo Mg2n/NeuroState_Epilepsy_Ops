@@ -14,7 +14,7 @@ Train stage 1 LaBraM seeds 1 and 2 (decided 4 Dec) and upload them.
 - Run each job with `python -m experiments.epilepsy.run_job --job s1_<model>_s<k>` (PC3/03 routes it to `stage1.py`). Never run a job ID that already finished; a rerun gets `_rerun1`.
 - Seed 0 is the only seed scored on TUSZ eval (once). Other seeds score TUSZ dev only.
 - No diagnosis data are read in this prompt.
-- **Upload** (the PC user types the password at the 7-Zip prompt, never in the chat): each checkpoint as `s1_<model>_s<seed>_<date>.7z` (`-mhe=on -mx=1`) into `NeuroState_Transfer/stage1/`, SHA-256 of every part in the checkpoint. Check free Drive storage first (`shared/TRANSFER.md`).
+- **Upload** (password: the PC user gives it in the chat or types it at the 7-Zip prompt, rule 5a; never written into any file): each checkpoint as `s1_<model>_s<seed>_<date>.7z` (`-mhe=on -mx=1`) into `NeuroState_Transfer/stage1/`, SHA-256 of every part in the checkpoint. Check free Drive storage first (`shared/TRANSFER.md`).
 
 ## Steps
 

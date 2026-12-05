@@ -20,6 +20,9 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 
 ## Log
 
+### 5 Dec 2026, passwords
+- Team decision: users may give passwords and keys to their Claude Code session in the chat; never written into any file or message (rule 5a rewritten; `TRANSFER.md`, root `CLAUDE.md`, open prompts updated). All changed at project end.
+
 ### 5 Dec 2026, study template final
 - PC1 12a DONE: the amended template passes both preregistered rules (stability min 0.975; fold gap max 0.0083); SHA-256 `7c321de2...ffbae5b`, uploaded to `templates/`. Recorded in the preregistration.
 - Released PC4/04 (template switch in Level 0 and the job map step, then Level 0 microstates run A) and PC1/14 (stage 1 with the template, hybrid / seqcnn seed 0).

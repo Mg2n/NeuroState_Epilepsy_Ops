@@ -37,17 +37,17 @@ Other cloud uses stay forbidden: no Colab, Kaggle, RunPod or cloud GPUs for TUH 
 | Step | Claude Code | The person at the PC |
 |---|---|---|
 | Once per PC | Checks the tools and the sync folder; records them in the checkpoint | Installs 7-Zip and Google Drive for desktop, signs in, accepts the shared folder, syncs it to `%NS_TRANSFER%` |
-| Sending | Prepares the files and their manifest, checks free space, prints the 7-Zip command, computes the SHA-256 of every part, waits for the upload, writes the checkpoint | Runs the printed 7-Zip command and types the password; keeps the PC on until Drive shows the upload finished |
-| Receiving | Checks every part against the sender's checksums, prints the extract command, verifies the contents, writes the checkpoint | Waits for Drive to download, runs the printed extract command and types the password |
+| Sending | Prepares the files and their manifest, checks free space, runs the 7-Zip command (or prints it for the user), computes the SHA-256 of every part, waits for the upload, writes the checkpoint | Gives the password (in the chat or at the 7-Zip prompt, rule 5a); keeps the PC on until Drive shows the upload finished |
+| Receiving | Checks every part against the sender's checksums, runs the extract command (or prints it for the user), verifies the contents, writes the checkpoint | Waits for Drive to download; gives the password (in the chat or at the 7-Zip prompt, rule 5a) |
 
 ## Packing (sender)
 
 1. Claude Code prepares the folder to send and writes its manifest (for the data package: `MANIFEST.sha256`, made by `package.py`). It checks that the archive will fit: free space on the local disk under `NS_TRANSFER`, and the uploader's free Drive storage (ask the user to read it from drive.google.com, *Storage*).
-2. **The user, not Claude Code, runs the 7-Zip command**, so the password is typed only by a person. Claude Code prints the exact command, for example:
+2. **Claude Code runs the 7-Zip command** with the password the user gave in the chat, or prints it for the user to run and type the password (rule 5a, 5 Dec). For example:
    ```
    7z a -t7z -mhe=on -mx=1 -v2g -p "%NS_TRANSFER%\package\package_v1_2026-12-01.7z" "%NS_DATA%\*"
    ```
-   `-p` asks for the password; `-mhe=on` also hides the file names; `-v2g` splits into 2 GB parts that upload reliably.
+   `-p` asks for the password (`-p<password>` passes it directly); `-mhe=on` also hides the file names; `-v2g` splits into 2 GB parts that upload reliably.
 3. Claude Code computes the SHA-256 of every part (`.7z.001`, `.7z.002`, ...) and writes them into the checkpoint under *Transferred*.
 4. Wait until Google Drive for desktop shows the upload finished. Record that in the checkpoint.
 
@@ -57,14 +57,16 @@ Names: `package_core_<date>.7z` and `package_stage1_<date>.7z` (the package in t
 
 1. Wait until Drive has downloaded every part.
 2. Claude Code checks every part against the SHA-256 list in the sender's checkpoint. Any mismatch: stop.
-3. **The user runs the 7-Zip extract command** that Claude Code prints (e.g. `7z x "%NS_TRANSFER%\package\package_v1_2026-12-01.7z.001" -o"%NS_DATA%"`) and types the password.
+3. **Claude Code runs the 7-Zip extract command** with the password the user gave in the chat, or prints it for the user (e.g. `7z x "%NS_TRANSFER%\package\package_v1_2026-12-01.7z.001" -o"%NS_DATA%"`).
 4. Claude Code verifies the contents (`package.py --verify %NS_DATA%` for the data package; SHA-256 of each `.pt` against the sender's checkpoint).
 5. The checkpoint records what was received, when, and that the checks passed.
 
 ## Password
 
-- One team password for the archives, shared **only by phone or in person**.
-- Never in the repo, in chat with Claude, in email, in Drive or in a file on disk. Claude Code never asks for it and never stores it.
+- One team password for the archives. Members share it with each other by phone or in person, and **may give it to their own Claude Code session in the chat** (rule 5a, 5 Dec 2026).
+- Never in the repo, in a checkpoint, in `results.json` or logs, in email, in WhatsApp, in Drive names or in a file inside a git folder. Claude Code may ask for it when a step needs it, uses it only in the command, and never writes it down.
+- If it was used on a command line, the PowerShell history keeps it: clearing the history is advised, not required.
+- **Changed at project end** with every other password and key (rule 6b).
 - Changed if someone leaves the team (and old archives deleted from Drive).
 
 ## Cleanup
