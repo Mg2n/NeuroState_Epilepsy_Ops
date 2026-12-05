@@ -6,11 +6,11 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 
 | PC | Member | Prompts released | Next to run | Waiting for |
 |---|---|---|---|---|
-| PC1 | Mohammed Alqarni | 00-11 (DONE), 12, 13 | `12_study_template`, then `13_stage1_seed0` | nothing |
+| PC1 | Mohammed Alqarni | 00-12 (DONE), 12a, 13 | `12a_study_template_v3`, then `13_stage1_seed0` | nothing |
 | PC2 | Abdulrahman Sunni | 00-03, 04 | `04_stage1_labram` | nothing |
-| PC3 | Mohammed Alasad | 00-03 (DONE), 04 | `04_stage1_small_seeds` | nothing (SSD still needed for screening units) |
-| PC4 | Nawaf Alghamdi | 00-02 (DONE), 03 | `03_download_and_checks` | 60 GB free on D: |
-| PC5 | Maan Alghamdi | 00, 01 (DONE), 02, 03 | `02_download_and_timing`, then `03_stage1_labram` | nothing |
+| PC3 | Mohammed Alasad | 00-03 (DONE), 04, 05 | `04_stage1_small_seeds`, then `05_foundation_weights_record` | nothing (SSD for screening units) |
+| PC4 | Nawaf Alghamdi | 00-03 (DONE) | none | the template switch (microstates + LR), the screening prompts |
+| PC5 | Maan Alghamdi | 00-02 (DONE), 03 | `03_stage1_labram` | nothing |
 
 **Code:** NeuroState_V2, branch `claude/zealous-hawking-8ht0u0`. Setup and benchmark commit: `8c6824e`. The commit for each comparison is fixed here before phase 2.
 
@@ -19,6 +19,12 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 **PC1/04 released 28 Nov and DONE.** Splits locked: `LOCK.sha256` `576f9795...`.
 
 ## Log
+
+### 5 Dec 2026, preregistration amendment 1
+- PC1 12: the template as specified failed both rules (stability min 0.013; fold gap 0.21-0.46); loud artifact peaks were the cause. Cleaned peaks + two-step fit passes both in a trial (0.968; 0.008).
+- PC4 03 DONE: fingerprints equal; side-variable model AUC 0.756 / 0.725 / 0.709 (A / B / C); dataset detector TUEG Y 0.56, TUSZ Y 0.60, **TUAB vs TUEP controls 0.83**; Level 0 spectral run A 10 / 10 jobs, no scores read.
+- PC5 02 DONE: package verified (MANIFEST equal PC1/06); LaBraM through the runner, all arms and pools; 4.3-8.8 h per unit one at a time, 3.4-6.9 h with 3 side by side.
+- **Amendment 1** (`shared/PREREGISTRATION.md`): template = cleaned peaks + two-step, 300 patients, rules unchanged; backfitting labels every sample; side-variable baseline row; TUAB caveat on run C / T2. Released PC1/12a, PC3/05.
 
 ### 4 Dec 2026, preregistration dated, phase 2 opens
 - **Preregistration approved by all five members and dated 4 Dec 2026** (`shared/PREREGISTRATION.md`). Members per PC recorded.

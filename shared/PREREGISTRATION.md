@@ -226,3 +226,25 @@ Settled on 4 December 2026:
 | Mohammed Alasad | PC3 | 4 Dec 2026 |
 | Nawaf Alghamdi | PC4 | 4 Dec 2026 |
 | Maan Alghamdi | PC5 | 4 Dec 2026 |
+
+## Amendments
+
+### Amendment 1, 5 December 2026: microstate template method and two reporting rules
+
+Made before any model was trained on diagnosis data and before any model score existed. Its only inputs were the preregistered template tests and the shortcut checks.
+
+**Why.** The template fitted exactly as specified failed both preregistered rules (PC1 checkpoint 12): half-split stability minimum |r| 0.013 (rule ≥ 0.90), and GEV 0.21-0.46 below the fold maps in all 10 folds (rule ≤ 0.05). The cause was loud artifact peaks: about 5% of GFP peaks pulled the fit toward artifacts.
+
+| Change | Before | After |
+| --- | --- | --- |
+| Peaks used to fit maps | all GFP peaks | per patient, GFP scaled by the patient's median; peaks above 2.5 x the median are dropped (about 5% of peaks) |
+| Fitting | one pooled modified k-means | two-step: 4 maps per patient (n_init 10, patients with ≥ 200 peaks), then 4 group maps from the patient maps (n_init 100) |
+| Template patients | TUSZ train patients in none of T1-T4 | the same, read strictly: the 300 TUSZ train patients in no T1-T4 set and in no run B / C training set (241 left out) |
+| Backfitting for features and model inputs | not stated | **every sample is labelled; no peak is dropped**. Cleaning is only for estimating the maps |
+| Rules | stability ≥ 0.90; fold gap ≤ 0.05 | **unchanged**, rerun on the final template; the fold rule's GEVs are measured on cleaned fold peaks |
+
+A trial of this method on the same patients passed both rules (stability minimum 0.968; largest fold gap 0.008). The 2.5 x median cut was chosen in that exploration, which is disclosed. Koenig 2002 stays a secondary analysis, backfitted to every sample the same way.
+
+**Reporting rule 1, side-variable baseline.** Recording facts alone (mainly raw duration and number of recordings) separate T1 epilepsy from controls with AUC 0.71-0.76. This baseline is shown as a reference row in every T1 results table. It is not a preregistered comparison.
+
+**Reporting rule 2, TUAB caveat.** Spectral features tell TUAB normals from TUEP controls with AUC 0.83. So run C (TUAB negatives) is judged against run B on T1 only, whose controls are all TUEP, and every run C result on T2 (TUAB eval normals) carries this caveat.
