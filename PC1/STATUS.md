@@ -1,7 +1,12 @@
 # PC1 status
 
 Phase: 2
-Last checkpoint: `17_screening_BC` DONE (6 Dec 2026).
+Last checkpoint: `18_screening_folds23_A` DONE (6 Dec 2026).
+- **Screening run A, folds 2-3** (moved from PC5; units `scr_r0_f2_s0`, `scr_r0_f3_s0` claimed first, ops `c7cf685`): 26 / 26 jobs done at `faf2ac7` in 36.9 min.
+- **Completeness merge** of all 65 PC1 screening jobs (at `f4821a5`): 0 problems. No validation or test number read.
+- **Predictions:** `predictions/pred_PC1_scr_f23_A_2026-12-06.7z`, 1 part, SHA-256 `76a2f340ddb0...`.
+
+Before that: `17_screening_BC` DONE (6 Dec 2026).
 - **Screening runs B and C, fold 4** (unit `scr_r0_f4_s0`; `scr_B_r0_f4` / `scr_C_r0_f4` claimed first): 26 / 26 jobs done at `faf2ac7`, the run A commit. Run B took 101 min, run C 210 min.
 - **Completeness merge** of all 39 fold 4 jobs (A, B, C): 0 problems, one commit. No scores read.
 - **Patch:** Drive parts and `--verify` (MANIFEST `b0148b498b50...`) re-checked.
@@ -103,24 +108,20 @@ Before that: `07_core_verify_and_upload` DONE (2 Dec 2026).
 - The data package is on Drive in `NeuroState_Transfer/package/`: core in 11 parts, stage 1 in 8.
 - The folder is shared with exactly the five authorized members.
 
-Next: no prompt left. PC1 waits for:
-- the director's screening merge (needs PC2 folds 0-1 and PC5 folds 2-3);
-- further prompts (the `--apply-patch --core` option is PC1's next code prompt, DECISIONS 5 Dec).
+Next:
+1. `19_screening_folds23_BC`: runs B and C for folds 2-3, about 10-11 h.
+2. `20_labram_ms_code`: Study 2 model code.
+
+Later: the `--apply-patch --core` option (DECISIONS 5 Dec).
 
 Waiting for:
 - The PC1 user's OK to delete the old `*_2026-11-30.7z.*` parts from the workspace.
 
 Open problems / questions:
-- **Proposal (6 Dec):** LaBraM + microstates for a second paper. It would run now, mainly on PC1, and be published separately, with its own preregistration and the same peeking rules. Details and the decisions needed are in `PC1/proposals/labram_microstates_paper2.md`.
-- **Look at fold 4 validation numbers (6 Dec, after checkpoint 17).** The PC1 user relayed the director's OK for a sanity check without changing anything.
-  - PC1 viewed the fold 4 screening **validation** AUCs (24 patients per job).
-  - **No T1 / T2 / T3 numbers were viewed** (preregistration, rules against peeking 3). The test predictions were checked only for patient counts, missing values, range and constant output: all fine.
-  - **For the director:**
-    - Run C's validation AUC is lower than runs A / B for every model and arm.
-    - Many run C jobs have best epoch 1-4.
-    - This might be the dataset difference listed in the limitations. Is it worth a look before the screening choice?
-  - The director may want to record this look as a deviation in `shared/DECISIONS.md`.
-- **Checkpoint 17:** run C takes 210 min per fold unit even on PC1. PC1 is free to take whole screening units from slower PCs if the director wants.
+- **Study 2 proposal:** accepted 6 Dec (DECISIONS). The code is PC1/20.
+- **Fold 4 validation look (6 Dec):** recorded by the director as a Study 1 deviation, with no effect on the screening choice.
+  - Rule restated: no validation or test number before the director's merge, whatever is relayed. PC1 follows it.
+- **Checkpoint 17:** answered. PC5's folds 2-3 moved to PC1 (PC1/18, 19).
 - **Checkpoints 14-16:** answered on 5 Dec:
   - same commit for runs B / C;
   - detector limitation added;
