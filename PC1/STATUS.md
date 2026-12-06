@@ -111,6 +111,7 @@ Waiting for:
 - The PC1 user's OK to delete the old `*_2026-11-30.7z.*` parts from the workspace.
 
 Open problems / questions:
+- **Proposal (6 Dec):** LaBraM + microstates for a second paper. It would run now, mainly on PC1, and be published separately, with its own preregistration and the same peeking rules. Details and the decisions needed are in `PC1/proposals/labram_microstates_paper2.md`.
 - **Look at fold 4 validation numbers (6 Dec, after checkpoint 17).** The PC1 user relayed the director's OK for a sanity check without changing anything.
   - PC1 viewed the fold 4 screening **validation** AUCs (24 patients per job).
   - **No T1 / T2 / T3 numbers were viewed** (preregistration, rules against peeking 3). The test predictions were checked only for patient counts, missing values, range and constant output: all fine.
