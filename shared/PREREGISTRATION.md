@@ -265,3 +265,11 @@ Made before any diagnosis model was trained or scored. Its only input was the st
 TUSZ eval is not used. The dev sensitivity at the chosen threshold, the share of TUEG Y minutes removed and the number of TUEG Y patients left below 14 minutes are reported.
 
 **Result of amendment 2 (5 Dec 2026, PC1 prompt 15).** Only the threshold 0.95 meets the rule (10.5 false alarms per 24 h on TUSZ dev), with dev event sensitivity 0.34. The cut removed 1.1% of TUEG Y clean minutes (92 of 8,470); 295 of 306 patients are unchanged and 3 are below 14 minutes. Added limitation: most seizures in TUEG Y recordings probably remain, so some TUEG Y windows in runs B and C may be ictal. Runs B and C are reported with this caveat; no further analysis is added.
+
+### Amendment 3, 6 December 2026: pooling (a protocol error corrected) and the attention batch
+
+Made before any score was merged; the only score seen at the time is the fold 4 validation look recorded on 6 Dec.
+
+**Protocol error.** The first screening round (all folds, runs A-C) trained every deep model with mean pooling, because the training code's default was `mean` and no job asked for attention. PC4 found it on 6 Dec. The default is now gated attention, every job records its pool, and the merge flags any deep job without attention. **All deep screening units are rerun with attention.** The mean-pool jobs are kept, never analysed and never reported as results.
+
+**Clarification of the batch (no change in behaviour).** "Batch 64" and "64 windows per patient per epoch" describe window training, which stage 1 uses. Diagnosis training with gated attention uses the settings fixed in the code on 30 Nov 2026, before this preregistration: each step holds 8 patients (4 per label) with up to 32 windows each, and each epoch shows every training patient.
