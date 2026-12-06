@@ -111,6 +111,14 @@ Waiting for:
 - The PC1 user's OK to delete the old `*_2026-11-30.7z.*` parts from the workspace.
 
 Open problems / questions:
+- **Look at fold 4 validation numbers (6 Dec, after checkpoint 17).** The PC1 user relayed the director's OK for a sanity check without changing anything.
+  - PC1 viewed the fold 4 screening **validation** AUCs (24 patients per job).
+  - **No T1 / T2 / T3 numbers were viewed** (preregistration, rules against peeking 3). The test predictions were checked only for patient counts, missing values, range and constant output: all fine.
+  - **For the director:**
+    - Run C's validation AUC is lower than runs A / B for every model and arm.
+    - Many run C jobs have best epoch 1-4.
+    - This might be the dataset difference listed in the limitations. Is it worth a look before the screening choice?
+  - The director may want to record this look as a deviation in `shared/DECISIONS.md`.
 - **Checkpoint 17:** run C takes 210 min per fold unit even on PC1. PC1 is free to take whole screening units from slower PCs if the director wants.
 - **Checkpoints 14-16:** answered on 5 Dec:
   - same commit for runs B / C;
