@@ -6,10 +6,10 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 
 | PC | Member | Prompts released | Next to run | Waiting for |
 |---|---|---|---|---|
-| PC1 | Mohammed Alqarni | 00-17 (DONE), 18, 19, 20 | `18_screening_folds23_A`, `19_screening_folds23_BC` (moved from PC5), then `20_labram_ms_code` (Study 2) | nothing |
+| PC1 | Mohammed Alqarni | 00-18 (DONE), 19 | `19_screening_folds23_BC` (moved from PC5) | nothing |
 | PC2 | Abdulrahman Sunni | 00-06 (DONE) | none | confirmation prompts |
 | PC3 | Mohammed Alasad | 00-05 (DONE; 04 counts as DONE) | none | confirmation prompts |
-| PC4 | Nawaf Alghamdi | 00-06 (DONE) | none | confirmation prompts |
+| PC4 | Nawaf Alghamdi | 00-06 (DONE), 07 | `07_labram_ms_code` (Study 2 code, moved from PC1) | nothing |
 | PC5 | Maan Alghamdi | 00-03 (DONE) | **none: "no prompts for PC5 now, contact Nawaf"** | team decision |
 
 **Code:** NeuroState_V2, branch `claude/zealous-hawking-8ht0u0`. Setup and benchmark commit: `8c6824e`. The commit for each comparison is fixed here before phase 2.
@@ -19,6 +19,9 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 **PC1/04 released 28 Nov and DONE.** Splits locked: `LOCK.sha256` `576f9795...`.
 
 ## Log
+
+### 6 Dec 2026, 18:30
+- PC1 18 DONE (screening run A folds 2-3). Study 2 code moved from PC1 to PC4 (`07_labram_ms_code`).
 
 ### 6 Dec 2026, 17:00, PC5's work to PC1
 - PC5's screening folds 2-3 (runs A-C, not started) moved to PC1: PC1/18 (A), PC1/19 (B, C); Study 2 code renumbered to PC1/20. PC5 has no prompts.
