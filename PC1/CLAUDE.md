@@ -1,5 +1,7 @@
 # PC1: the data PC
 
+> **6 Dec 2026: PC1 writes no code.** PC1 runs jobs and data steps only. Don't change any file in NeuroState_V2, even a small fix: if something fails on a code fault, stop, describe it in the checkpoint under *Questions for the director*, and PC4 fixes it (`shared/DECISIONS.md`, 6 Dec).
+
 Read the root `CLAUDE.md` and everything in `shared/` first. This file adds what is specific to PC1.
 
 ## The machine

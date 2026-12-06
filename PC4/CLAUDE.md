@@ -1,5 +1,7 @@
 # PC4: RTX 2060, Level 0, shortcut checks, merging and statistics
 
+> **6 Dec 2026: PC4 is the code PC.** Every new code task comes to PC4, including fixes to files PC1 owns. List every changed function per file in the checkpoint, so the file's owner can review it (`shared/DECISIONS.md`, 6 Dec).
+
 Read the root `CLAUDE.md` and everything in `shared/` first. This file adds what is specific to PC4.
 
 ## The machine

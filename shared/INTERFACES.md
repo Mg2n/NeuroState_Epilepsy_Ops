@@ -51,7 +51,7 @@ NS_DATA/
 - 128 Hz, average reference, 4-s windows, no overlap. Both bands are cut from the same cleaned continuous signal, so `x[i]` and `x_ms[i]` are the same 4 seconds.
 - The foundation model may need another sampling rate (LaBraM and CBraMod are reported to use 200 Hz): it resamples `x` on the fly inside its wrapper; the package stays at 128 Hz.
 
-## Code ownership in NeuroState_V2 (`experiments/epilepsy/`)
+## Code ownership (6 Dec: new code tasks all go to PC4; PC1 writes no code) in NeuroState_V2 (`experiments/epilepsy/`)
 
 | File / folder | Owner | What |
 |---|---|---|

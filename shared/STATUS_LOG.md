@@ -20,6 +20,9 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 
 ## Log
 
+### 6 Dec 2026, 18:35
+- Standing rule: PC1 writes no code; all new code tasks go to PC4 (PC1 and PC4 `CLAUDE.md` updated).
+
 ### 6 Dec 2026, 18:30
 - PC1 18 DONE (screening run A folds 2-3). Study 2 code moved from PC1 to PC4 (`07_labram_ms_code`).
 
