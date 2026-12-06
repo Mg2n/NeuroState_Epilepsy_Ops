@@ -2,8 +2,8 @@
 
 Phase: 2 (prompt 04, phase 2, next)
 Machine: RTX 3060 Ti 8 GB, i7-9700K, 15.9 GB RAM, workspace `E:\NeuroState_Workspace` on a HDD; package on a 1 TB NVMe SSD (F:) since 6 Dec. Speed 0.65 of PC1.
-Last checkpoint: `04_stage1_small_seeds` (PARTIAL: archives must be remade after the password change), 2026-12-06
-Next prompt: `05_foundation_weights_record`
+Last checkpoint: `05_foundation_weights_record` (DONE), 2026-12-06; `04_stage1_small_seeds` PARTIAL (archives to remake)
+Next prompt: none released after 05
 Waiting for: the new team password (rule 5a), then the 12 stage 1 archives are remade
 Open problems:
 - On the SSD, run C is 1.5-2.4x faster than on the HDD; light models still reach only 18-24% of their GPU-only speed, deep4 66% (`PC3/units/timing.md` section 6).
