@@ -1,13 +1,19 @@
 # PC4 status
 
-Phase: 2
-Last checkpoint: `06_level0_BC` (DONE, 6 Dec).
-- TUEG Y patch (PC1/15) applied to the local core package: `--verify --core` OK; MANIFEST `b0148b498b50`. The 615 replaced files are backed up in `NS_WORKSPACE\epilepsy\patch_tuegy_backup\`.
-- Level 0 runs B and C, r0, folds 0-4, all 4 models: 40 / 40 at `47f7f23`, 45.9 min; no scores read.
-- Completeness merge of all 60 Level 0 r0 jobs (A, B, C): **60 / 60, 0 problems**; one commit per unit.
-- The patch changed 11 patients, all in the run B / C extras; none are in any test set, so run A's inputs are unchanged.
-- NeuroState_V2 checkout back at `643fb6b`.
+Phase: 2 (Study 2 code)
+Last checkpoint: `07_labram_ms_code` (DONE, 6 Dec).
+- Study 2 model `labram_ms` pushed to NeuroState_V2 at `942d77b`. It is LaBraM plus a microstate branch (24 template-backfit features, then 32 values), with a 232-value window embedding.
+  - Parameters: `labram_ms` has 5,821,250 and `labram` has 5,820,338 (+912). With the attention pool it is +9,168.
+- `s2scr_` / `s2conf_` job IDs are added, and Study 1 merges ignore them.
+- Tests: 23 new pass. Whole suite: 362 passed, 4 failed (known cbramod cuDNN), 8 skipped.
+- No real job ran and no score was read.
+- Question for the director: the Study 1 screening jobs most likely used mean pooling (`train.DEFAULTS`), not the preregistered attention pooling.
 Earlier:
+- `06_level0_BC` (DONE, 6 Dec):
+  - TUEG Y patch (PC1/15) applied to the local core package: `--verify --core` OK; MANIFEST `b0148b498b50`. The 615 replaced files are backed up in `NS_WORKSPACE\epilepsy\patch_tuegy_backup\`.
+  - Level 0 runs B and C, r0, folds 0-4, all 4 models: 40 / 40 at `47f7f23`, 45.9 min; no scores read.
+  - Completeness merge of all 60 Level 0 r0 jobs (A, B, C): **60 / 60, 0 problems**; one commit per unit.
+  - The patch changed 11 patients, all in the run B / C extras; none are in any test set, so run A's inputs are unchanged.
 - `05_l0_rerun_same_commit` (DONE, 5 Dec): run A spectral `_rerun1` at `47f7f23`; `merge.py` "superseded" rule (`643fb6b`)
 - `04_template_switch` (DONE, 5 Dec): study template in `jobs.py` map step and Level 0; `microstates_koenig_lr`
 - `03_download_and_checks` (DONE, 5 Dec): core package verified, shortcut checks, Level 0 run A spectral
@@ -17,9 +23,12 @@ Earlier:
 Next prompt: none yet.
 Waiting for:
 - the release of the screening merge;
-- further phase 2 prompts for PC4.
+- the director's answer on pooling (PC4/07, question 1);
+- further prompts for PC4 (the real Study 2 jobs run on PC1).
+NeuroState_V2 checkout: `942d77b` (branch `claude/zealous-hawking-8ht0u0`).
 Open problems:
 - Local archive parts (core: 11 files, 22.7 GB, in `NS_WORKSPACE\epilepsy\transfer_in\package`; patch: 2 files, 3.4 GB, in `transfer_in\patch`): the PC4 user chose to keep the core parts (5 Dec twice, and again at PC4/06 on 6 Dec). D: has 80.2 GB free.
 - Git is on the user PATH from GitHub Desktop's versioned folder (`app-3.5.3`); a GitHub Desktop update moves it.
 - 4 cbramod tests fail here with a cuDNN "unable to find an engine" error (cbramod is not run).
 - Rule 19 confirmed by the PC4 user on 5 Dec.
+- C: filled up completely on 6 Dec (not from PC4 work; all workspace writes go to D:). Python then ran out of memory, because Windows could not grow the page file. The PC4 user freed space; C: had 114.8 GB free at PC4/07. Check free space on C: before long runs.
