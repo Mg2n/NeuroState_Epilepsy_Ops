@@ -1,7 +1,13 @@
 # PC1 status
 
 Phase: 2
-Last checkpoint: `16_screening_A` DONE (5 Dec 2026).
+Last checkpoint: `17_screening_BC` DONE (6 Dec 2026).
+- **Screening runs B and C, fold 4** (unit `scr_r0_f4_s0`; `scr_B_r0_f4` / `scr_C_r0_f4` claimed first): 26 / 26 jobs done at `faf2ac7`, the run A commit. Run B took 101 min, run C 210 min.
+- **Completeness merge** of all 39 fold 4 jobs (A, B, C): 0 problems, one commit. No scores read.
+- **Patch:** Drive parts and `--verify` (MANIFEST `b0148b498b50...`) re-checked.
+- **Predictions:** `predictions/pred_PC1_scr_BC_2026-12-06.7z`, 1 part, SHA-256 `3941f8510053...`.
+
+Before that: `16_screening_A` DONE (5 Dec 2026).
 - **Screening run A, fold 4** (unit `scr_r0_f4_s0`, claimed in `PC1/units/claims.md`): 13 / 13 jobs done at `faf2ac7` in 14 min.
 - **Completeness merge:** 0 problems. No scores read.
 - **Predictions:** `predictions/pred_PC1_scr_A_2026-12-05.7z`, 1 part.
@@ -98,20 +104,20 @@ Before that: `07_core_verify_and_upload` DONE (2 Dec 2026).
 - The folder is shared with exactly the five authorized members.
 
 Next: no prompt left. PC1 waits for:
-- the director's screening run A merge;
-- runs B and C, for fold 4 too (owned by PC1, rule 11).
+- the director's screening merge (needs PC2 folds 0-1 and PC5 folds 2-3);
+- further prompts (the `--apply-patch --core` option is PC1's next code prompt, DECISIONS 5 Dec).
 
 Waiting for:
-- The PC1 user's OK to delete the old `*_2026-11-30.7z.*` parts, which used the dropped password, from the workspace.
+- The PC1 user's OK to delete the old `*_2026-11-30.7z.*` parts from the workspace.
 
 Open problems / questions:
-- **Checkpoint 16:** the commit for fold 4 runs B and C: `faf2ac7`, or a new one for all units?
-- **Checkpoint 15:**
-  - The detector at 0.95 is strict (dev sensitivity 0.34). Should this be listed as a limitation, or get a secondary check?
-  - Should `--apply-patch` get a `--core` option for PC4?
-- **Checkpoint 14:**
-  - Should seqcnn's stage 1 pretrained arm and PC3's seqcnn seeds 1-4 still run, given that stage 1 seqcnn is near chance (dev 0.548)?
-  - `jobs._pc4_map_fitter` has no caller any more.
+- **Checkpoint 17:** run C takes 210 min per fold unit even on PC1. PC1 is free to take whole screening units from slower PCs if the director wants.
+- **Checkpoints 14-16:** answered on 5 Dec:
+  - same commit for runs B / C;
+  - detector limitation added;
+  - `--core` option to PC1;
+  - seqcnn screened as preregistered;
+  - `_pc4_map_fitter` to be removed by PC3.
 - **Checkpoint 13:** answered by amendment 2 (the TUEG Y cut threshold is set on TUSZ dev).
 - **Checkpoint 12a:** answered (SHA in DECISIONS, `templates/` in TRANSFER, the switch is PC4/04).
 - **Checkpoint 12:** answered by amendment 1 (5 Dec).
