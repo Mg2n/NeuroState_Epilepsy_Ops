@@ -6,11 +6,11 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 
 | PC | Member | Prompts released | Next to run | Waiting for |
 |---|---|---|---|---|
-| PC1 | Mohammed Alqarni | 00-18 (DONE), 19 | `19_screening_folds23_BC` (moved from PC5) | nothing |
-| PC2 | Abdulrahman Sunni | 00-06 (DONE) | none | confirmation prompts |
-| PC3 | Mohammed Alasad | 00-05 (DONE; 04 counts as DONE) | none | confirmation prompts |
-| PC4 | Nawaf Alghamdi | 00-06 (DONE), 07 | `07_labram_ms_code` (Study 2 code, moved from PC1) | nothing |
-| PC5 | Maan Alghamdi | 00-03 (DONE) | **none: "no prompts for PC5 now, contact Nawaf"** | team decision |
+| PC1 | Mohammed Alqarni | 00-18 (DONE), 19 (rewritten) | **stop the running 19 now**; then `19_screening_folds23_BC` (attention rerun, folds 2-3, A-C) | PC4/08 |
+| PC2 | Abdulrahman Sunni | 00-06 (DONE), 07 | `07_screening_attention` (folds 0-1) | PC4/08 |
+| PC3 | Mohammed Alasad | 00-05 (DONE), 06 | `06_screening_attention` (fold 4) | PC4/08 |
+| PC4 | Nawaf Alghamdi | 00-07 (DONE), 08 | `08_attention_default` | nothing |
+| PC5 | Maan Alghamdi | 00-03 (DONE) | none: "no prompts for PC5 now, contact Nawaf" | team decision |
 
 **Code:** NeuroState_V2, branch `claude/zealous-hawking-8ht0u0`. Setup and benchmark commit: `8c6824e`. The commit for each comparison is fixed here before phase 2.
 
@@ -19,6 +19,10 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 **PC1/04 released 28 Nov and DONE.** Splits locked: `LOCK.sha256` `576f9795...`.
 
 ## Log
+
+### 6 Dec 2026, 19:50, pooling deviation
+- PC4 07 DONE: `labram_ms` built (+9,168 parameters), 23 tests. PC4 found that Study 1 screening trained with mean pooling (`train.DEFAULTS`), not the preregistered gated attention.
+- Decision: rerun all deep screening units with attention (PC4/08 fixes the default and adds a merge guard; PC2 folds 0-1, PC1 folds 2-3, PC3 fold 4). Mean-pool jobs kept, never analysed, disclosed. PC1 stops its running prompt 19.
 
 ### 6 Dec 2026, 18:35
 - Standing rule: PC1 writes no code; all new code tasks go to PC4 (PC1 and PC4 `CLAUDE.md` updated).
