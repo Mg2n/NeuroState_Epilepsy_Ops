@@ -1,14 +1,22 @@
 # PC4 status
 
-Phase: 2 (Study 2 code)
-Last checkpoint: `07_labram_ms_code` (DONE, 6 Dec).
-- Study 2 model `labram_ms` pushed to NeuroState_V2 at `942d77b`. It is LaBraM plus a microstate branch (24 template-backfit features, then 32 values), with a 232-value window embedding.
-  - Parameters: `labram_ms` has 5,821,250 and `labram` has 5,820,338 (+912). With the attention pool it is +9,168.
-- `s2scr_` / `s2conf_` job IDs are added, and Study 1 merges ignore them.
-- Tests: 23 new pass. Whole suite: 362 passed, 4 failed (known cbramod cuDNN), 8 skipped.
-- No real job ran and no score was read.
-- Question for the director: the Study 1 screening jobs most likely used mean pooling (`train.DEFAULTS`), not the preregistered attention pooling.
+Phase: 2
+Last checkpoint: `08_attention_default` (DONE, 6 Dec).
+- NeuroState_V2 **`62a949d`** (the job commit of the attention rerun):
+  - gated attention is the default pool;
+  - `results.json` records the pool the model used;
+  - `merge.py` flags any deep Study 1 / Study 2 job not on attention (superseded originals excepted);
+  - `package.py --apply-patch --core`.
+- Real core package, run A fold 0, fit set (135 patients), one attention epoch per model; no scores read.
+  - EEGNet 0.8 s, Deep4 1.2 s, Shallow 0.9 s, hybrid 7.3 s, seqcnn 1.0 s, LaBraM 7.0 s at 4.83 GB.
+  - **LaBraM-MS does not fit in 6 GB.**
+- Tests: 380 passed, 4 failed (known cbramod cuDNN), 8 skipped.
 Earlier:
+- `07_labram_ms_code` (DONE, 6 Dec):
+  - Study 2 model `labram_ms` pushed to NeuroState_V2 at `942d77b`. It is LaBraM plus a microstate branch (24 template-backfit features, then 32 values), with a 232-value window embedding.
+  - Parameters: `labram_ms` has 5,821,250 and `labram` has 5,820,338 (+912). With the attention pool it is +9,168.
+  - `s2scr_` / `s2conf_` job IDs added; Study 1 merges ignore them. Whole suite then: 362 passed.
+  - Found that the Study 1 screening trained with mean pooling; the director decided the attention rerun (6 Dec).
 - `06_level0_BC` (DONE, 6 Dec):
   - TUEG Y patch (PC1/15) applied to the local core package: `--verify --core` OK; MANIFEST `b0148b498b50`. The 615 replaced files are backed up in `NS_WORKSPACE\epilepsy\patch_tuegy_backup\`.
   - Level 0 runs B and C, r0, folds 0-4, all 4 models: 40 / 40 at `47f7f23`, 45.9 min; no scores read.
@@ -22,13 +30,14 @@ Earlier:
 - `00_setup` (DONE): RTX 2060 6 GB, speed 0.53 of PC1.
 Next prompt: none yet.
 Waiting for:
+- the attention rerun of the deep screening (PC2/07, PC1/19, PC3/06, at `62a949d`);
 - the release of the screening merge;
-- the director's answer on pooling (PC4/07, question 1);
 - further prompts for PC4 (the real Study 2 jobs run on PC1).
-NeuroState_V2 checkout: `942d77b` (branch `claude/zealous-hawking-8ht0u0`).
+NeuroState_V2 checkout: `62a949d` (branch `claude/zealous-hawking-8ht0u0`).
 Open problems:
 - Local archive parts (core: 11 files, 22.7 GB, in `NS_WORKSPACE\epilepsy\transfer_in\package`; patch: 2 files, 3.4 GB, in `transfer_in\patch`): the PC4 user chose to keep the core parts (5 Dec twice, and again at PC4/06 on 6 Dec). D: has 80.2 GB free.
 - Git is on the user PATH from GitHub Desktop's versioned folder (`app-3.5.3`); a GitHub Desktop update moves it.
+- LaBraM-MS runs out of GPU memory on PC4's 6 GB card (PC4/08); LaBraM fits at 4.83 GB. Neither runs here for real.
 - 4 cbramod tests fail here with a cuDNN "unable to find an engine" error (cbramod is not run).
 - Rule 19 confirmed by the PC4 user on 5 Dec.
 - C: filled up completely on 6 Dec (not from PC4 work; all workspace writes go to D:). Python then ran out of memory, because Windows could not grow the page file. The PC4 user freed space; C: had 114.8 GB free at PC4/07. Check free space on C: before long runs.
