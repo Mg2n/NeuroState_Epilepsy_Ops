@@ -20,6 +20,11 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 
 ## Log
 
+### 6 Dec 2026, Study 2 and a validation look
+- Screening: PC1 fold 4 runs A-C done (16, 17); PC2 folds 0-1 runs A-C done (05, 06); PC5 folds 2-3 still running. Level 0 A-C done (PC4). LaBraM stage 1 seeds 0-4 all done.
+- PC1 viewed fold 4 validation AUCs (no test numbers): recorded as a Study 1 deviation; the director had not given an OK.
+- Study 2 (LaBraM + microstates) agreed by the team; draft preregistration written; code prompt PC1/18. The Study 1 score merge waits until Study 2 is dated.
+
 ### 5 Dec 2026, 23:00, seizure cut done; screening B and C released
 - PC1 14 DONE: stage 1 hybrid dev 0.920, seqcnn 0.548 (weak but no fault; kept as preregistered). PC1 15 DONE: TUEG Y cut at threshold 0.95, 1.1% removed; patch uploaded. PC4 05 DONE: Level 0 run A 20 / 20 at one commit.
 - Released screening runs B and C (PC2/06 folds 0-1, PC5/05 folds 2-3, PC1/17 fold 4) and Level 0 runs B and C (PC4/06).
