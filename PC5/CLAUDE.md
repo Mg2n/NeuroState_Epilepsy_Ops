@@ -1,5 +1,9 @@
 # PC5: RTX 4070 SUPER, the foundation model and GPU units
 
+> **6 Dec 2026: no prompts for PC5 now.** PC5's screening work moved to PC1. If the user says "run the next prompt" (or anything similar) and `PC5/prompts/` has no prompt without a checkpoint, do nothing and answer exactly:
+> **"There are no prompts for PC5 now. Please contact Nawaf."**
+> Don't start, download, claim or delete anything.
+
 Read the root `CLAUDE.md` and everything in `shared/` first. This file adds what is specific to PC5.
 
 ## The machine

@@ -1,7 +1,7 @@
-# PC1 / 18: Study 2 model code, `labram_ms`
+# PC1 / 20: Study 2 model code, `labram_ms`
 
 Phase: Study 2 (code only)
-Depends on: `PC1/checkpoints/17_screening_BC.md`; `shared/DECISIONS.md` has the 6 Dec entry with "Study 2"
+Depends on: `PC1/checkpoints/19_screening_folds23_BC.md`; `shared/DECISIONS.md` has the 6 Dec entry with "Study 2"
 Writes code to: NeuroState_V2 `experiments/epilepsy/models/foundation.py` (add a class next to PC5's wrapper, don't change the wrapper), the `labram_ms` route in `models/__init__.py` (`build_model`), the microstate input wiring in `jobs.py` if needed, and tests. One-off ownership exception (6 Dec); list every changed function for PC5, PC2 and PC3 to review.
 
 ## Goal

@@ -6,11 +6,11 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 
 | PC | Member | Prompts released | Next to run | Waiting for |
 |---|---|---|---|---|
-| PC1 | Mohammed Alqarni | 00-15 (DONE), 16, 17 | `16_screening_A` (fold 4, claimed), then `17_screening_BC` | nothing |
-| PC2 | Abdulrahman Sunni | 00-03, 04, 05, 06 | `04_stage1_labram`, `05_screening_A` (folds 0-1), `06_screening_BC` | nothing |
-| PC3 | Mohammed Alasad | 00-03 (DONE), 04, 05 | `04_stage1_small_seeds`, then `05_foundation_weights_record` | SSD for confirmation units |
-| PC4 | Nawaf Alghamdi | 00-05 (DONE), 06 | `06_level0_BC` | nothing |
-| PC5 | Maan Alghamdi | 00-03 (DONE), 04, 05 | `04_screening_A` (folds 2-3), then `05_screening_BC` | nothing |
+| PC1 | Mohammed Alqarni | 00-17 (DONE), 18, 19, 20 | `18_screening_folds23_A`, `19_screening_folds23_BC` (moved from PC5), then `20_labram_ms_code` (Study 2) | nothing |
+| PC2 | Abdulrahman Sunni | 00-06 (DONE) | none | confirmation prompts |
+| PC3 | Mohammed Alasad | 00-05 (DONE; 04 counts as DONE) | none | confirmation prompts |
+| PC4 | Nawaf Alghamdi | 00-06 (DONE) | none | confirmation prompts |
+| PC5 | Maan Alghamdi | 00-03 (DONE) | **none: "no prompts for PC5 now, contact Nawaf"** | team decision |
 
 **Code:** NeuroState_V2, branch `claude/zealous-hawking-8ht0u0`. Setup and benchmark commit: `8c6824e`. The commit for each comparison is fixed here before phase 2.
 
@@ -19,6 +19,10 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 **PC1/04 released 28 Nov and DONE.** Splits locked: `LOCK.sha256` `576f9795...`.
 
 ## Log
+
+### 6 Dec 2026, 17:00, PC5's work to PC1
+- PC5's screening folds 2-3 (runs A-C, not started) moved to PC1: PC1/18 (A), PC1/19 (B, C); Study 2 code renumbered to PC1/20. PC5 has no prompts.
+- PC3 04 (stage 1 seeds 1-4 of eegnet, deep4, shallow: dev AUC 0.902-0.922) counts as DONE; no archive remade (rule 5a). PC3 05 DONE.
 
 ### 6 Dec 2026, Study 2 and a validation look
 - Screening: PC1 fold 4 runs A-C done (16, 17); PC2 folds 0-1 runs A-C done (05, 06); PC5 folds 2-3 still running. Level 0 A-C done (PC4). LaBraM stage 1 seeds 0-4 all done.
