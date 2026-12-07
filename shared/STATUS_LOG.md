@@ -9,7 +9,7 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 | PC1 | Mohammed Alqarni | 00-19 (DONE) | none | Study 2 dated, then its jobs |
 | PC2 | Abdulrahman Sunni | 00-07 (DONE) | none | confirmation prompts |
 | PC3 | Mohammed Alasad | 00-06 (DONE) | none | confirmation prompts |
-| PC4 | Nawaf Alghamdi | 00-08 (DONE) | none | the screening choice prompt (after Study 2 is dated) |
+| PC4 | Nawaf Alghamdi | 00-08 (DONE), 09 | `09_choice_only_tool` | nothing |
 | PC5 | Maan Alghamdi | 00-03 (DONE) | none: "no prompts for PC5 now, contact Nawaf" | team decision |
 
 **Code:** NeuroState_V2, branch `claude/zealous-hawking-8ht0u0`. Setup and benchmark commit: `8c6824e`. The commit for each comparison is fixed here before phase 2.
