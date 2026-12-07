@@ -6,10 +6,10 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 
 | PC | Member | Prompts released | Next to run | Waiting for |
 |---|---|---|---|---|
-| PC1 | Mohammed Alqarni | 00-18 (DONE), 19 (rewritten) | `19_screening_folds23_BC` (attention rerun, folds 2-3, A-C) | nothing: **run it now** |
-| PC2 | Abdulrahman Sunni | 00-06 (DONE), 07 | `07_screening_attention` (folds 0-1) | nothing: **run it now** |
-| PC3 | Mohammed Alasad | 00-05 (DONE), 06 | `06_screening_attention` (fold 4) | nothing: **run it now** |
-| PC4 | Nawaf Alghamdi | 00-08 (DONE) | none | next code task |
+| PC1 | Mohammed Alqarni | 00-19 (DONE) | none | Study 2 dated, then its jobs |
+| PC2 | Abdulrahman Sunni | 00-07 (DONE) | none | confirmation prompts |
+| PC3 | Mohammed Alasad | 00-06 (DONE) | none | confirmation prompts |
+| PC4 | Nawaf Alghamdi | 00-08 (DONE) | none | the screening choice prompt (after Study 2 is dated) |
 | PC5 | Maan Alghamdi | 00-03 (DONE) | none: "no prompts for PC5 now, contact Nawaf" | team decision |
 
 **Code:** NeuroState_V2, branch `claude/zealous-hawking-8ht0u0`. Setup and benchmark commit: `8c6824e`. The commit for each comparison is fixed here before phase 2.
@@ -19,6 +19,11 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 **PC1/04 released 28 Nov and DONE.** Splits locked: `LOCK.sha256` `576f9795...`.
 
 ## Log
+
+### 7 Dec 2026, 09:45, screening complete
+- Attention rerun done at `62a949d`: PC2 folds 0-1 (78 / 78), PC1 folds 2-3 (78 / 78, about 5 h), PC3 fold 4 (39 / 39); every job `cfg.pool` = attention, 0 problems, archives on Drive. With Level 0 (60 / 60), **Study 1 screening is complete.**
+- PC3's per-run claim names (`scr_att_<R>_r0_f4`) are fine for the record.
+- The screening choice (validation only) waits until the Study 2 preregistration is approved and dated.
 
 ### 6 Dec 2026, 20:20
 - PC4 08 DONE: attention default at `62a949d` (job commit of the rerun). Amendment 3 recorded. Attention rerun released: PC1 folds 2-3, PC2 folds 0-1, PC3 fold 4.
