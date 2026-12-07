@@ -1,0 +1,159 @@
+{
+ "by_level": {
+  "0": {
+   "level": 0,
+   "model": "spectral_gbm",
+   "run": "A",
+   "arm": null,
+   "val_auc": 0.6236,
+   "n_folds": 5
+  },
+  "1": {
+   "level": 1,
+   "model": "shallow",
+   "run": "A",
+   "arm": "scratch",
+   "val_auc": 0.7181,
+   "n_folds": 5
+  },
+  "2": {
+   "level": 2,
+   "model": "hybrid",
+   "run": "B",
+   "arm": "scratch",
+   "val_auc": 0.7125,
+   "n_folds": 5
+  },
+  "3": {
+   "level": 3,
+   "model": "labram",
+   "run": "A",
+   "arm": "pre",
+   "val_auc": 0.7111,
+   "n_folds": 5
+  }
+ },
+ "by_model": {
+  "deep4": {
+   "level": 1,
+   "model": "deep4",
+   "run": "B",
+   "arm": "pre",
+   "val_auc": 0.6917,
+   "n_folds": 5,
+   "secondary": false
+  },
+  "eegnet": {
+   "level": 1,
+   "model": "eegnet",
+   "run": "C",
+   "arm": "scratch",
+   "val_auc": 0.6486,
+   "n_folds": 5,
+   "secondary": false
+  },
+  "hybrid": {
+   "level": 2,
+   "model": "hybrid",
+   "run": "B",
+   "arm": "scratch",
+   "val_auc": 0.7125,
+   "n_folds": 5,
+   "secondary": false
+  },
+  "labram": {
+   "level": 3,
+   "model": "labram",
+   "run": "A",
+   "arm": "pre",
+   "val_auc": 0.7111,
+   "n_folds": 5,
+   "secondary": false
+  },
+  "late_fusion": {
+   "level": 2,
+   "model": "late_fusion",
+   "run": "C",
+   "arm": "scratch",
+   "val_auc": 0.5819,
+   "n_folds": 5,
+   "secondary": false
+  },
+  "microstates_lr": {
+   "level": 0,
+   "model": "microstates_lr",
+   "run": "B",
+   "arm": null,
+   "val_auc": 0.5278,
+   "n_folds": 5,
+   "secondary": false
+  },
+  "seqcnn": {
+   "level": 2,
+   "model": "seqcnn",
+   "run": "B",
+   "arm": "scratch",
+   "val_auc": 0.6083,
+   "n_folds": 5,
+   "secondary": false
+  },
+  "shallow": {
+   "level": 1,
+   "model": "shallow",
+   "run": "A",
+   "arm": "scratch",
+   "val_auc": 0.7181,
+   "n_folds": 5,
+   "secondary": false
+  },
+  "spectral_gbm": {
+   "level": 0,
+   "model": "spectral_gbm",
+   "run": "A",
+   "arm": null,
+   "val_auc": 0.6236,
+   "n_folds": 5,
+   "secondary": false
+  },
+  "spectral_lr": {
+   "level": 0,
+   "model": "spectral_lr",
+   "run": "B",
+   "arm": null,
+   "val_auc": 0.5903,
+   "n_folds": 5,
+   "secondary": false
+  },
+  "labram_rand": {
+   "level": 3,
+   "model": "labram",
+   "run": "B",
+   "arm": "rand",
+   "val_auc": 0.7014,
+   "n_folds": 5,
+   "secondary": true
+  },
+  "microstates_koenig_lr": {
+   "level": 0,
+   "model": "microstates_koenig_lr",
+   "run": "B",
+   "arm": null,
+   "val_auc": 0.5431,
+   "n_folds": 5,
+   "secondary": true
+  }
+ },
+ "rule": "mean validation AUC over the screening folds (seeds averaged per fold first); validation patients only",
+ "rounds": [
+  "scr",
+  "l0"
+ ],
+ "metric": "auc",
+ "score": "prob",
+ "jobs": 255,
+ "late_fusion": 30,
+ "fake": false,
+ "commits": [
+  "62a949dd288a"
+ ]
+}
