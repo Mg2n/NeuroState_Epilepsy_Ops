@@ -3,7 +3,14 @@
 Phase: 2
 **6 Dec 2026: PC1 writes no code** (DECISIONS 6 Dec). PC1 runs jobs and data steps only; code faults go to PC4.
 
-Last checkpoint: `19_screening_folds23_BC` DONE (7 Dec 2026). This is the **attention rerun**, replacing the mean-pool prompt 19 that was stopped on 6 Dec.
+Last checkpoint: `20_stage1_hybrid_seeds` DONE (7 Dec 2026).
+- **Hybrid stage 1 seeds 1-4** at `62a949d`, needed for hybrid's `pre` arm in confirmation (Level 2 winner). TUSZ dev only, no eval.
+  - All 4 jobs done; 85.8 min in total.
+  - TUSZ dev window AUC 0.914 / 0.920 / 0.914 / 0.918 (seed 0: 0.920).
+  - The template SHA-256 `7c321de26a05...` is recorded in all four; the `.pt` hashes match results.json.
+- **Uploaded encrypted:** `stage1/s1_hybrid_s{1..4}_2026-12-07.7z`, 1 part each. The SHA-256s are in the checkpoint.
+
+Before that: `19_screening_folds23_BC` DONE (7 Dec 2026). This is the **attention rerun**, replacing the mean-pool prompt 19 that was stopped on 6 Dec.
 - **Folds 2-3, runs A, B, C:** 78 / 78 `_rerun1` jobs done at `62a949d` (PC4/08), all with `cfg.pool` = `attention`. Wall time: A 15.5 min, B 68.3 min, C 223 min.
 - **Step 4 check:** first LaBraM job alone, attention, 1.6 min, about 5.6 GB of GPU memory.
 - **Completeness merge** of the 78: 0 problems, 0 pool problems. The 49 mean-pool originals are superseded.
@@ -120,17 +127,16 @@ Before that: `07_core_verify_and_upload` DONE (2 Dec 2026).
 - The folder is shared with exactly the five authorized members.
 
 Next:
-- No PC1 prompt is left without a checkpoint.
-- The Study 2 code (old PC1/20) and `--apply-patch --core` moved to PC4 (both done: PC4/07, PC4/08).
-- Study 2 jobs run on PC1 once its preregistration is dated (`labram_ms` doesn't fit in 6 GB).
+- PC1/21: Study 1 confirmation, seeds 0-1 (30 units, levels 1-3, both arms), at `62a949d`.
+- Study 2 (dated 7 Dec): its screening is on PC2 (PC2/08). No Study 2 prompt for PC1 yet.
 
 Waiting for:
-- PC2 (folds 0-1) and PC3 (fold 4) attention reruns, then the release of the screening merge (rule 14a).
 - The PC1 user's OK to delete the old `*_2026-11-30.7z.*` parts from the workspace.
 
 Open problems / questions:
 - **Mean pooling (6 Dec, found by PC4/07):** all mean-pool screening jobs (PC1 fold 4 and folds 2-3 run A) are kept, never analysed. PC1's folds 2-3 are rerun with attention (PC1/19); fold 4 is PC3's rerun (PC3/06).
-- **Study 2 proposal:** accepted 6 Dec (DECISIONS). The code is done by PC4 (PC4/07).
+- **Study 2:** accepted 6 Dec, preregistration dated 7 Dec. The code is done by PC4 (PC4/07).
+- **Screening choice (7 Dec):** recorded by the director (validation only); confirmation released.
 - **Fold 4 validation look (6 Dec):** recorded by the director as a Study 1 deviation, with no effect on the screening choice.
   - Rule restated: no validation or test number before the director's merge, whatever is relayed. PC1 follows it.
 - **Checkpoint 17:** answered. PC5's folds 2-3 moved to PC1 (PC1/18, 19).
