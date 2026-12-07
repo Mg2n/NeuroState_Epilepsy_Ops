@@ -6,10 +6,10 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 
 | PC | Member | Prompts released | Next to run | Waiting for |
 |---|---|---|---|---|
-| PC1 | Mohammed Alqarni | 00-19 (DONE), 20, 21 | `20_stage1_hybrid_seeds` (about 1.5 h), then `21_confirmation_seeds01` (30 units) | nothing |
-| PC2 | Abdulrahman Sunni | 00-07 (DONE), 08 | `08_study2_screening` (Study 2) | nothing |
-| PC3 | Mohammed Alasad | 00-06 (DONE), 07 | `07_confirmation_seeds234` (45 units) | PC1/20 (hybrid stage 1 seeds) |
-| PC4 | Nawaf Alghamdi | 00-11 (DONE), 12 | `12_level0_confirmation` (75 Level 0 jobs) | nothing |
+| PC1 | Mohammed Alqarni | 00-21 (DONE) | none | the Study 2 choice (after PC2/08), then Study 2 confirmation |
+| PC2 | Abdulrahman Sunni | 00-07 (DONE), 08 | `08_study2_screening` (running) | nothing |
+| PC3 | Mohammed Alasad | 00-06 (DONE), 07 | `07_confirmation_seeds234` (running, 45 units) | nothing |
+| PC4 | Nawaf Alghamdi | 00-12 (DONE), 13 | `13_commit_equivalence` | nothing |
 | PC5 | Maan Alghamdi | 00-03 (DONE) | none: "no prompts for PC5 now, contact Nawaf" | team decision |
 
 **Code:** NeuroState_V2, branch `claude/zealous-hawking-8ht0u0`. Setup and benchmark commit: `8c6824e`. The commit for each comparison is fixed here before phase 2.
@@ -19,6 +19,9 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 **PC1/04 released 28 Nov and DONE.** Splits locked: `LOCK.sha256` `576f9795...`.
 
 ## Log
+
+### 7 Dec 2026, 23:55
+- PC1 20 DONE (hybrid stage 1 seeds 1-4) and 21 DONE (30 confirmation units, 180 jobs, 3.8 h). PC3 07 running. PC4 12 DONE (Level 0, 75 jobs); its commit question answered (a); PC4/13 released.
 
 ### 7 Dec 2026, 16:10, screening choice; confirmation released
 - PC4 11 DONE (validation only): Level 0 spectral_gbm A; Level 1 shallow A; Level 2 hybrid B; Level 3 labram A. Recorded in DECISIONS.
