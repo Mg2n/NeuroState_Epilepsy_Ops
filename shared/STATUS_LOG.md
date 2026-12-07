@@ -2,14 +2,14 @@
 
 Newest entry first. The director updates this after reading the checkpoints. PCs read it; they don't edit it.
 
-## Current phase: 2 (stage 1), from 4 Dec 2026
+## Current phase: 3 (confirmation), from 7 Dec 2026
 
 | PC | Member | Prompts released | Next to run | Waiting for |
 |---|---|---|---|---|
-| PC1 | Mohammed Alqarni | 00-19 (DONE) | none | Study 2 dated, then its jobs |
-| PC2 | Abdulrahman Sunni | 00-07 (DONE), 08 | `08_study2_screening` (Study 2, 60 jobs) | nothing |
-| PC3 | Mohammed Alasad | 00-06 (DONE) | none | confirmation prompts |
-| PC4 | Nawaf Alghamdi | 00-10 (DONE), 11 | `11_screening_choice` | nothing |
+| PC1 | Mohammed Alqarni | 00-19 (DONE), 20, 21 | `20_stage1_hybrid_seeds` (about 1.5 h), then `21_confirmation_seeds01` (30 units) | nothing |
+| PC2 | Abdulrahman Sunni | 00-07 (DONE), 08 | `08_study2_screening` (Study 2) | nothing |
+| PC3 | Mohammed Alasad | 00-06 (DONE), 07 | `07_confirmation_seeds234` (45 units) | PC1/20 (hybrid stage 1 seeds) |
+| PC4 | Nawaf Alghamdi | 00-11 (DONE), 12 | `12_level0_confirmation` (75 Level 0 jobs) | nothing |
 | PC5 | Maan Alghamdi | 00-03 (DONE) | none: "no prompts for PC5 now, contact Nawaf" | team decision |
 
 **Code:** NeuroState_V2, branch `claude/zealous-hawking-8ht0u0`. Setup and benchmark commit: `8c6824e`. The commit for each comparison is fixed here before phase 2.
@@ -19,6 +19,10 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 **PC1/04 released 28 Nov and DONE.** Splits locked: `LOCK.sha256` `576f9795...`.
 
 ## Log
+
+### 7 Dec 2026, 16:10, screening choice; confirmation released
+- PC4 11 DONE (validation only): Level 0 spectral_gbm A; Level 1 shallow A; Level 2 hybrid B; Level 3 labram A. Recorded in DECISIONS.
+- Confirmation released: PC1/20 (hybrid stage 1 seeds 1-4) then PC1/21 (seeds 0-1, 30 units); PC3/07 (seeds 2-4, 45 units); PC4/12 (Level 0, 75 jobs). PC2 on Study 2.
 
 ### 7 Dec 2026, 15:50, Study 2 dated
 - Study 2 approved and dated 7 Dec (LaBraM vs LaBraM-MS only; PC1 / PC2 only). Released PC4/11 (Study 1 choice, validation only) and PC2/08 (Study 2 screening).
