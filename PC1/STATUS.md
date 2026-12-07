@@ -1,9 +1,18 @@
 # PC1 status
 
-Phase: 2
+Phase: 3 (confirmation)
 **6 Dec 2026: PC1 writes no code** (DECISIONS 6 Dec). PC1 runs jobs and data steps only; code faults go to PC4.
 
-Last checkpoint: `20_stage1_hybrid_seeds` DONE (7 Dec 2026).
+Last checkpoint: `21_confirmation_seeds01` DONE (7 Dec 2026).
+- **Study 1 confirmation, seeds 0-1:** 30 units (`conf_r{0-2}_f{0-4}_s{0,1}`, claimed in ops `ba33eb8`), 180 / 180 jobs done at `62a949d`, all with attention pooling.
+  - Level 1 `shallow` A: 16.7 min.
+  - Level 2 `hybrid` B: 112.3 min.
+  - Level 3 `labram` A: 98.4 min.
+  - Every `pre` job starts from stage 1 seed k of its model; the seed 1 files from PC3 and PC2 match their SHA-256s.
+- **Completeness merge:** 180 / 180, 0 problems. No validation or test number read (rule 14a).
+- **Predictions:** `predictions/pred_PC1_conf_L{1,2,3}_2026-12-07.7z`, 1 part each. The SHA-256s are in the checkpoint.
+
+Before that: `20_stage1_hybrid_seeds` DONE (7 Dec 2026).
 - **Hybrid stage 1 seeds 1-4** at `62a949d`, needed for hybrid's `pre` arm in confirmation (Level 2 winner). TUSZ dev only, no eval.
   - All 4 jobs done; 85.8 min in total.
   - TUSZ dev window AUC 0.914 / 0.920 / 0.914 / 0.918 (seed 0: 0.920).
@@ -127,8 +136,9 @@ Before that: `07_core_verify_and_upload` DONE (2 Dec 2026).
 - The folder is shared with exactly the five authorized members.
 
 Next:
-- PC1/21: Study 1 confirmation, seeds 0-1 (30 units, levels 1-3, both arms), at `62a949d`.
+- No PC1 prompt is left without a checkpoint.
 - Study 2 (dated 7 Dec): its screening is on PC2 (PC2/08). No Study 2 prompt for PC1 yet.
+- PC1 is free for the next release (Study 2, the shared pool, or 10-channel copies).
 
 Waiting for:
 - The PC1 user's OK to delete the old `*_2026-11-30.7z.*` parts from the workspace.
