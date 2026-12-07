@@ -7,9 +7,9 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 | PC | Member | Prompts released | Next to run | Waiting for |
 |---|---|---|---|---|
 | PC1 | Mohammed Alqarni | 00-19 (DONE) | none | Study 2 dated, then its jobs |
-| PC2 | Abdulrahman Sunni | 00-07 (DONE) | none | confirmation prompts |
+| PC2 | Abdulrahman Sunni | 00-07 (DONE), 08 | `08_study2_screening` (Study 2, 60 jobs) | nothing |
 | PC3 | Mohammed Alasad | 00-06 (DONE) | none | confirmation prompts |
-| PC4 | Nawaf Alghamdi | 00-10 (DONE) | none | the choice prompt (after Study 2 is dated) |
+| PC4 | Nawaf Alghamdi | 00-10 (DONE), 11 | `11_screening_choice` | nothing |
 | PC5 | Maan Alghamdi | 00-03 (DONE) | none: "no prompts for PC5 now, contact Nawaf" | team decision |
 
 **Code:** NeuroState_V2, branch `claude/zealous-hawking-8ht0u0`. Setup and benchmark commit: `8c6824e`. The commit for each comparison is fixed here before phase 2.
@@ -19,6 +19,9 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 **PC1/04 released 28 Nov and DONE.** Splits locked: `LOCK.sha256` `576f9795...`.
 
 ## Log
+
+### 7 Dec 2026, 15:50, Study 2 dated
+- Study 2 approved and dated 7 Dec (LaBraM vs LaBraM-MS only; PC1 / PC2 only). Released PC4/11 (Study 1 choice, validation only) and PC2/08 (Study 2 screening).
 
 ### 7 Dec 2026, 15:40
 - PC4 10 DONE: 60 / 60 Level 0 reruns at `62a949d` (49 min). Screening merge 255 / 255, **0 problems**, late fusion 30 / 30: all of screening at one commit, ready for the validation-only choice once Study 2 is dated.
