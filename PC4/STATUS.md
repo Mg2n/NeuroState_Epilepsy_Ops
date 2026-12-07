@@ -1,8 +1,13 @@
 # PC4 status
 
 Phase: 2
-Last checkpoint: `09_choice_only_tool` (DONE, 7 Dec).
-- NeuroState_V2 **`f895f70`**: `choice.py`, a screening choice from validation predictions only (T1-T4 never read); it refuses on any merge problem. 391 tests passed (4 known cbramod failures).
+Last checkpoint: `10_level0_one_commit` (DONE, 7 Dec).
+- All 60 Level 0 screening jobs rerun at **`62a949d`**: 10 `_rerun2` (run A spectral), 50 `_rerun1`; 60 / 60 done on PC4 in 48.8 min; no scores read.
+- Completeness merge (no scores) over `screening_all` + `NS_RESULTS`: **255 / 255, 0 problems, late fusion 30 / 30**; 70 earlier Level 0 runs superseded.
+- All of screening is at one commit; the choice (`choice.py`) is ready and waits for the Study 2 date.
+- NeuroState_V2 checkout back at `f895f70`.
+Earlier:
+- `09_choice_only_tool` (DONE, 7 Dec): NeuroState_V2 **`f895f70`**: `choice.py`, a screening choice from validation predictions only (T1-T4 never read); it refuses on any merge problem. 391 tests passed (4 known cbramod failures).
 - The 3 attention screening archives were received, SHA-256 equal to their senders', and unpacked into `NS_WORKSPACE\epilepsy\screening_all\`.
 - Completeness merge (no scores): **255 / 255 jobs, 0 pool problems**, but **30 late-fusion commit problems**: EEGNet at `62a949d`, `microstates_lr` at `47f7f23`. Director question 1: PC4 recommends rerunning the 15 `microstates_lr` jobs at `62a949d`.
 - The choice was not run: it waits for the Study 2 date and question 1.
@@ -35,12 +40,12 @@ Earlier:
 - `00_setup` (DONE): RTX 2060 6 GB, speed 0.53 of PC1.
 Next prompt: none yet.
 Waiting for:
-- the director's answer on the late-fusion commit problem (PC4/09, question 1);
 - the Study 2 date, which releases the screening choice;
 - further prompts for PC4 (the real Study 2 jobs run on PC1).
 NeuroState_V2 checkout: `f895f70` (branch `claude/zealous-hawking-8ht0u0`).
 Open problems:
-- Local archive parts (core: 11 files, 22.7 GB, in `NS_WORKSPACE\epilepsy\transfer_in\package`; patch: 2 files, 3.4 GB, in `transfer_in\patch`): the PC4 user chose to keep the core parts (5 Dec twice, and again at PC4/06 on 6 Dec). D: has 80.2 GB free.
+- Local archive parts (core: 11 files, 22.7 GB, in `NS_WORKSPACE\epilepsy\transfer_in\package`; patch: 2 files, 3.4 GB, in `transfer_in\patch`): the PC4 user chose to keep the core parts (5 Dec twice, and again at PC4/06 on 6 Dec).
+- D: had 28.4 GB free at PC4/10 (80.2 GB at PC4/06). About 19 GB of it is throw-away pytest temp folders in `NS_WORKSPACE\tools\tmp` (fake packages), which can be deleted with the PC4 user's OK.
 - Git is on the user PATH from GitHub Desktop's versioned folder (`app-3.5.3`); a GitHub Desktop update moves it.
 - LaBraM-MS runs out of GPU memory on PC4's 6 GB card (PC4/08); LaBraM fits at 4.83 GB. Neither runs here for real.
 - 4 cbramod tests fail here with a cuDNN "unable to find an engine" error (cbramod is not run).
