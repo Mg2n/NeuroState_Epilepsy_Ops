@@ -7,7 +7,7 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 | PC | Member | Prompts released | Next to run | Waiting for |
 |---|---|---|---|---|
 | PC1 | Mohammed Alqarni | 00-19 (DONE) | none | Study 2 dated, then its jobs |
-| PC2 | Abdulrahman Sunni | 00-07 (DONE), 08 | `08_fix_archive_password` | the team password from the PC1 user |
+| PC2 | Abdulrahman Sunni | 00-07 (DONE) | none | confirmation prompts |
 | PC3 | Mohammed Alasad | 00-06 (DONE) | none | confirmation prompts |
 | PC4 | Nawaf Alghamdi | 00-08 (DONE), 09 | `09_choice_only_tool` | nothing |
 | PC5 | Maan Alghamdi | 00-03 (DONE) | none: "no prompts for PC5 now, contact Nawaf" | team decision |
@@ -19,6 +19,9 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 **PC1/04 released 28 Nov and DONE.** Splits locked: `LOCK.sha256` `576f9795...`.
 
 ## Log
+
+### 7 Dec 2026, 14:21
+- PC2's screening archive opened on PC4 after all: PC2/08 withdrawn, PC4/09 back to the original archive.
 
 ### 7 Dec 2026, 14:20
 - PC4 cannot open PC2's screening archive with the team password. PC2/08: test it with the team password; if it fails, repack as `_v2` with the team password. PC4/09 uses the v2 if present.
