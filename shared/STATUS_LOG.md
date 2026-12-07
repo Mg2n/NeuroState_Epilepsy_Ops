@@ -9,7 +9,7 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 | PC1 | Mohammed Alqarni | 00-19 (DONE) | none | Study 2 dated, then its jobs |
 | PC2 | Abdulrahman Sunni | 00-07 (DONE) | none | confirmation prompts |
 | PC3 | Mohammed Alasad | 00-06 (DONE) | none | confirmation prompts |
-| PC4 | Nawaf Alghamdi | 00-08 (DONE), 09 | `09_choice_only_tool` | nothing |
+| PC4 | Nawaf Alghamdi | 00-09 (DONE), 10 | `10_level0_one_commit` | nothing |
 | PC5 | Maan Alghamdi | 00-03 (DONE) | none: "no prompts for PC5 now, contact Nawaf" | team decision |
 
 **Code:** NeuroState_V2, branch `claude/zealous-hawking-8ht0u0`. Setup and benchmark commit: `8c6824e`. The commit for each comparison is fixed here before phase 2.
@@ -19,6 +19,9 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 **PC1/04 released 28 Nov and DONE.** Splits locked: `LOCK.sha256` `576f9795...`.
 
 ## Log
+
+### 7 Dec 2026, 14:30
+- PC4 09 DONE: `choice.py` (validation only), 255 / 255 screening jobs on PC4, 0 pool problems; late fusion mixed commits. PC4/10 reruns Level 0 at `62a949d`.
 
 ### 7 Dec 2026, 14:21
 - PC2's screening archive opened on PC4 after all: PC2/08 withdrawn, PC4/09 back to the original archive.
