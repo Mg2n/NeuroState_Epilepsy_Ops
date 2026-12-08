@@ -1,0 +1,4 @@
+# Exploratory, added after unblinding (DECISIONS 8 Dec)
+family,name,a,b,status,n_folds,auc_a,auc_b,diff_mean,better,worse,corrected_t,corrected_p,p_holm,boot_diff,boot_lo,boot_hi,boot_p,n_boot,commit,round
+hybrid_vs_eegnet,hybrid vs eegnet run B scratch,hybrid/B/scratch,eegnet/B/scratch,complete,15,0.5754912280701754,0.5823421052631578,-0.006850877192982459,6,8,-0.30012011806803274,0.7684956569678744,0.8633229936688874,-0.0007407407407409305,-0.0538728956228956,0.05334511784511779,0.976,2000,62a949dd288a,conf
+hybrid_vs_eegnet,hybrid vs eegnet run B pre,hybrid/B/pre,eegnet/B/pre,complete,15,0.6367280701754385,0.6495877192982455,-0.012859649122807008,5,9,-0.8096976106859035,0.4316614968344437,0.8633229936688874,-0.011212121212121229,-0.044083333333333176,0.02236195286195294,0.508,2000,62a949dd288a,conf

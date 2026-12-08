@@ -1,7 +1,12 @@
 # PC4 status
 
 Phase: 4 (analysis); Study 2 choice; exploratory EEGNet pair (Study 1 paper, DECISIONS 8 Dec)
-Last checkpoint: `18_study2_choice` (DONE, 8 Dec). **Validation numbers only; no T1-T4.** NeuroState_V2 **`4963f98`**:
+Last checkpoint: `17_explore_eegnet_scores` (DONE, 9 Dec). **Exploratory, added after unblinding (DECISIONS 8 Dec)**; run once at `2aec105` (worktree), gather 300 / 300, 75 units, 0 problems.
+- T1 AUC [95% CI]: hybrid scratch 0.569 [0.500, 0.637], eegnet scratch 0.569 [0.504, 0.633]; hybrid pre 0.626 [0.554, 0.697], eegnet pre 0.637 [0.565, 0.705]; side variables run B 0.725.
+- hybrid vs eegnet: scratch diff -0.007 (bootstrap -0.001 [-0.054, +0.053]), p 0.768; pre -0.013 (-0.011 [-0.044, +0.022]), p 0.432; Holm p 0.863 both. **No benefit from microstates in EEGNet.**
+- Machine check PC2 vs PC3 hybrid (90 jobs, no labels): 0 identical, median r 0.91 (min 0.47); 21 / 90 jobs r < 0.8.
+- Tables in `PC4/units/explore_eegnet_2026-12-09/`; Study 1 outputs unchanged (8 / 8 SHA-256).
+Earlier: `18_study2_choice` (DONE, 8 Dec). **Validation numbers only; no T1-T4.** NeuroState_V2 **`4963f98`**:
 - `merge.py --study 2`: merges only Study 2 jobs with the same checks, every job at `62a949d`; refuses Study 1 and exploratory jobs; completeness only.
 - `choice.py --study 2`: implements the preregistered rule.
 - Study 1 outputs byte-identical to `2aec105` (19 / 19 files). 20 new tests; suite 493 passed (4 known cbramod failures).
@@ -111,14 +116,15 @@ Earlier:
 - `02_merge_code` (DONE, 4 Dec)
 - `01_level0_and_checks` (DONE)
 - `00_setup` (DONE): RTX 2060 6 GB, speed 0.53 of PC1.
-Next prompt: `17_explore_eegnet_scores` (released).
+Next prompt: none yet.
 Waiting for:
-- PC2/09 to be DONE before PC4/17 runs (PC1/22 is DONE). T4 stays closed.
+- the next prompt (T4 stays closed).
 - The upload of `pred_PC4_conf_L0_2026-12-07.7z.001` (PC4/12) is not confirmed in the chat yet.
 NeuroState_V2 checkout: `4963f98` (branch `claude/zealous-hawking-8ht0u0`).
 Open problems:
 - Local archive parts (core: 11 files, 22.7 GB, in `NS_WORKSPACE\epilepsy\transfer_in\package`; patch: 2 files, 3.4 GB, in `transfer_in\patch`): the PC4 user chose to keep the core parts (5 Dec twice, and again at PC4/06 on 6 Dec).
-- **D: has 2.3 GB free (PC4/15 and PC4/16).** Whole-suite runs now put their pytest temp folders on C: (96 GB free at PC4/16). It had 7.5 GB at PC4/14 (12.7 GB at PC4/13, 18.0 GB at PC4/12, 28.4 GB at PC4/10, 80.2 GB at PC4/06). Each whole-suite run adds about 5 GB; the next may not fit. Over 30 GB of the used space is throw-away pytest temp folders in `NS_WORKSPACE\tools\tmp` (fake packages). The PC4 user chose to keep them (7 Dec).
+- D: had 2.3 GB free at PC4/15-18; **158 GB free at PC4/17 (9 Dec)** after the PC4 user freed space. Pytest temp folders go to C:.
+- Worktree `NS_WORKSPACE\tools\tmp\pc4_17_code` (detached at `2aec105`, PC4/17): remove with `git worktree remove` when no longer needed.
 - Git is on the user PATH from GitHub Desktop's versioned folder (`app-3.5.3`); a GitHub Desktop update moves it.
 - LaBraM-MS runs out of GPU memory on PC4's 6 GB card (PC4/08); LaBraM fits at 4.83 GB. Neither runs here for real.
 - 4 cbramod tests fail here with a cuDNN "unable to find an engine" error (cbramod is not run).
