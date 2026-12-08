@@ -1,12 +1,20 @@
 # PC4 status
 
 Phase: 3 (confirmation)
-Last checkpoint: `12_level0_confirmation` (DONE, 7 Dec).
+Last checkpoint: `13_commit_equivalence` (DONE, 8 Dec).
+- NeuroState_V2 **`27c9e5f`**: `merge.EQUIVALENT_COMMITS`, one entry. A Level 0 job at `e4ea966` counts as `62a949d` (DECISIONS 7 Dec, option (a)).
+  - Any other pair, and a deep job at `e4ea966`, stays a commit problem.
+  - The report lists where the list was used.
+  - 20 new tests; suite 426 passed (4 known cbramod failures).
+- PC1/21's three archives (L1, L2, L3) were received; their SHA-256s equal PC1's.
+- Completeness merge (no scores), Level 0 75 + PC1 deep 180: **255 / 255, 0 problems**, one split lock. Deep jobs at `62a949d` with `attention`; Level 0 at `e4ea966`.
+Earlier:
+- `12_level0_confirmation` (DONE, 7 Dec):
 - **Level 0 confirmation:** `spectral_gbm` run A x r0-2 x f0-4 x s0-4. **75 / 75 done** on PC4 in 1.0 min, at NeuroState_V2 **`e4ea966`**. No scores read.
 - `e4ea966` adds the ID form `conf_spectral_gbm_A_r<r>_f<f>_s<k>`, with unit `conf_l0_r<r>_f<f>_s<k>`; the LightGBM seed is 100 r + f + 1000 k. The Level 0 model and feature code is unchanged. 14 new tests; suite 406 passed (4 known cbramod failures).
 - Completeness merge (no scores): **75 / 75, 0 problems**.
 - Archive `pred_PC4_conf_L0_2026-12-07.7z.001` (1 part, SHA-256 `79a7802ca119`), tested OK. The PC4 user uploads it by browser to `NeuroState_Transfer/predictions/`.
-- Director question: Level 0 at `e4ea966` vs deep at `62a949d` makes Level 1 vs Level 0 comparisons `mixed_commits`. PC4 recommends recording them as equivalent for Level 0.
+- Director question: Level 0 at `e4ea966` vs deep at `62a949d`. Answered 7 Dec with option (a), done in PC4/13.
 Earlier:
 - `11_screening_choice` (DONE, 7 Dec):
 - **Study 1 screening choice**, validation AUC only, code `762eeac`, jobs at `62a949d`, 255 jobs + 30 late fusions, 0 problems:
@@ -59,12 +67,13 @@ Earlier:
 - `00_setup` (DONE): RTX 2060 6 GB, speed 0.53 of PC1.
 Next prompt: none yet.
 Waiting for:
-- the deep confirmation archives (PC1/21 seeds 0-1, PC3/07 seeds 2-4);
-- the director's answer on the Level 0 commit question (PC4/12).
-NeuroState_V2 checkout: `e4ea966` (branch `claude/zealous-hawking-8ht0u0`).
+- PC3/07's confirmation archives (seeds 2-4);
+- the next prompt.
+- The upload of `pred_PC4_conf_L0_2026-12-07.7z.001` (PC4/12) is not confirmed in the chat yet.
+NeuroState_V2 checkout: `27c9e5f` (branch `claude/zealous-hawking-8ht0u0`).
 Open problems:
 - Local archive parts (core: 11 files, 22.7 GB, in `NS_WORKSPACE\epilepsy\transfer_in\package`; patch: 2 files, 3.4 GB, in `transfer_in\patch`): the PC4 user chose to keep the core parts (5 Dec twice, and again at PC4/06 on 6 Dec).
-- D: had 18.0 GB free at PC4/12 (28.4 GB at PC4/10, 80.2 GB at PC4/06). Over 20 GB of the used space is throw-away pytest temp folders in `NS_WORKSPACE\tools\tmp` (fake packages). The PC4 user chose to keep them (7 Dec).
+- D: had 12.7 GB free at PC4/13 (18.0 GB at PC4/12, 28.4 GB at PC4/10, 80.2 GB at PC4/06). Over 25 GB of the used space is throw-away pytest temp folders in `NS_WORKSPACE\tools\tmp` (fake packages). The PC4 user chose to keep them (7 Dec).
 - Git is on the user PATH from GitHub Desktop's versioned folder (`app-3.5.3`); a GitHub Desktop update moves it.
 - LaBraM-MS runs out of GPU memory on PC4's 6 GB card (PC4/08); LaBraM fits at 4.83 GB. Neither runs here for real.
 - 4 cbramod tests fail here with a cuDNN "unable to find an engine" error (cbramod is not run).
