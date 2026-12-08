@@ -1,7 +1,13 @@
 # PC4 status
 
-Phase: 4 (analysis); exploratory EEGNet pair (Study 1 paper, DECISIONS 8 Dec)
-Last checkpoint: `16_explore_eegnet_code` (DONE, 8 Dec). **No real job read, no real score.** NeuroState_V2 **`2aec105`**:
+Phase: 4 (analysis); Study 2 choice; exploratory EEGNet pair (Study 1 paper, DECISIONS 8 Dec)
+Last checkpoint: `18_study2_choice` (DONE, 8 Dec). **Validation numbers only; no T1-T4.** NeuroState_V2 **`4963f98`**:
+- `merge.py --study 2`: merges only Study 2 jobs with the same checks, every job at `62a949d`; refuses Study 1 and exploratory jobs; completeness only.
+- `choice.py --study 2`: implements the preregistered rule.
+- Study 1 outputs byte-identical to `2aec105` (19 / 19 files). 20 new tests; suite 493 passed (4 known cbramod failures).
+- PC2/08's archive was received (SHA-256 equal) and unpacked into `NS_WORKSPACE\epilepsy\study2_screening\`. Completeness merge: **60 / 60, 0 problems**.
+- **Study 2 choice: run A, `pre`** (`labram_ms` mean validation AUC 0.7028; baseline `labram` A pre 0.7125); no tie. `PC4/units/choice_s2scr_2026-12-08.json`.
+Earlier: `16_explore_eegnet_code` (DONE, 8 Dec). **No real job read, no real score.** NeuroState_V2 **`2aec105`**:
 - `final_analysis.py` guard (`refuse_exploratory`): refuses `results_explore_eegnet` folders, `conf_eegnet_*` folders and confirmation `eegnet` jobs in `jobs.csv`.
   - Study 1 outputs are byte-identical to `7ac01bd` (8 / 8 files, planted world).
   - The guard passes on the real Study 1 folder list (names only).
@@ -107,9 +113,9 @@ Earlier:
 - `00_setup` (DONE): RTX 2060 6 GB, speed 0.53 of PC1.
 Next prompt: `17_explore_eegnet_scores` (released).
 Waiting for:
-- PC1/22 and PC2/09 to be DONE before PC4/17 runs (T4 stays closed).
+- PC2/09 to be DONE before PC4/17 runs (PC1/22 is DONE). T4 stays closed.
 - The upload of `pred_PC4_conf_L0_2026-12-07.7z.001` (PC4/12) is not confirmed in the chat yet.
-NeuroState_V2 checkout: `2aec105` (branch `claude/zealous-hawking-8ht0u0`).
+NeuroState_V2 checkout: `4963f98` (branch `claude/zealous-hawking-8ht0u0`).
 Open problems:
 - Local archive parts (core: 11 files, 22.7 GB, in `NS_WORKSPACE\epilepsy\transfer_in\package`; patch: 2 files, 3.4 GB, in `transfer_in\patch`): the PC4 user chose to keep the core parts (5 Dec twice, and again at PC4/06 on 6 Dec).
 - **D: has 2.3 GB free (PC4/15 and PC4/16).** Whole-suite runs now put their pytest temp folders on C: (96 GB free at PC4/16). It had 7.5 GB at PC4/14 (12.7 GB at PC4/13, 18.0 GB at PC4/12, 28.4 GB at PC4/10, 80.2 GB at PC4/06). Each whole-suite run adds about 5 GB; the next may not fit. Over 30 GB of the used space is throw-away pytest temp folders in `NS_WORKSPACE\tools\tmp` (fake packages). The PC4 user chose to keep them (7 Dec).

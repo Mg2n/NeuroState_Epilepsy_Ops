@@ -1,0 +1,124 @@
+{
+ "study": 2,
+ "date": "2026-12-08",
+ "rule": "the run and arm with the highest mean validation AUC of labram_ms over the screening folds (seeds averaged per fold first); labram uses the same run and arm; ties (within 1e-09) to the smaller run letter, then scratch; validation patients only",
+ "preregistration": "shared/STUDY2_PREREGISTRATION.md, Rounds, step 2",
+ "chosen": {
+  "run": "A",
+  "arm": "pre"
+ },
+ "by_model": {
+  "labram_ms": {
+   "model": "labram_ms",
+   "run": "A",
+   "arm": "pre",
+   "val_auc": 0.7027777777777777,
+   "n_folds": 5
+  },
+  "labram": {
+   "model": "labram",
+   "run": "A",
+   "arm": "pre",
+   "val_auc": 0.7124999999999999,
+   "n_folds": 5
+  }
+ },
+ "ties": [],
+ "table": [
+  {
+   "model": "labram_ms",
+   "run": "A",
+   "arm": "scratch",
+   "val_auc": 0.6875,
+   "n_folds": 5
+  },
+  {
+   "model": "labram_ms",
+   "run": "A",
+   "arm": "pre",
+   "val_auc": 0.7027777777777777,
+   "n_folds": 5
+  },
+  {
+   "model": "labram_ms",
+   "run": "B",
+   "arm": "scratch",
+   "val_auc": 0.673611111111111,
+   "n_folds": 5
+  },
+  {
+   "model": "labram_ms",
+   "run": "B",
+   "arm": "pre",
+   "val_auc": 0.6583333333333333,
+   "n_folds": 5
+  },
+  {
+   "model": "labram_ms",
+   "run": "C",
+   "arm": "scratch",
+   "val_auc": 0.601388888888889,
+   "n_folds": 5
+  },
+  {
+   "model": "labram_ms",
+   "run": "C",
+   "arm": "pre",
+   "val_auc": 0.6236111111111111,
+   "n_folds": 5
+  },
+  {
+   "model": "labram",
+   "run": "A",
+   "arm": "scratch",
+   "val_auc": 0.7055555555555555,
+   "n_folds": 5
+  },
+  {
+   "model": "labram",
+   "run": "A",
+   "arm": "pre",
+   "val_auc": 0.7124999999999999,
+   "n_folds": 5
+  },
+  {
+   "model": "labram",
+   "run": "B",
+   "arm": "scratch",
+   "val_auc": 0.6777777777777777,
+   "n_folds": 5
+  },
+  {
+   "model": "labram",
+   "run": "B",
+   "arm": "pre",
+   "val_auc": 0.6513888888888888,
+   "n_folds": 5
+  },
+  {
+   "model": "labram",
+   "run": "C",
+   "arm": "scratch",
+   "val_auc": 0.6125,
+   "n_folds": 5
+  },
+  {
+   "model": "labram",
+   "run": "C",
+   "arm": "pre",
+   "val_auc": 0.6375,
+   "n_folds": 5
+  }
+ ],
+ "rounds": [
+  "s2scr"
+ ],
+ "metric": "auc",
+ "score": "prob",
+ "test": "val",
+ "jobs": 60,
+ "fake": false,
+ "commits": [
+  "62a949dd288a"
+ ]
+}
