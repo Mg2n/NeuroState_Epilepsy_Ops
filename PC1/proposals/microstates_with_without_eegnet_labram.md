@@ -22,8 +22,10 @@ Together the two pairs show whether microstates help a small model, a large one,
 
 ## What is asked for
 
-1. **Large model:** Study 2 goes on exactly as preregistered. Its primary test (`labram_ms` vs `labram`) does not change.
-2. **Small model (new):** run the missing `eegnet` confirmation, matched to the existing `hybrid` jobs.
+**Change Study 2 so that its main question is "with vs without microstates", in both models.** Today it covers LaBraM only. No Study 2 score has been reported, so the team can still amend the plan, with a date and the reason.
+
+1. **Large model:** `labram_ms` vs `labram`, with the jobs, choice rule and test as already preregistered. PC2/08 does not need to stop or change.
+2. **Small model (new):** `hybrid` vs `eegnet`. Run the missing `eegnet` confirmation, matched to the existing `hybrid` jobs.
 3. **Report both pairs side by side** as the answer to the main idea, each with its correct label (below).
 
 ### The new EEGNet jobs
@@ -51,7 +53,7 @@ Together the two pairs show whether microstates help a small model, a large one,
 - **The EEGNet pair is proposed after Study 1 was unblinded** (PC4/15, 8 Dec). The `hybrid` confirmation scores, and the screening scores of both models, were known. It was prompted by the `hybrid` `pre` score of 0.632.
   - In screening, the mean per-fold T1 AUC for run B was 0.590 (`hybrid`) vs 0.635 (`eegnet`) for `scratch`, and 0.655 vs 0.635 for `pre`.
   - So it is an **exploratory, post-unblinding analysis**, not a preregistered confirmation, and must carry that label everywhere.
-- **Study 2's preregistration says "Study 2 has no other analysis".** Adding the EEGNet pair to the Study 2 paper therefore needs a dated deviation approved by the team. Study 2's own scores are still closed.
+- **Study 2's preregistration says "Study 2 has no other analysis".** Adding the EEGNet pair therefore needs a dated amendment approved by the team. Study 2's own scores are still closed, but that does not make the EEGNet pair blind: its `hybrid` half is already scored on the same T1 patients.
 - **Same T1 patients** as Study 1 and Study 2, so the two pairs are not independent evidence.
 - **The two pairs add microstates differently:** `hybrid` uses a small CNN on the 4 correlation traces; `labram_ms` uses 24 window features. They test the same idea, not the same module.
 - **The models with microstates are also larger** (`hybrid` 8,370 vs `eegnet` 1,922 parameters; `labram_ms` adds 9,168), so a gain could partly come from size.
@@ -60,10 +62,11 @@ Together the two pairs show whether microstates help a small model, a large one,
 ## What the director and the team need to decide
 
 - [ ] Accept the EEGNet pair, recorded in `shared/DECISIONS.md` with the date, **before any job runs**.
-- [ ] Where it is reported:
-  - **(a)** in the Study 2 paper beside the LaBraM pair, as a dated, exploratory addition. **PC1's user prefers this**, because with / without microstates in both models is the main idea.
-  - **(b)** in the Study 1 paper, as an exploratory follow-up to comparison 5.
-- [ ] Confirm that Study 2's primary test stays LaBraM only and unchanged.
+- [ ] Where the EEGNet pair goes:
+  - **(a) Study 2 is amended: both pairs are its main question. The PC1 user asks for this.** The LaBraM pair keeps its preregistered status; the EEGNet pair is a main comparison labelled "added after Study 1 was unblinded".
+  - **(b)** Study 2 stays as it is, with the EEGNet pair as an exploratory extra in the same paper.
+  - **(c)** The EEGNet pair goes into the Study 1 paper, as an exploratory follow-up to comparison 5.
+- [ ] For (a): whether the LaBraM test stays the single primary test without correction (as preregistered), or Holm covers both pairs. To be fixed before any Study 2 or `eegnet` confirmation score is read.
 - [ ] Job names: keep `conf_eegnet_B_...`, or use a separate prefix so the finished Study 1 analysis can never pick these jobs up.
 - [ ] Release the prompts: PC4 (analysis code, tested on fake data first), then PC1 (seeds 0-1) and PC3 (seeds 2-4).
 

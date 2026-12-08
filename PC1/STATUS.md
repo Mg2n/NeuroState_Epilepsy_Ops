@@ -139,7 +139,7 @@ Next:
 - No PC1 prompt is left without a checkpoint.
 - Study 2 (dated 7 Dec): its screening is on PC2 (PC2/08). No Study 2 prompt for PC1 yet.
 - PC1 is free for the next release (Study 2, the shared pool, or 10-channel copies).
-- **Proposal for the director (8 Dec):** `PC1/proposals/microstates_with_without_eegnet_labram.md`. With vs without microstates in both EEGNet and LaBraM; asks for the missing `eegnet` run B confirmation (150 short jobs, PC1 + PC3), exploratory. Nothing has been run.
+- **Proposal for the director (8 Dec):** `PC1/proposals/microstates_with_without_eegnet_labram.md`. With vs without microstates in both EEGNet and LaBraM; asks to amend Study 2 so both pairs are its main question, and to run the missing `eegnet` run B confirmation (150 short jobs, PC1 + PC3; labelled as added after Study 1 was unblinded). Nothing has been run.
 
 Waiting for:
 - The director's and the team's decision on the 8 Dec proposal.
