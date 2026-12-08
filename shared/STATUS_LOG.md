@@ -6,11 +6,15 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 
 | PC | Member | Prompts released | Next to run | Waiting for |
 |---|---|---|---|---|
-| PC1 | Mohammed Alqarni | 00-22 (DONE), 23 | `23_study2_confirmation` (seeds 0-2, run A `pre`): **run now** | nothing |
-| PC2 | Abdulrahman Sunni | 00-08 (DONE), 09, 10 | `09_explore_eegnet_seeds234` (running), then `10_study2_confirmation` (seeds 3-4) | 10 waits for PC2/09, PC4/18 and the Study 2 choice |
+| PC1 | Mohammed Alqarni | 00-22 (DONE), 23 | `23_study2_confirmation` (running since 8 Dec 23:43) | nothing |
+| PC2 | Abdulrahman Sunni | 00-09 (DONE), 10 | `10_study2_confirmation` (seeds 3-4): **run now** | nothing |
 | PC3 | Mohammed Alasad | 00-07 (DONE) | none | 10-channel models (later) |
-| PC4 | Nawaf Alghamdi | 00-18 (DONE), 17 | none now | 17 waits for PC2/09 |
+| PC4 | Nawaf Alghamdi | 00-16, 18 (DONE), 17 | `17_explore_eegnet_scores`: **run now** | nothing (free space on D: first) |
 | PC5 | Maan Alghamdi | 00-03 (DONE) | none: "no prompts for PC5 now, contact Nawaf" | team decision |
+
+## 9 Dec 2026, 00:35: PC2/09 done; EEGNet pair ready to open
+
+- PC2/09 DONE: 180 / 180 (90 `eegnet`, 90 `hybrid`), 0 problems, sent (`f61ef872a3c8...`). All exploratory jobs are in: PC4/17 may open the EEGNet pair now. PC2/10 (Study 2 confirmation, seeds 3-4) may start.
 
 ## 8 Dec 2026, 23:50: Study 2 choice recorded
 
