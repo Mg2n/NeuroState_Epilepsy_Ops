@@ -1,7 +1,17 @@
 # PC4 status
 
-Phase: 4 (analysis)
-Last checkpoint: `15_study1_unblinding` (DONE, 8 Dec). **Study 1 T1-T3 opened once** (team go, DECISIONS 8 Dec), at analysis commit **`7ac01bd`**.
+Phase: 4 (analysis); exploratory EEGNet pair (Study 1 paper, DECISIONS 8 Dec)
+Last checkpoint: `16_explore_eegnet_code` (DONE, 8 Dec). **No real job read, no real score.** NeuroState_V2 **`2aec105`**:
+- `final_analysis.py` guard (`refuse_exploratory`): refuses `results_explore_eegnet` folders, `conf_eegnet_*` folders and confirmation `eegnet` jobs in `jobs.csv`.
+  - Study 1 outputs are byte-identical to `7ac01bd` (8 / 8 files, planted world).
+  - The guard passes on the real Study 1 folder list (names only).
+- New `explore_eegnet.py`:
+  - pairs `hybrid` vs `eegnet` B over 75 units x 2 arms (seeds 0-1 PC1, seeds 2-4 PC2) and refuses on missing / machine / commit / pool / run / unexpected and other problems;
+  - `--scores`: T1 rows (reusing `final_analysis.t1_row`), 2 comparisons with Holm over 2, the side-variable row for run B;
+  - machine check PC2 vs PC3 `hybrid`, with no labels read;
+  - every table is labelled "Exploratory, added after unblinding".
+- Tests: 25 + 4 new; suite 473 passed (4 known cbramod failures); pytest temp on C:.
+Earlier: `15_study1_unblinding` (DONE, 8 Dec). **Study 1 T1-T3 opened once** (team go, DECISIONS 8 Dec), at analysis commit **`7ac01bd`**.
 - Run: one, exit 0, 19.7 min; 780 / 780 jobs, 0 problems. T4 stays closed; Study 2 out.
 - **T1 AUC [95% CI]** of the level winners:
 
@@ -95,14 +105,14 @@ Earlier:
 - `02_merge_code` (DONE, 4 Dec)
 - `01_level0_and_checks` (DONE)
 - `00_setup` (DONE): RTX 2060 6 GB, speed 0.53 of PC1.
-Next prompt: none yet.
+Next prompt: `17_explore_eegnet_scores` (released).
 Waiting for:
-- the next prompt (T4 stays closed).
+- PC1/22 and PC2/09 to be DONE before PC4/17 runs (T4 stays closed).
 - The upload of `pred_PC4_conf_L0_2026-12-07.7z.001` (PC4/12) is not confirmed in the chat yet.
-NeuroState_V2 checkout: `7ac01bd` (branch `claude/zealous-hawking-8ht0u0`).
+NeuroState_V2 checkout: `2aec105` (branch `claude/zealous-hawking-8ht0u0`).
 Open problems:
 - Local archive parts (core: 11 files, 22.7 GB, in `NS_WORKSPACE\epilepsy\transfer_in\package`; patch: 2 files, 3.4 GB, in `transfer_in\patch`): the PC4 user chose to keep the core parts (5 Dec twice, and again at PC4/06 on 6 Dec).
-- **D: has 2.3 GB free at PC4/15: the next whole-suite run (about 5 GB) will not fit.** It had 7.5 GB at PC4/14 (12.7 GB at PC4/13, 18.0 GB at PC4/12, 28.4 GB at PC4/10, 80.2 GB at PC4/06). Each whole-suite run adds about 5 GB; the next may not fit. Over 30 GB of the used space is throw-away pytest temp folders in `NS_WORKSPACE\tools\tmp` (fake packages). The PC4 user chose to keep them (7 Dec).
+- **D: has 2.3 GB free (PC4/15 and PC4/16).** Whole-suite runs now put their pytest temp folders on C: (96 GB free at PC4/16). It had 7.5 GB at PC4/14 (12.7 GB at PC4/13, 18.0 GB at PC4/12, 28.4 GB at PC4/10, 80.2 GB at PC4/06). Each whole-suite run adds about 5 GB; the next may not fit. Over 30 GB of the used space is throw-away pytest temp folders in `NS_WORKSPACE\tools\tmp` (fake packages). The PC4 user chose to keep them (7 Dec).
 - Git is on the user PATH from GitHub Desktop's versioned folder (`app-3.5.3`); a GitHub Desktop update moves it.
 - LaBraM-MS runs out of GPU memory on PC4's 6 GB card (PC4/08); LaBraM fits at 4.83 GB. Neither runs here for real.
 - 4 cbramod tests fail here with a cuDNN "unable to find an engine" error (cbramod is not run).
