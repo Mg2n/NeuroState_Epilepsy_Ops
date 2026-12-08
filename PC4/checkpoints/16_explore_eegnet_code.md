@@ -120,7 +120,7 @@ Ops repo commit at start: `2eeb4ca`
 - **D: has 2.3 GB free**, unchanged. This prompt's pytest temp folders went to C: (96 GB free). Nothing was deleted.
 
 ## Next
-- **PC4/17** waits for PC1/22 and PC2/09 (both DONE).
+- **PC4/17** runs once PC1/22 and PC2/09 are both DONE. At this push, PC1/22 is DONE and PC2/09 is not; it runs after PC2/08.
 - For PC4/17:
   - write the pair list with `python -c "from experiments.epilepsy import explore_eegnet as X; X.pair_job_list(out='<dir>/pair_jobs.csv')"`;
   - unpack PC1's and PC2's archives into `NS_WORKSPACE\epilepsy\results_explore_eegnet\pc1` and `\pc2`;
