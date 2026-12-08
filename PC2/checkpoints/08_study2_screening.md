@@ -1,13 +1,13 @@
 # Checkpoint: PC2 / 08_study2_screening.md
 
-Status: BLOCKED
-Date and time: 2026-12-08 22:15 (local, +03)
+Status: DONE (updated 8 Dec; first written as BLOCKED the same evening, ops `1dcca83`)
+Date and time: 2026-12-08 22:14 (local, +03)
 Machine: PC2 (NVIDIA GeForce RTX 5070, 12 GB)
 Who ran it: PC2 user, via Claude Code
 NeuroState_V2 commit used: `62a949d` (`62a949dd288a06b5516c199418c777c286b813c1`, detached, clean tree) for all jobs; `merge.py` from `27c9e5f`, the newest at the time
 Ops repo commit at start: 83ff9cb
 
-**Headline:** training is complete: 60 / 60 Study 2 screening jobs done, all `attention`, completeness checks 60 / 60 with 0 problems. **Only step 6 (send) is open.** The archive is not packed or uploaded, because PC2 does not have the team archive password in the chat. No job needs rerunning.
+**Headline:** Study 2 screening is complete: 60 / 60 jobs done, all `attention`, completeness checks 60 / 60 with 0 problems, predictions uploaded with the team password.
 
 ## What was done
 - **Dependencies:** PC2/07 DONE, PC4/07 DONE, `shared/STUDY2_PREREGISTRATION.md` dated 7 Dec 2026.
@@ -16,7 +16,7 @@ Ops repo commit at start: 83ff9cb
 - **First job alone:** `s2scr_labram_ms_A_r0_f0_s0_scratch`, then the rest.
 - **Runs:** `run_job --jobs <list> --machine PC2 --parallel 1`, run A, then B, then C, one job at a time. The script checked the commit and clean tree before each run.
 - **Merge:** completeness only, no `--scores` (see *Problems and deviations*).
-- **Not done:** step 6, pack and upload.
+- **Send:** the 60 folders without `progress.pt*`, packed as one archive with the team password, tested and copied to `NeuroState_Transfer/predictions/`. The password was given in the chat (rule 5a).
 
 ## Outputs
 | File or item | Where (path without patient codes) | Size / count | SHA-256 (first 12 chars) |
@@ -26,7 +26,7 @@ Ops repo commit at start: 83ff9cb
 | Completeness merge | `NS_WORKSPACE\epilepsy\merge\pc2_s2scr_completeness\` | merge_report.json / .md | – |
 | Unchanged merge tool's report | `NS_WORKSPACE\epilepsy\merge\pc2_s2scr_asis\` | merge_report.json / .md | – |
 | Upload copy (no `progress.pt*`) | `NS_WORKSPACE\epilepsy\pred_out\pred_PC2_s2scr_2026-12-08\` | 60 folders, 300 files, 2,103,480 bytes | – |
-| Encrypted archive | not made yet | – | – |
+| Encrypted archive | `NeuroState_Transfer/predictions/pred_PC2_s2scr_2026-12-08.7z` | 703,681 bytes, 1 part | 1628c1f0bb09 |
 
 ## Numbers that matter
 **Source:** each job's `results.json` (`status`, `machine`, `code`, `resumed`, `fit_minutes`, `minutes`, `cfg.pool`, `environment.gpu`) and the epoch counters in its `progress.pt`. No validation or test number was read, printed or written.
@@ -125,20 +125,27 @@ Ops repo commit at start: 83ff9cb
 | Pool and commit | `attention` and `62a949d` in 60 / 60 |
 | `merge.py` at `27c9e5f`, unchanged | 0 / 60, 60 "missing": it skips Study 2 folders by design (`study2_ignored` 60) |
 | Same `merge.py` checks with only the Study 2 skip turned off | **60 / 60, 0 problems** |
+| Password is the team one | yes: it opens `pred_PC1_scr_att_f23_2026-12-07.7z` and `study_template_2026-12-05.7z` |
+| Archive | `7z t`: 300 files, "Everything is Ok"; a wrong password gives "Cannot open encrypted archive" |
+| SHA-256 on the Drive mount = local | yes |
 
 ## Code pushed to NeuroState_V2
 none
 
 ## Transferred (shared Drive, `shared/TRANSFER.md`)
-none yet (step 6 is open)
+**Sent** to `NeuroState_Transfer/predictions/` on 8 Dec 2026 at 22:12, through the Drive for desktop mount:
+- `pred_PC2_s2scr_2026-12-08.7z`: 1 part, 703,681 bytes, SHA-256 `1628c1f0bb0976600fae81bcff4caf6776289eb69fed77e22ecb244362d8cdd6`
+- Contents: the 60 job folders (`results.json`, `oof_predictions.csv`, `val_predictions.csv`, `fold_metrics.csv`, `log.txt`).
+- Packed with `7z a -t7z -mhe=on -mx=1 -p<password>`. The password was given in the chat.
+- Upload finished: Drive lists the file at 703,681 bytes, the same as local (checked with the Drive connector).
 
 ## Problems and deviations
-- **Team password missing (the blocker).** The prompt asks for the team password. The password PC2 used for `pred_PC2_scr_att_2026-12-07.7z` was tested on three PC1 archives (`pred_PC1_scr_att_f23_2026-12-07`, `pred_PC1_scr_BC_2026-12-06`, `study_template_2026-12-05`) and opens none of them. This agrees with PC4/09. Nothing was packed with it.
+- **Password.** `pred_PC2_scr_att_2026-12-07.7z` (PC2/07) was packed with a different password, which opens none of the three PC1 archives tried. This agrees with PC4/09. This archive uses the team password, and so do PC2's `s1_labram_s1` and `s1_labram_s2` archives (both tested).
 - **Merge tool skips Study 2.** Step 5's "60 / 60, 0 problems" cannot come from `merge.py` as it is. A small wrapper outside the repo (`NS_WORKSPACE\epilepsy\merge\s2_merge.py`) turns off only that skip and refuses `--scores`; it ran on the upload copy.
-- **Late checkpoint.** Training ended on 8 Dec at 01:43; this checkpoint was written that evening, after waiting for the password.
+- **Late checkpoint.** Training ended on 8 Dec at 01:43; the upload and this checkpoint waited for the team password until that evening.
 
 ## Questions for the director
 1. Does the Study 2 choice need a merge / choice tool that accepts `s2scr_` jobs? `merge.py` at `27c9e5f` skips them.
 
 ## Next
-The PC2 user gives the team password; then pack, test, upload, and set this checkpoint to DONE. PC2/09 waits for that, and needs the same password for its stage 1 archives.
+PC2/09 (`09_explore_eegnet_seeds234`), when the user asks.
