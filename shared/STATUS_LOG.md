@@ -6,11 +6,17 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 
 | PC | Member | Prompts released | Next to run | Waiting for |
 |---|---|---|---|---|
-| PC1 | Mohammed Alqarni | 00-21 (DONE) | none | the Study 2 choice (after PC2/08), then Study 2 confirmation |
-| PC2 | Abdulrahman Sunni | 00-07 (DONE), 08 | `08_study2_screening` (running) | nothing |
+| PC1 | Mohammed Alqarni | 00-21 (DONE), 22 | `22_explore_eegnet_seeds01` (run now) | then the Study 2 choice (after PC2/08) and Study 2 confirmation |
+| PC2 | Abdulrahman Sunni | 00-07 (DONE), 08, 09 | `08_study2_screening` (running), then `09_explore_eegnet_seeds234` | PC2/08 checkpoint |
 | PC3 | Mohammed Alasad | 00-07 (DONE) | none | 10-channel models (later) |
-| PC4 | Nawaf Alghamdi | 00-14 (DONE), 15 | `15_study1_unblinding` | nothing: **go given 8 Dec 18:12, run it now** |
+| PC4 | Nawaf Alghamdi | 00-15 (DONE), 16, 17 | `16_explore_eegnet_code` (run now) | 17 waits for PC1/22, PC2/09 and PC4/16 |
 | PC5 | Maan Alghamdi | 00-03 (DONE) | none: "no prompts for PC5 now, contact Nawaf" | team decision |
+
+## 8 Dec 2026, 20:45: exploratory EEGNet pair approved (Study 1 paper)
+
+- PC1's proposal accepted as **option (c)**: `hybrid` vs `eegnet`, run B, both arms, 75 units, exploratory follow-up to comparison 5, labelled "added after unblinding". Study 2 unchanged. Details: `shared/DECISIONS.md` 8 Dec.
+- Machines PC1 (seeds 0-1, 60 jobs) and PC2 (seeds 2-4, 180 jobs: `eegnet` plus a `hybrid` rerun so each pair is on one machine, rule 11). Commit `62a949d`, separate folder `results_explore_eegnet`, Drive `predictions/explore_eegnet/`.
+- Released: PC1/22, PC2/09 (after 08), PC4/16 (code, fake data), PC4/17 (scores once, after all three).
 
 **Code:** NeuroState_V2, branch `claude/zealous-hawking-8ht0u0`. Setup and benchmark commit: `8c6824e`. The commit for each comparison is fixed here before phase 2.
 
