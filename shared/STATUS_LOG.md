@@ -9,7 +9,7 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 | PC1 | Mohammed Alqarni | 00-21 (DONE) | none | the Study 2 choice (after PC2/08), then Study 2 confirmation |
 | PC2 | Abdulrahman Sunni | 00-07 (DONE), 08 | `08_study2_screening` (running) | nothing |
 | PC3 | Mohammed Alasad | 00-07 (DONE) | none | 10-channel models (later) |
-| PC4 | Nawaf Alghamdi | 00-14 (DONE), 15 | `15_study1_unblinding` | **the team's go** (recorded in DECISIONS) |
+| PC4 | Nawaf Alghamdi | 00-14 (DONE), 15 | `15_study1_unblinding` | nothing: **go given 8 Dec 18:12, run it now** |
 | PC5 | Maan Alghamdi | 00-03 (DONE) | none: "no prompts for PC5 now, contact Nawaf" | team decision |
 
 **Code:** NeuroState_V2, branch `claude/zealous-hawking-8ht0u0`. Setup and benchmark commit: `8c6824e`. The commit for each comparison is fixed here before phase 2.
@@ -19,6 +19,9 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 **PC1/04 released 28 Nov and DONE.** Splits locked: `LOCK.sha256` `576f9795...`.
 
 ## Log
+
+### 8 Dec 2026, 18:12
+- Team go for Study 1 unblinding recorded. PC4/15 can run.
 
 ### 8 Dec 2026, 18:10
 - PC4 14 DONE: `final_analysis.py` tested (443 passed), 780 / 780 jobs gathered, 0 problems. Its three questions answered before any score. PC4/15 (unblinding) released, gated on the team's go.
