@@ -6,11 +6,16 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 
 | PC | Member | Prompts released | Next to run | Waiting for |
 |---|---|---|---|---|
-| PC1 | Mohammed Alqarni | 00-21 (DONE), 22 | `22_explore_eegnet_seeds01` (run now) | then the Study 2 choice (after PC2/08) and Study 2 confirmation |
-| PC2 | Abdulrahman Sunni | 00-07 (DONE), 08, 09 | `08_study2_screening` (running), then `09_explore_eegnet_seeds234` | PC2/08 checkpoint |
+| PC1 | Mohammed Alqarni | 00-22 (DONE), 23 | `23_study2_confirmation` (seeds 0-2) | PC4/18 and the Study 2 choice in DECISIONS |
+| PC2 | Abdulrahman Sunni | 00-08 (DONE), 09, 10 | `09_explore_eegnet_seeds234` (running), then `10_study2_confirmation` (seeds 3-4) | 10 waits for PC2/09, PC4/18 and the Study 2 choice |
 | PC3 | Mohammed Alasad | 00-07 (DONE) | none | 10-channel models (later) |
-| PC4 | Nawaf Alghamdi | 00-15 (DONE), 16, 17 | `16_explore_eegnet_code` (run now) | 17 waits for PC1/22, PC2/09 and PC4/16 |
+| PC4 | Nawaf Alghamdi | 00-16 (DONE), 17, 18 | `18_study2_choice` (run now) | 17 waits for PC2/09 |
 | PC5 | Maan Alghamdi | 00-03 (DONE) | none: "no prompts for PC5 now, contact Nawaf" | team decision |
+
+## 8 Dec 2026, 22:55: PC1/22, PC4/16, PC2/08 done; Study 2 choice released
+
+- PC1/22: 60 / 60 `eegnet` jobs, 68 min, 0 problems, sent to `predictions/explore_eegnet/`. PC4/16: `explore_eegnet.py` and the Study 1 guard at `2aec105`, 473 tests passed (4 known cbramod), Study 1 outputs byte-identical. PC2/08: Study 2 screening 60 / 60, sent (`1628c1f0bb09...`); PC2/09 started.
+- Released: PC4/18 (Study 2 merge mode + choice, validation only; answers PC2/08's question), PC1/23 (Study 2 confirmation seeds 0-2, 45 units) and PC2/10 (seeds 3-4, 30 units, after PC2/09). Confirmation waits for the director's DECISIONS entry "Study 2 screening choice" from PC4/18.
 
 ## 8 Dec 2026, 20:45: exploratory EEGNet pair approved (Study 1 paper)
 
