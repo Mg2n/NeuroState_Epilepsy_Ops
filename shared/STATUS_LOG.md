@@ -7,10 +7,15 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 | PC | Member | Prompts released | Next to run | Waiting for |
 |---|---|---|---|---|
 | PC1 | Mohammed Alqarni | 00-22 (DONE), 23 | `23_study2_confirmation` (running since 8 Dec 23:43) | nothing |
-| PC2 | Abdulrahman Sunni | 00-09 (DONE), 10 | `10_study2_confirmation` (seeds 3-4): **run now** | nothing |
+| PC2 | Abdulrahman Sunni | 00-09 (DONE), 10 | `10_study2_confirmation` (running since 9 Dec ~01:40) | nothing |
 | PC3 | Mohammed Alasad | 00-07 (DONE) | none | 10-channel models (later) |
-| PC4 | Nawaf Alghamdi | 00-16, 18 (DONE), 17 | `17_explore_eegnet_scores`: **run now** | nothing (free space on D: first) |
+| PC4 | Nawaf Alghamdi | 00-18 (DONE) | none | Study 2 confirmation (PC1/23, PC2/10), then the Study 2 + T4 prompt |
 | PC5 | Maan Alghamdi | 00-03 (DONE) | none: "no prompts for PC5 now, contact Nawaf" | team decision |
+
+## 9 Dec 2026, 02:05: EEGNet pair opened (exploratory)
+
+- PC4/17 DONE (`2aec105`, one `--scores` run; Study 1 outputs unchanged). **Exploratory, added after unblinding:** `hybrid` vs `eegnet`, run B, T1 AUC: scratch 0.569 vs 0.569, difference -0.001 [-0.054, +0.053], p 0.77; pre 0.626 vs 0.637, difference -0.011 [-0.044, +0.022], p 0.43; Holm p 0.86 both. **No benefit from microstates in EEGNet**; for `pre` a gain above about 0.02 is ruled out. Both below the side-variable reference (0.725). Files: `PC4/units/explore_eegnet_2026-12-09/`.
+- **Machine check:** the same `hybrid` jobs on PC2 vs PC3 (same commit, data, seeds) are never identical: median r 0.91, 21 of 90 jobs r < 0.8. GPU training is not reproducible across machines; this supports rule 11 and goes into the Study 1 paper's methods / limitations.
 
 ## 9 Dec 2026, 00:35: PC2/09 done; EEGNet pair ready to open
 
