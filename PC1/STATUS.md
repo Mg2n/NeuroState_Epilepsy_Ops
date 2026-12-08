@@ -139,9 +139,12 @@ Next:
 - No PC1 prompt is left without a checkpoint.
 - Study 2 (dated 7 Dec): its screening is on PC2 (PC2/08). No Study 2 prompt for PC1 yet.
 - PC1 is free for the next release (Study 2, the shared pool, or 10-channel copies).
+- **Proposal for the director (8 Dec):** `PC1/proposals/microstates_with_without_eegnet_labram.md`. With vs without microstates in both EEGNet and LaBraM; asks for the missing `eegnet` run B confirmation (150 short jobs, PC1 + PC3), exploratory. Nothing has been run.
 
 Waiting for:
-- The PC1 user's OK to delete the old `*_2026-11-30.7z.*` parts from the workspace.
+- The director's and the team's decision on the 8 Dec proposal.
+
+Kept: the old `*_2026-11-30.7z.*` parts stay in the workspace (the PC1 user's decision, 8 Dec).
 
 Open problems / questions:
 - **Mean pooling (6 Dec, found by PC4/07):** all mean-pool screening jobs (PC1 fold 4 and folds 2-3 run A) are kept, never analysed. PC1's folds 2-3 are rerun with attention (PC1/19); fold 4 is PC3's rerun (PC3/06).
