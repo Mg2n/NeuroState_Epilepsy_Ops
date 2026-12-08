@@ -1,0 +1,33 @@
+{
+ "fake": false,
+ "jobs_expected": 780,
+ "jobs_finished": 780,
+ "by_round": {
+  "conf": 525,
+  "l0": 60,
+  "scr": 195
+ },
+ "late_fusion_folds": 30,
+ "problems": 0,
+ "superseded": 70,
+ "commit_equivalence_used": 1,
+ "commits": [
+  "62a949dd288a (level 0)",
+  "62a949dd288a (level 1)",
+  "62a949dd288a (level 2)",
+  "62a949dd288a (level 3)",
+  "e4ea966c9f4f (level 0)"
+ ],
+ "n_boot": 2000,
+ "boot_seed": 12345,
+ "versions": [
+  "hybrid/B/pre",
+  "hybrid/B/scratch",
+  "labram/A/pre",
+  "labram/A/scratch",
+  "shallow/A/pre",
+  "shallow/A/scratch",
+  "spectral_gbm/A/-"
+ ],
+ "comparisons": 41
+}
