@@ -1,7 +1,21 @@
 # PC4 status
 
-Phase: 3 (confirmation)
-Last checkpoint: `13_commit_equivalence` (DONE, 8 Dec).
+Phase: 4 (analysis)
+Last checkpoint: `14_final_analysis_code` (DONE, 8 Dec). **No score computed or read.**
+- NeuroState_V2 **`ae732dc`**:
+  - `final_analysis.py`, the preregistered Study 1 analysis from saved predictions. It covers: seed ensemble; pooled T1 AUC with patient bootstrap; validation threshold; T1 secondary metrics; side-variable reference rows; short recordings; T2 / T3; comparisons 1-5 with Holm.
+  - It refuses T4, Study 2, mean-pool, other commits and any merge problem. Without `--scores` it only gathers.
+  - Also `stats.holm`.
+  - 17 new tests on planted fake folders, checked against hand computations; suite 443 passed (4 known cbramod failures).
+- PC3/07's three archives received (SHA-256 = PC3's).
+- **Gathering (no scores): 780 / 780 Study 1 jobs, 0 problems**: 525 confirmation (450 deep + 75 Level 0) + 255 screening.
+- Ready: 41 comparisons in the Holm family and 7 confirmation versions. The exact `--scores` command is in the checkpoint.
+- Director questions:
+  - comparison 5's EEGNet (own choice C vs same run B);
+  - the comparisons 1-2 family (late fusion in, secondary out);
+  - T2 / T3 aggregation.
+Earlier:
+- `13_commit_equivalence` (DONE, 8 Dec).
 - NeuroState_V2 **`27c9e5f`**: `merge.EQUIVALENT_COMMITS`, one entry. A Level 0 job at `e4ea966` counts as `62a949d` (DECISIONS 7 Dec, option (a)).
   - Any other pair, and a deep job at `e4ea966`, stays a commit problem.
   - The report lists where the list was used.
@@ -67,13 +81,13 @@ Earlier:
 - `00_setup` (DONE): RTX 2060 6 GB, speed 0.53 of PC1.
 Next prompt: none yet.
 Waiting for:
-- PC3/07's confirmation archives (seeds 2-4);
-- the next prompt.
+- the director's answers to the PC4/14 questions;
+- the team's go to open T1-T3 (a separate prompt).
 - The upload of `pred_PC4_conf_L0_2026-12-07.7z.001` (PC4/12) is not confirmed in the chat yet.
-NeuroState_V2 checkout: `27c9e5f` (branch `claude/zealous-hawking-8ht0u0`).
+NeuroState_V2 checkout: `ae732dc` (branch `claude/zealous-hawking-8ht0u0`).
 Open problems:
 - Local archive parts (core: 11 files, 22.7 GB, in `NS_WORKSPACE\epilepsy\transfer_in\package`; patch: 2 files, 3.4 GB, in `transfer_in\patch`): the PC4 user chose to keep the core parts (5 Dec twice, and again at PC4/06 on 6 Dec).
-- D: had 12.7 GB free at PC4/13 (18.0 GB at PC4/12, 28.4 GB at PC4/10, 80.2 GB at PC4/06). Over 25 GB of the used space is throw-away pytest temp folders in `NS_WORKSPACE\tools\tmp` (fake packages). The PC4 user chose to keep them (7 Dec).
+- D: had 7.5 GB free at PC4/14 (12.7 GB at PC4/13, 18.0 GB at PC4/12, 28.4 GB at PC4/10, 80.2 GB at PC4/06). Each whole-suite run adds about 5 GB; the next may not fit. Over 30 GB of the used space is throw-away pytest temp folders in `NS_WORKSPACE\tools\tmp` (fake packages). The PC4 user chose to keep them (7 Dec).
 - Git is on the user PATH from GitHub Desktop's versioned folder (`app-3.5.3`); a GitHub Desktop update moves it.
 - LaBraM-MS runs out of GPU memory on PC4's 6 GB card (PC4/08); LaBraM fits at 4.83 GB. Neither runs here for real.
 - 4 cbramod tests fail here with a cuDNN "unable to find an engine" error (cbramod is not run).
