@@ -6,11 +6,16 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 
 | PC | Member | Prompts released | Next to run | Waiting for |
 |---|---|---|---|---|
-| PC1 | Mohammed Alqarni | 00-22 (DONE), 23 | `23_study2_confirmation` (seeds 0-2) | PC4/18 and the Study 2 choice in DECISIONS |
+| PC1 | Mohammed Alqarni | 00-22 (DONE), 23 | `23_study2_confirmation` (seeds 0-2, run A `pre`): **run now** | nothing |
 | PC2 | Abdulrahman Sunni | 00-08 (DONE), 09, 10 | `09_explore_eegnet_seeds234` (running), then `10_study2_confirmation` (seeds 3-4) | 10 waits for PC2/09, PC4/18 and the Study 2 choice |
 | PC3 | Mohammed Alasad | 00-07 (DONE) | none | 10-channel models (later) |
-| PC4 | Nawaf Alghamdi | 00-16 (DONE), 17, 18 | `18_study2_choice` (run now) | 17 waits for PC2/09 |
+| PC4 | Nawaf Alghamdi | 00-18 (DONE), 17 | none now | 17 waits for PC2/09 |
 | PC5 | Maan Alghamdi | 00-03 (DONE) | none: "no prompts for PC5 now, contact Nawaf" | team decision |
+
+## 8 Dec 2026, 23:50: Study 2 choice recorded
+
+- PC4/18 DONE (`4963f98`, 493 tests passed, Study 1 tools byte-identical): Study 2 merge mode and choice. **Chosen: run A, `pre`** (validation only). Recorded in DECISIONS. PC1/23 can start now; PC2/10 after PC2/09.
+- PC4's D: drive has 2.3 GB free: free space before PC4/17 and the Study 2 analysis.
 
 ## 8 Dec 2026, 22:55: PC1/22, PC4/16, PC2/08 done; Study 2 choice released
 
