@@ -3,7 +3,13 @@
 Phase: 3 (confirmation)
 **6 Dec 2026: PC1 writes no code** (DECISIONS 6 Dec). PC1 runs jobs and data steps only; code faults go to PC4.
 
-Last checkpoint: `21_confirmation_seeds01` DONE (7 Dec 2026).
+Last checkpoint: `22_explore_eegnet_seeds01` DONE (8 Dec 2026).
+- **Exploratory EEGNet pair, seeds 0-1** (Study 1 paper, added after unblinding): 30 units (`xeeg_r{0-2}_f{0-4}_s{0,1}`, claimed in ops `2eeb4ca`), 60 / 60 `eegnet` run B jobs done at `62a949d` in 68.2 min.
+- **Separate folder:** `NS_WORKSPACE\epilepsy\results_explore_eegnet`. The 180 Study 1 `conf_` folders are unchanged.
+- **Completeness merge:** 60 / 60, 0 problems. No validation or test number read (rule 14a).
+- **Predictions:** `predictions/explore_eegnet/pred_PC1_xeeg_2026-12-08.7z`, 1 part, SHA-256 `1879d5281c66...`.
+
+Before that: `21_confirmation_seeds01` DONE (7 Dec 2026).
 - **Study 1 confirmation, seeds 0-1:** 30 units (`conf_r{0-2}_f{0-4}_s{0,1}`, claimed in ops `ba33eb8`), 180 / 180 jobs done at `62a949d`, all with attention pooling.
   - Level 1 `shallow` A: 16.7 min.
   - Level 2 `hybrid` B: 112.3 min.
@@ -139,10 +145,11 @@ Next:
 - No PC1 prompt is left without a checkpoint.
 - Study 2 (dated 7 Dec): its screening is on PC2 (PC2/08). No Study 2 prompt for PC1 yet.
 - PC1 is free for the next release (Study 2, the shared pool, or 10-channel copies).
-- **Proposal for the director (8 Dec):** `PC1/proposals/microstates_with_without_eegnet_labram.md`. With vs without microstates in both EEGNet and LaBraM; asks to amend Study 2 so both pairs are its main question, and to run the missing `eegnet` run B confirmation (150 short jobs, PC1 + PC3; labelled as added after Study 1 was unblinded). Nothing has been run.
+- **Proposal of 8 Dec** (`PC1/proposals/microstates_with_without_eegnet_labram.md`): answered. The director approved the EEGNet pair as an exploratory follow-up (option c); Study 2 stays LaBraM only. PC1's part is done (PC1/22).
 
 Waiting for:
-- The director's and the team's decision on the 8 Dec proposal.
+- PC2/09 (seeds 2-4) and PC4/16, then PC4/17 opens the EEGNet pair's scores once.
+- The Study 2 choice (after PC2/08) and a Study 2 prompt for PC1.
 
 Kept: the old `*_2026-11-30.7z.*` parts stay in the workspace (the PC1 user's decision, 8 Dec).
 
