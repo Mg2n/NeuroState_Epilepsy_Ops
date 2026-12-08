@@ -8,8 +8,8 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 |---|---|---|---|---|
 | PC1 | Mohammed Alqarni | 00-21 (DONE) | none | the Study 2 choice (after PC2/08), then Study 2 confirmation |
 | PC2 | Abdulrahman Sunni | 00-07 (DONE), 08 | `08_study2_screening` (running) | nothing |
-| PC3 | Mohammed Alasad | 00-06 (DONE), 07 | `07_confirmation_seeds234` (running, 45 units) | nothing |
-| PC4 | Nawaf Alghamdi | 00-12 (DONE), 13 | `13_commit_equivalence` | nothing |
+| PC3 | Mohammed Alasad | 00-07 (DONE) | none | 10-channel models (later) |
+| PC4 | Nawaf Alghamdi | 00-12 (DONE), 13 (code pushed `27c9e5f`, no checkpoint yet), 14 | finish `13`, then `14_final_analysis_code` | nothing |
 | PC5 | Maan Alghamdi | 00-03 (DONE) | none: "no prompts for PC5 now, contact Nawaf" | team decision |
 
 **Code:** NeuroState_V2, branch `claude/zealous-hawking-8ht0u0`. Setup and benchmark commit: `8c6824e`. The commit for each comparison is fixed here before phase 2.
@@ -19,6 +19,11 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 **PC1/04 released 28 Nov and DONE.** Splits locked: `LOCK.sha256` `576f9795...`.
 
 ## Log
+
+### 8 Dec 2026, 14:50, Study 1 confirmation complete
+- PC3 07 DONE (45 units, 270 jobs, 6.8 h). With PC1/21 and PC4/12, all 75 units are done; no score read.
+- PC4/14 released: the preregistered analysis as tested code, plus gathering all results. Unblinding waits for the team's go.
+- PC2/08 (Study 2 screening, released 7 Dec 15:50) has no checkpoint yet.
 
 ### 7 Dec 2026, 23:55
 - PC1 20 DONE (hybrid stage 1 seeds 1-4) and 21 DONE (30 confirmation units, 180 jobs, 3.8 h). PC3 07 running. PC4 12 DONE (Level 0, 75 jobs); its commit question answered (a); PC4/13 released.
