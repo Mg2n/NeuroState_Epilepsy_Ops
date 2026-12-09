@@ -1,7 +1,13 @@
 # PC4 status
 
-Phase: 9 Dec follow-ups (exploratory) done; waiting for the director
-Last checkpoint: `22_followups_scores` (DONE, 10 Dec). **Exploratory, added after unblinding (DECISIONS 9 Dec)**; one scored run each at `c5a4fbb`; archives PC1/24 and PC3/08 SHA-256 equal; gather 780 / 780 Study 1 jobs, 0 problems, ablation 75 / 75 (PC1 28 cuda + 2 cpu, PC3 45 cuda); seizure 20 / 20 folders. T4 not computed.
+Phase: 5 (final tests): T4 10-channel copies, code done (PC4/23)
+Last checkpoint: `23_t4_code` (DONE, 10 Dec). **No real T4 row read, no T4 or validation number.** NeuroState_V2 **`ff792f4`** (`ff792f486330d10b02a693babd2c3936de7af3fb`) = **the commit for every t4 job (PC1/25, PC2/11, PC4/24) and for t4_analysis in PC4/24-25**:
+- Step 1 passed: windows10 for every fit / val / T1 patient of runs A and B (same as windows19); T4 = 317 patients, 316 with windows10 (1 Nigeria patient without windows, PC1/06: left out and counted; director question in the checkpoint).
+- 10-channel template: study template restricted to F7 F3 F4 F8 T3 T4 T5 T6 O1 O2, mean-referenced, unit norm, rounded to 10 decimals; **TEMPLATE10_SHA256 `d8801265960c862097e2b20c112aceffede17fda723f5591923d3416c20901d5`**.
+- pre start: the 19-channel `s1_labram_s<k>.pt` loads unchanged (one position-embedding table for all electrodes; the 10 channels use their own rows); head, attention pool and labram_ms's microstate branch fresh.
+- t4 IDs: only the five versions (repeat 0); job list `python -m experiments.epilepsy.jobs --t4-list <csv> [--machine PCn]`; t4 jobs predict val + T4 only, no fold_metrics, no metric; Level 0 spectral_gbm on 10 channels (95 features). New `t4_analysis.py` (gather with refusals; `--scores` only in PC4/25). PC1 / PC2 completeness merge: `merge.py ... --final` (0 problems on t4 folders).
+- 62 new tests (hand values); suite 640 passed (4 known cbramod failures); 91 / 91 files byte-identical to `c5a4fbb` (Study 1, Study 2, follow-up tools, 9 real fake-package jobs). Timing (fake, 1 epoch): gbm 0.9 s, shallow 12.6 s, hybrid 2.1 s, labram 3.1 s, labram_ms 2.1 s.
+Earlier: `22_followups_scores` (DONE, 10 Dec). **Exploratory, added after unblinding (DECISIONS 9 Dec)**; one scored run each at `c5a4fbb`; archives PC1/24 and PC3/08 SHA-256 equal; gather 780 / 780 Study 1 jobs, 0 problems, ablation 75 / 75 (PC1 28 cuda + 2 cpu, PC3 45 cuda); seizure 20 / 20 folders. T4 not computed.
 - hybrid vs LaBraM (T1, Holm over 4): (1) hybrid B pre - labram A pre -0.024 (bootstrap -0.012 [-0.067, +0.046]), Holm p 1.000; (2) side + hybrid vs side, run B +0.010, Holm 1.000; (3) side + labram vs side, run A +0.026 (+0.018 [-0.009, +0.047]), Holm 0.731; (4) microstate input zero vs as trained -0.014 (pooled bootstrap -0.057 [-0.112, -0.004]), t p 0.389, Holm 1.000. **None survives Holm.**
 - T1 AUC: hybrid B pre 0.632, labram A pre 0.643, two-model average 0.648, side A + labram 0.774, hybrid with microstates zero 0.575. Cost: hybrid 83k parameters / 0.35 MB / 0.09 s CPU per recording; labram 5.87M / 23.6 MB / 1.28 s.
 - Seizure detection (TUSZ eval window AUC, mean of 5 seeds, Holm over 2): hybrid 0.915 vs eegnet 0.913 (+0.002 [-0.005, +0.012], Holm 1.000); labram_ms 0.930 vs labram 0.933 (-0.003 [-0.010, +0.004], Holm 1.000). **Microstates do not improve seizure detection**; matched operating points practically equal.
@@ -134,11 +140,11 @@ Earlier:
 - `02_merge_code` (DONE, 4 Dec)
 - `01_level0_and_checks` (DONE)
 - `00_setup` (DONE): RTX 2060 6 GB, speed 0.53 of PC1.
-Next prompt: none released after 22 (waiting for the director).
+Next prompt: PC4/24 (25 Level 0 t4 jobs + gather without scores) once PC1/25 and PC2/11 are DONE; PC4/25 (open T4 once) only after the T1-T3 drafts and a "Team go for T4" entry in DECISIONS.
 Waiting for:
-- the director's next release. T4 stays closed.
+- PC1/25 and PC2/11 (t4 copies at `ff792f4`); the director's answer on the T4 patient without windows. T4 stays closed.
 - The upload of `pred_PC4_conf_L0_2026-12-07.7z.001` (PC4/12) is not confirmed in the chat yet.
-NeuroState_V2 checkout: `c5a4fbb` (branch `claude/zealous-hawking-8ht0u0`).
+NeuroState_V2 checkout: `ff792f4` (branch `claude/zealous-hawking-8ht0u0`).
 Open problems:
 - Local archive parts (core: 11 files, 22.7 GB, in `NS_WORKSPACE\epilepsy\transfer_in\package`; patch: 2 files, 3.4 GB, in `transfer_in\patch`): the PC4 user chose to keep the core parts (5 Dec twice, and again at PC4/06 on 6 Dec).
 - D: had 2.3 GB free at PC4/15-18; **158 GB free at PC4/17 (9 Dec)** after the PC4 user freed space. Pytest temp folders go to C:.
