@@ -53,10 +53,11 @@ Today, in seizure detection on TUSZ eval (seed 0, threshold 0.5; PC1/13, PC1/14)
 | False alarms per 24 h | 165 | 68 | 283 | – |
 | Share of alarms that hit a seizure | 0.34 | 0.56 | 0.22 | – |
 
-**Asked for:** a stage 1 job `s1_labram_ms_s<k>`, exploratory, added after Study 1 unblinding:
-- Same recipe as `s1_labram_s<k>`: published LaBraM weights plus a fresh microstate branch (the `labram_ms` model), TUSZ train only, early stopping on TUSZ dev window AUC, study template, same event settings (threshold 0.5, 8 s, any overlap).
-- Scored once on TUSZ eval and compared with `s1_labram_s<k>`. If done for seeds 0-4, use the same comparison as Option B (paired patient bootstrap on the AUC difference, false alarms at matched sensitivity) for both pairs, `hybrid` vs `eegnet` and `labram_ms` vs `labram`.
-- **Code:** PC4 (a new stage 1 job ID and the `labram_ms` stage 1 path; PC1 writes no code). **Runs:** PC1, which holds TUSZ and the stage 1 microstate cache. About 35-50 min per seed on PC1 (`s1_labram_s0` took 34.5 min).
+**Asked for (PC1 user: one job, exactly like `s1_labram_s0`):** a single stage 1 job `s1_labram_ms_s0`, exploratory, added after Study 1 unblinding. Its only purpose is to answer one question: **does LaBraM with microstates score above `s1_labram_s0`'s TUSZ eval window AUC of 0.936, or not?**
+- Same as `s1_labram_s0` in everything except the model: seed 0 (network seed 0), published LaBraM weights plus a fresh microstate branch (the `labram_ms` model), TUSZ train only, early stopping on TUSZ dev window AUC (patience 8), study template, threshold 0.5, 8 s, any overlap.
+- Scored **once** on TUSZ eval, reported in the same table as above (window AUC, event sensitivity, false alarms per 24 h), whatever it shows.
+- **Read with care:** one run against one run. LaBraM's five stage 1 seeds spread over 0.928-0.944 on TUSZ dev (PC1/13, PC2/04, PC5/03), so a gap smaller than about 0.01 cannot be told apart from run-to-run variation. Seeds 1-4 (Option B style) could be added later if the answer looks interesting.
+- **Code:** PC4 (a new stage 1 job ID and the `labram_ms` stage 1 path; PC1 writes no code). **Run:** PC1, which holds TUSZ and the stage 1 microstate cache. About 35-50 min (`s1_labram_s0` took 34.5 min).
 - **Kept apart from Study 2:** `s1_labram_ms` would be a new checkpoint, never used by any Study 2 job, so Study 2 stays as preregistered.
 - **Also a new TUSZ eval look** beyond the preregistered seed 0, so it needs the team's agreement recorded in DECISIONS.
 
