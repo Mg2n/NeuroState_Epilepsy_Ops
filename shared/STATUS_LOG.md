@@ -8,9 +8,13 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 |---|---|---|---|---|
 | PC1 | Mohammed Alqarni | 00-23 (DONE), 24 | `24_followup_jobs`: **run now** | nothing |
 | PC2 | Abdulrahman Sunni | 00-10 (DONE) | none | nothing |
-| PC3 | Mohammed Alasad | 00-07 (DONE), 08 | `08_ablation_seeds234`: **run now** | nothing |
+| PC3 | Mohammed Alasad | 00-08 (DONE) | none | 10-channel models (later) |
 | PC4 | Nawaf Alghamdi | 00-21 (DONE), 22 | none now | 22 waits for PC1/24 and PC3/08 |
 | PC5 | Maan Alghamdi | 00-03 (DONE) | none: "no prompts for PC5 now, contact Nawaf" | team decision |
+
+## 9 Dec 2026, 18:25: PC3/08 done
+
+- PC3/08 DONE: 45 / 45 `_msoff` folders, self-check difference exactly 0, originals byte-identical, sent. First run refused 38 / 45 (GPU differences 1e-4 to 8e-4); rerun with the project's `train.set_determinism(0)` first: accepted (the zero self-check proves the reloaded model is the trained one). PC1/24 step 4 now says to do the same, in one command line (PC1 writes no code). PC1/24 not started yet.
 
 ## 9 Dec 2026, 15:55: Study 2 result opened
 
