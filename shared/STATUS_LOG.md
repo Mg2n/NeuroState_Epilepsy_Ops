@@ -6,11 +6,15 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 
 | PC | Member | Prompts released | Next to run | Waiting for |
 |---|---|---|---|---|
-| PC1 | Mohammed Alqarni | 00-23 (DONE), 24 | `24_followup_jobs`: **run now** | nothing |
+| PC1 | Mohammed Alqarni | 00-24 (DONE) | none | 10-channel models (later) |
 | PC2 | Abdulrahman Sunni | 00-10 (DONE) | none | nothing |
 | PC3 | Mohammed Alasad | 00-08 (DONE) | none | 10-channel models (later) |
-| PC4 | Nawaf Alghamdi | 00-21 (DONE), 22 | none now | 22 waits for PC1/24 and PC3/08 |
+| PC4 | Nawaf Alghamdi | 00-21 (DONE), 22 | `22_followups_scores`: **run now** | nothing |
 | PC5 | Maan Alghamdi | 00-03 (DONE) | none: "no prompts for PC5 now, contact Nawaf" | team decision |
+
+## 10 Dec 2026, 00:05: PC1/24 done; follow-ups ready to open
+
+- PC1/24 DONE: `s1_labram_ms_s0`-`s4` trained (no eval score inside the jobs; about 80-90 min each), 20 TUSZ eval prediction folders (predictions only), 30 `_msoff` folders (28 GPU, 2 CPU after a GPU self-check refusal), all sent. Director answers in DECISIONS 9 Dec. PC4/22 may run now.
 
 ## 9 Dec 2026, 18:25: PC3/08 done
 
