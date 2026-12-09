@@ -1,0 +1,61 @@
+{
+ "label": "Exploratory, added after unblinding (DECISIONS 9 Dec)",
+ "fake": false,
+ "study1": {
+  "fake": false,
+  "jobs_expected": 780,
+  "jobs_finished": 780,
+  "by_round": {
+   "conf": 525,
+   "l0": 60,
+   "scr": 195
+  },
+  "late_fusion_folds": 30,
+  "problems": 0,
+  "superseded": 70,
+  "commit_equivalence_used": 0,
+  "commits": [
+   "62a949dd288a (level 0)",
+   "62a949dd288a (level 1)",
+   "62a949dd288a (level 2)",
+   "62a949dd288a (level 3)",
+   "e4ea966c9f4f (level 0)"
+  ]
+ },
+ "hybrid_B_pre": {
+  "jobs": 75,
+  "seed_machine": {
+   "s0 PC1": 15,
+   "s1 PC1": 15,
+   "s2 PC3": 15,
+   "s3 PC3": 15,
+   "s4 PC3": 15
+  }
+ },
+ "labram_A_pre": {
+  "jobs": 75,
+  "seed_machine": {
+   "s0 PC1": 15,
+   "s1 PC1": 15,
+   "s2 PC3": 15,
+   "s3 PC3": 15,
+   "s4 PC3": 15
+  }
+ },
+ "ablation": {
+  "folders": 75,
+  "seed_machine": {
+   "s0 PC1": 15,
+   "s1 PC1": 15,
+   "s2 PC3": 15,
+   "s3 PC3": 15,
+   "s4 PC3": 15
+  }
+ },
+ "comparisons": 4,
+ "side_variables_rows": {
+  "A": 597,
+  "B": 597
+ },
+ "cost_table": true
+}

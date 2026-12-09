@@ -1,0 +1,4 @@
+# Exploratory, added after unblinding (DECISIONS 9 Dec)
+with_microstates,without,auc_with,auc_without,diff,boot_lo,boot_hi,boot_p,seeds_with_above_best_without,n_boot,boot_seed,n_patients,n_windows,p_holm,ci_excludes_0
+hybrid,eegnet,0.9149004346026768,0.9133567417672499,0.0015436928354268797,-0.0046013438764,0.012292535344325,0.636,2,2000,12345,43,102150,1.0,False
+labram_ms,labram,0.9297734085774865,0.932704829146908,-0.002931420569421528,-0.009526346433125,0.0038594946092999995,0.507,0,2000,12345,43,102150,1.0,False

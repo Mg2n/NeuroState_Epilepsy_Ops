@@ -1,0 +1,169 @@
+{
+ "label": "Exploratory, added after unblinding (DECISIONS 9 Dec)",
+ "folders": 20,
+ "n_patients": 43,
+ "n_windows": 102150,
+ "split_lock_sha256": "576f979556c24cf2554b748569f7970df2ae692bf5f3563e8e5efd1b91ae08d9",
+ "per_folder": [
+  {
+   "model": "eegnet",
+   "seed": 0,
+   "folder": "s1_eegnet_s0_tusz_eval",
+   "checkpoint_sha256": "128b81c98f50675f59d8c6d4d87eaa36c7f10d8547e4da5e23b6ebf735315c44",
+   "prediction_commit": "c5a4fbb1d764e16ac3816c7ff606fd730fec710f",
+   "machine": "DESKTOP-PF075MG"
+  },
+  {
+   "model": "eegnet",
+   "seed": 1,
+   "folder": "s1_eegnet_s1_tusz_eval",
+   "checkpoint_sha256": "896eaee5d2fe3ebbb3a3a5e2675bf699f816dc7aa7fd7301ee8c44c1c38ec222",
+   "prediction_commit": "c5a4fbb1d764e16ac3816c7ff606fd730fec710f",
+   "machine": "DESKTOP-PF075MG"
+  },
+  {
+   "model": "eegnet",
+   "seed": 2,
+   "folder": "s1_eegnet_s2_tusz_eval",
+   "checkpoint_sha256": "29cdb9edd8dee1740ded92df0eaaef9ec4fdad89d58580f9b8aded67c612e6ed",
+   "prediction_commit": "c5a4fbb1d764e16ac3816c7ff606fd730fec710f",
+   "machine": "DESKTOP-PF075MG"
+  },
+  {
+   "model": "eegnet",
+   "seed": 3,
+   "folder": "s1_eegnet_s3_tusz_eval",
+   "checkpoint_sha256": "c2b5634e46999212f3a231611f205ab8f030eea64ca703310e488553f63c91d2",
+   "prediction_commit": "c5a4fbb1d764e16ac3816c7ff606fd730fec710f",
+   "machine": "DESKTOP-PF075MG"
+  },
+  {
+   "model": "eegnet",
+   "seed": 4,
+   "folder": "s1_eegnet_s4_tusz_eval",
+   "checkpoint_sha256": "ce7641c1fad86a7be8eb161159d9536f0eeb4bbb45f99aff7ba954f2b3b6ce9c",
+   "prediction_commit": "c5a4fbb1d764e16ac3816c7ff606fd730fec710f",
+   "machine": "DESKTOP-PF075MG"
+  },
+  {
+   "model": "hybrid",
+   "seed": 0,
+   "folder": "s1_hybrid_s0_tusz_eval",
+   "checkpoint_sha256": "7fe3e7943c1f486feb79997a422f9e44e844cd27a9ec9c583842009d0fce71c1",
+   "prediction_commit": "c5a4fbb1d764e16ac3816c7ff606fd730fec710f",
+   "machine": "DESKTOP-PF075MG"
+  },
+  {
+   "model": "hybrid",
+   "seed": 1,
+   "folder": "s1_hybrid_s1_tusz_eval",
+   "checkpoint_sha256": "d61e8004a0aff94534c202ea3400f7fb17f19e3ceb45afaef36c2df7d7d0924c",
+   "prediction_commit": "c5a4fbb1d764e16ac3816c7ff606fd730fec710f",
+   "machine": "DESKTOP-PF075MG"
+  },
+  {
+   "model": "hybrid",
+   "seed": 2,
+   "folder": "s1_hybrid_s2_tusz_eval",
+   "checkpoint_sha256": "067588558064114aac41759a88ece3d5df505b6a35057b3d13b247b920c39bb4",
+   "prediction_commit": "c5a4fbb1d764e16ac3816c7ff606fd730fec710f",
+   "machine": "DESKTOP-PF075MG"
+  },
+  {
+   "model": "hybrid",
+   "seed": 3,
+   "folder": "s1_hybrid_s3_tusz_eval",
+   "checkpoint_sha256": "e6a78c89d45a7f36af446ee600f26a503a9ca3e53727c1590a79b30c554aeac2",
+   "prediction_commit": "c5a4fbb1d764e16ac3816c7ff606fd730fec710f",
+   "machine": "DESKTOP-PF075MG"
+  },
+  {
+   "model": "hybrid",
+   "seed": 4,
+   "folder": "s1_hybrid_s4_tusz_eval",
+   "checkpoint_sha256": "664f709a916ae6e48bac0fa80fb853966b1e84583a3c32bc7c53d93ee28c9019",
+   "prediction_commit": "c5a4fbb1d764e16ac3816c7ff606fd730fec710f",
+   "machine": "DESKTOP-PF075MG"
+  },
+  {
+   "model": "labram",
+   "seed": 0,
+   "folder": "s1_labram_s0_tusz_eval",
+   "checkpoint_sha256": "d00356df88bf0a7b32811e25bcc4b179aba594e0614de49473e028f7f097df9f",
+   "prediction_commit": "c5a4fbb1d764e16ac3816c7ff606fd730fec710f",
+   "machine": "DESKTOP-PF075MG"
+  },
+  {
+   "model": "labram",
+   "seed": 1,
+   "folder": "s1_labram_s1_tusz_eval",
+   "checkpoint_sha256": "66d786c0147b86f2cda6d9a79ac370d8a8785913b2a1f7a86ffb9be7807a9874",
+   "prediction_commit": "c5a4fbb1d764e16ac3816c7ff606fd730fec710f",
+   "machine": "DESKTOP-PF075MG"
+  },
+  {
+   "model": "labram",
+   "seed": 2,
+   "folder": "s1_labram_s2_tusz_eval",
+   "checkpoint_sha256": "e40675cf7528f6c37da6e59a02210f6a50aed10e75fc2e5ce1474deb733a474f",
+   "prediction_commit": "c5a4fbb1d764e16ac3816c7ff606fd730fec710f",
+   "machine": "DESKTOP-PF075MG"
+  },
+  {
+   "model": "labram",
+   "seed": 3,
+   "folder": "s1_labram_s3_tusz_eval",
+   "checkpoint_sha256": "08653fa56fafd95fcba2450cd8efb2e0f500fe4fd32a6ec817861b04a90589aa",
+   "prediction_commit": "c5a4fbb1d764e16ac3816c7ff606fd730fec710f",
+   "machine": "DESKTOP-PF075MG"
+  },
+  {
+   "model": "labram",
+   "seed": 4,
+   "folder": "s1_labram_s4_tusz_eval",
+   "checkpoint_sha256": "917163a94b4135dc0d669551c88f7bea53ca00c8719d8a5f3132db6ed34110a0",
+   "prediction_commit": "c5a4fbb1d764e16ac3816c7ff606fd730fec710f",
+   "machine": "DESKTOP-PF075MG"
+  },
+  {
+   "model": "labram_ms",
+   "seed": 0,
+   "folder": "s1_labram_ms_s0_tusz_eval",
+   "checkpoint_sha256": "6e793876394d1bfd657cc52591a9dd4eacdfd5ec9c2a272f8f22c49c720e3927",
+   "prediction_commit": "c5a4fbb1d764e16ac3816c7ff606fd730fec710f",
+   "machine": "DESKTOP-PF075MG"
+  },
+  {
+   "model": "labram_ms",
+   "seed": 1,
+   "folder": "s1_labram_ms_s1_tusz_eval",
+   "checkpoint_sha256": "3224778f60e7c133248e7e021dd8eeefa3bb95fb9c2031e3bf73b5a08a11c883",
+   "prediction_commit": "c5a4fbb1d764e16ac3816c7ff606fd730fec710f",
+   "machine": "DESKTOP-PF075MG"
+  },
+  {
+   "model": "labram_ms",
+   "seed": 2,
+   "folder": "s1_labram_ms_s2_tusz_eval",
+   "checkpoint_sha256": "c2255216d01151ed42f0583367152ce4aea486ff533aeda40f9b4d9a95773cd8",
+   "prediction_commit": "c5a4fbb1d764e16ac3816c7ff606fd730fec710f",
+   "machine": "DESKTOP-PF075MG"
+  },
+  {
+   "model": "labram_ms",
+   "seed": 3,
+   "folder": "s1_labram_ms_s3_tusz_eval",
+   "checkpoint_sha256": "72db7fdbad68e948e154891f46bb20e635417df856693d71619b7362a3a23d6e",
+   "prediction_commit": "c5a4fbb1d764e16ac3816c7ff606fd730fec710f",
+   "machine": "DESKTOP-PF075MG"
+  },
+  {
+   "model": "labram_ms",
+   "seed": 4,
+   "folder": "s1_labram_ms_s4_tusz_eval",
+   "checkpoint_sha256": "4bce3d4033887c8f021febcb80c81a7e43c9bf216798c00bb9605612a4061a48",
+   "prediction_commit": "c5a4fbb1d764e16ac3816c7ff606fd730fec710f",
+   "machine": "DESKTOP-PF075MG"
+  }
+ ]
+}

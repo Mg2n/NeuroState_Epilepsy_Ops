@@ -1,0 +1,4 @@
+# Exploratory, added after unblinding (DECISIONS 9 Dec)
+model,version,parameters_network,parameters_attention_pool,parameters_total,file_bytes,recording_minutes,windows,cpu_seconds,cpu_minutes,cpu,cpu_threads,gpu_seconds,gpu_minutes,gpu,torch,reps,note
+hybrid,hybrid B pre,8370,74691,83061,347423,14,210,0.08631549996789545,0.0014385916661315908,"Intel64 Family 6 Model 165 Stepping 5, GenuineIntel",8,0.010149199981242418,0.00016915333302070697,NVIDIA GeForce RTX 2060,2.14.1+cu130,5,random input; EEG reading and filtering not included; median of reps after one warm-up
+labram,labram A pre,5820338,51987,5872325,23563697,14,210,1.2772291000001132,0.021287151666668554,"Intel64 Family 6 Model 165 Stepping 5, GenuineIntel",8,0.10672789998352528,0.0017787983330587547,NVIDIA GeForce RTX 2060,2.14.1+cu130,5,random input; EEG reading and filtering not included; median of reps after one warm-up

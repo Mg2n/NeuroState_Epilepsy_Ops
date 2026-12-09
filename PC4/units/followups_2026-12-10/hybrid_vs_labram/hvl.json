@@ -1,0 +1,156 @@
+{
+ "label": "Exploratory, added after unblinding (DECISIONS 9 Dec)",
+ "fake": false,
+ "study1": {
+  "fake": false,
+  "jobs_expected": 780,
+  "jobs_finished": 780,
+  "by_round": {
+   "conf": 525,
+   "l0": 60,
+   "scr": 195
+  },
+  "late_fusion_folds": 30,
+  "problems": 0,
+  "superseded": 70,
+  "commit_equivalence_used": 0,
+  "commits": [
+   "62a949dd288a (level 0)",
+   "62a949dd288a (level 1)",
+   "62a949dd288a (level 2)",
+   "62a949dd288a (level 3)",
+   "e4ea966c9f4f (level 0)"
+  ]
+ },
+ "hybrid_B_pre": {
+  "jobs": 75,
+  "seed_machine": {
+   "s0 PC1": 15,
+   "s1 PC1": 15,
+   "s2 PC3": 15,
+   "s3 PC3": 15,
+   "s4 PC3": 15
+  }
+ },
+ "labram_A_pre": {
+  "jobs": 75,
+  "seed_machine": {
+   "s0 PC1": 15,
+   "s1 PC1": 15,
+   "s2 PC3": 15,
+   "s3 PC3": 15,
+   "s4 PC3": 15
+  }
+ },
+ "ablation": {
+  "folders": 75,
+  "seed_machine": {
+   "s0 PC1": 15,
+   "s1 PC1": 15,
+   "s2 PC3": 15,
+   "s3 PC3": 15,
+   "s4 PC3": 15
+  }
+ },
+ "comparisons": [
+  {
+   "a": "hybrid B pre",
+   "b": "labram A pre",
+   "number": 1,
+   "name": "hybrid B pre vs labram A pre",
+   "status": "complete",
+   "n_folds": 15,
+   "auc_a": 0.6402105263,
+   "auc_b": 0.6642105263,
+   "diff_mean": -0.024,
+   "better": 5,
+   "worse": 9,
+   "corrected_t": -0.73112248,
+   "corrected_p": 0.4767637521,
+   "boot_diff": -0.0116835017,
+   "boot_lo": -0.0668712121,
+   "boot_hi": 0.0460639731,
+   "boot_p": 0.684,
+   "n_boot": 2000,
+   "p_holm": 1.0,
+   "holm_family": 4,
+   "ci_excludes_0": false
+  },
+  {
+   "a": "side variables B + hybrid B pre",
+   "b": "side variables B",
+   "number": 2,
+   "name": "side variables + hybrid B pre vs side variables alone (run B)",
+   "status": "complete",
+   "n_folds": 15,
+   "auc_a": 0.7382192982,
+   "auc_b": 0.7285438596,
+   "diff_mean": 0.0096754386,
+   "better": 9,
+   "worse": 6,
+   "corrected_t": 0.6716008625,
+   "corrected_p": 0.5127682265,
+   "boot_diff": 0.0104040404,
+   "boot_lo": -0.0153585859,
+   "boot_hi": 0.0362356902,
+   "boot_p": 0.416,
+   "n_boot": 2000,
+   "p_holm": 1.0,
+   "holm_family": 4,
+   "ci_excludes_0": false
+  },
+  {
+   "a": "side variables A + labram A pre",
+   "b": "side variables A",
+   "number": 3,
+   "name": "side variables + labram A pre vs side variables alone (run A)",
+   "status": "complete",
+   "n_folds": 15,
+   "auc_a": 0.7863684211,
+   "auc_b": 0.7607105263,
+   "diff_mean": 0.0256578947,
+   "better": 12,
+   "worse": 3,
+   "corrected_t": 1.4015601034,
+   "corrected_p": 0.182825375,
+   "boot_diff": 0.0175757576,
+   "boot_lo": -0.0089612795,
+   "boot_hi": 0.0468367003,
+   "boot_p": 0.233,
+   "n_boot": 2000,
+   "p_holm": 0.7313015001,
+   "holm_family": 4,
+   "ci_excludes_0": false
+  },
+  {
+   "a": "hybrid B pre (microstate input zero)",
+   "b": "hybrid B pre",
+   "number": 4,
+   "name": "hybrid B pre, microstate input set to zero, vs as trained",
+   "status": "complete",
+   "n_folds": 15,
+   "auc_a": 0.6262807018,
+   "auc_b": 0.6402105263,
+   "diff_mean": -0.0139298246,
+   "better": 4,
+   "worse": 11,
+   "corrected_t": -0.8885890934,
+   "corrected_p": 0.3892363995,
+   "boot_diff": -0.0568686869,
+   "boot_lo": -0.1121599327,
+   "boot_hi": -0.0039040404,
+   "boot_p": 0.039,
+   "n_boot": 2000,
+   "p_holm": 1.0,
+   "holm_family": 4,
+   "ci_excludes_0": true
+  }
+ ],
+ "side_variables_rows": {
+  "A": 597,
+  "B": 597
+ },
+ "cost_table": true,
+ "n_boot": 2000,
+ "boot_seed": 12345
+}

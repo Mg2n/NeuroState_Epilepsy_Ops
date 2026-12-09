@@ -1,0 +1,6 @@
+# Exploratory, added after unblinding (DECISIONS 9 Dec)
+repeat,n_patients,pearson_r,epilepsy_both,epilepsy_hybrid_only,epilepsy_labram_only,epilepsy_neither,control_both,control_hybrid_only,control_labram_only,control_neither
+0,199.0,0.5899704713266068,18.0,10.0,6.0,66.0,3.0,11.0,4.0,81.0
+1,199.0,0.5917712040978943,28.0,7.0,16.0,49.0,10.0,9.0,10.0,70.0
+2,199.0,0.7293421701527207,25.0,1.0,13.0,61.0,11.0,10.0,8.0,70.0
+mean,199.0,0.6370279485257406,23.666666666666668,6.0,11.666666666666666,58.666666666666664,8.0,10.0,7.333333333333333,73.66666666666667

@@ -1,7 +1,12 @@
 # PC4 status
 
-Phase: 9 Dec follow-ups (exploratory): code done, waiting for PC1/24 and PC3/08
-Last checkpoint: `21_followups_code` (DONE, 9 Dec). **No score, no real data read.** NeuroState_V2 **`c5a4fbb`** (the commit for PC1/24, PC3/08, PC4/22):
+Phase: 9 Dec follow-ups (exploratory) done; waiting for the director
+Last checkpoint: `22_followups_scores` (DONE, 10 Dec). **Exploratory, added after unblinding (DECISIONS 9 Dec)**; one scored run each at `c5a4fbb`; archives PC1/24 and PC3/08 SHA-256 equal; gather 780 / 780 Study 1 jobs, 0 problems, ablation 75 / 75 (PC1 28 cuda + 2 cpu, PC3 45 cuda); seizure 20 / 20 folders. T4 not computed.
+- hybrid vs LaBraM (T1, Holm over 4): (1) hybrid B pre - labram A pre -0.024 (bootstrap -0.012 [-0.067, +0.046]), Holm p 1.000; (2) side + hybrid vs side, run B +0.010, Holm 1.000; (3) side + labram vs side, run A +0.026 (+0.018 [-0.009, +0.047]), Holm 0.731; (4) microstate input zero vs as trained -0.014 (pooled bootstrap -0.057 [-0.112, -0.004]), t p 0.389, Holm 1.000. **None survives Holm.**
+- T1 AUC: hybrid B pre 0.632, labram A pre 0.643, two-model average 0.648, side A + labram 0.774, hybrid with microstates zero 0.575. Cost: hybrid 83k parameters / 0.35 MB / 0.09 s CPU per recording; labram 5.87M / 23.6 MB / 1.28 s.
+- Seizure detection (TUSZ eval window AUC, mean of 5 seeds, Holm over 2): hybrid 0.915 vs eegnet 0.913 (+0.002 [-0.005, +0.012], Holm 1.000); labram_ms 0.930 vs labram 0.933 (-0.003 [-0.010, +0.004], Holm 1.000). **Microstates do not improve seizure detection**; matched operating points practically equal.
+- Tables in `PC4/units/followups_2026-12-10/`; earlier units unchanged (23 / 23 SHA-256).
+Earlier: `21_followups_code` (DONE, 9 Dec). **No score, no real data read.** NeuroState_V2 **`c5a4fbb`** (the commit for PC1/24, PC3/08, PC4/22):
 - Step 1: the trained weights are kept: `progress.pt` -> `best` (model + attention pool) in every finished job folder at `62a949d`. **Comparison 4 is possible; Holm over 4** (over 3 if any of the 75 jobs is refused).
 - New: `hybrid_vs_labram.py` (comparisons 1-4 + descriptive tables), `ablation_msoff.py` (x_ms = 0, predictions only, run by PC1 / PC3), `cost_table.py`, `s1_labram_ms_s<k>` in `jobs.py` / `stage1.py` (scores nothing), `stage1_eval_predictions.py` (no metric), `seizure_followup.py` (Holm over 2).
 - 56 new tests (hand values); suite 579 passed (4 known cbramod failures); Study 1, Study 2, exploratory tools and stage 1 of eegnet / hybrid / labram byte-identical to `01781ba` (34 / 34 files).
@@ -129,9 +134,9 @@ Earlier:
 - `02_merge_code` (DONE, 4 Dec)
 - `01_level0_and_checks` (DONE)
 - `00_setup` (DONE): RTX 2060 6 GB, speed 0.53 of PC1.
-Next prompt: `22_followups_scores` (waits for PC1/24 and PC3/08: their `_msoff` and `_tusz_eval` folders).
+Next prompt: none released after 22 (waiting for the director).
 Waiting for:
-- PC1/24 (ablation seeds 0-1, `s1_labram_ms_s0..4`, eval predictions) and PC3/08 (ablation seeds 2-4). T4 stays closed.
+- the director's next release. T4 stays closed.
 - The upload of `pred_PC4_conf_L0_2026-12-07.7z.001` (PC4/12) is not confirmed in the chat yet.
 NeuroState_V2 checkout: `c5a4fbb` (branch `claude/zealous-hawking-8ht0u0`).
 Open problems:
