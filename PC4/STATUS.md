@@ -1,7 +1,12 @@
 # PC4 status
 
-Phase: Study 2 (analysis code and gather; scores in PC4/20)
-Last checkpoint: `19_study2_analysis_code` (DONE, 9 Dec). **No score.** NeuroState_V2 **`01781ba`** (the commit for PC4/20):
+Phase: Study 2 results (T1-T3 opened); follow-ups next
+Last checkpoint: `20_study2_scores` (DONE, 9 Dec). **Study 2 T1-T3 opened once** (team go, DECISIONS 9 Dec) at `01781ba`; gather 210 / 210, 0 problems; one `--scores` run (5.4 min). T4 not computed.
+- **Primary:** T1 AUC `labram_ms` minus `labram`, run A `pre`: **-0.003** (bootstrap -0.007 [-0.033, +0.019]), corrected t -0.11, **p 0.915**, folds better / worse 6 / 8. **LaBraM-MS is not better than LaBraM.**
+- T1 AUC: `labram_ms` 0.641 [0.575, 0.705], `labram` 0.648 [0.581, 0.715]; side variables run A 0.756 [0.692, 0.818].
+- T2 flagged: 0.171 / 0.164; T3 combined: 0.292 / 0.310.
+- Tables in `PC4/units/study2_final_2026-12-09/`; Study 1 and exploratory units unchanged (12 / 12 SHA-256).
+Earlier: `19_study2_analysis_code` (DONE, 9 Dec). **No score.** NeuroState_V2 **`01781ba`** (the commit for PC4/20):
 - New `study2_analysis.py`: gather = `merge --study 2`, refused on any problem or a wrong jobs list (150 confirmation jobs of run A `pre`, optionally + 60 screening); `--scores`: the primary test (`labram_ms` minus `labram`, T1 AUC, corrected t-test, paired bootstrap; one test), T1 rows, T2 / T3, short recordings, screening table, side-variable row run A; T4 not computed.
 - 31 new tests (hand values); suite 524 passed (4 known cbramod failures); Study 1 tools byte-identical to `4963f98` (19 / 19).
 - Archives PC1/23 and PC2/10 received (SHA-256 equal), unpacked into `NS_WORKSPACE\epilepsy\study2_confirmation\` (`pc1\`, `pc2\pred_PC2_s2conf_2026-12-09\`). Gather: **150 / 150, 75 units, one machine per unit, `62a949d`, attention, 0 problems**; with screening 210 / 210.
@@ -120,7 +125,7 @@ Earlier:
 - `02_merge_code` (DONE, 4 Dec)
 - `01_level0_and_checks` (DONE)
 - `00_setup` (DONE): RTX 2060 6 GB, speed 0.53 of PC1.
-Next prompt: `20_study2_scores` (team go recorded in DECISIONS, 9 Dec): run now. Then `21_followups_code`, `22_followups_scores`.
+Next prompt: `21_followups_code` (run now; PC1/24 and PC3/08 wait for it). Then `22_followups_scores` (waits for PC1/24 and PC3/08).
 Waiting for:
 - nothing (T4 stays closed).
 - The upload of `pred_PC4_conf_L0_2026-12-07.7z.001` (PC4/12) is not confirmed in the chat yet.

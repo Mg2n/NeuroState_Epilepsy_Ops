@@ -1,0 +1,44 @@
+{
+ "fake": false,
+ "chosen": {
+  "run": "A",
+  "arm": "pre"
+ },
+ "jobs_expected": 210,
+ "jobs_finished": 210,
+ "by_round": {
+  "s2conf": 150,
+  "s2scr": 60
+ },
+ "confirmation_units": 75,
+ "units_on_one_machine": 80,
+ "by_round_model_machine": {
+  "s2conf/labram/PC1": 45,
+  "s2conf/labram/PC2": 30,
+  "s2conf/labram_ms/PC1": 45,
+  "s2conf/labram_ms/PC2": 30,
+  "s2scr/labram/PC2": 30,
+  "s2scr/labram_ms/PC2": 30
+ },
+ "problems": 0,
+ "superseded": 0,
+ "commits": [
+  "62a949dd288a"
+ ],
+ "pool": "attention",
+ "n_boot": 2000,
+ "boot_seed": 12345,
+ "primary": {
+  "diff_mean": -0.0025789473684210583,
+  "boot_diff": -0.006969696969696959,
+  "boot_lo": -0.03276094276094277,
+  "boot_hi": 0.018632154882154844,
+  "corrected_t": -0.1086335142187858,
+  "corrected_p": 0.9150348219464017,
+  "better": 6,
+  "worse": 8,
+  "n_folds": 15,
+  "auc_a": 0.655780701754386,
+  "auc_b": 0.6583596491228071
+ }
+}

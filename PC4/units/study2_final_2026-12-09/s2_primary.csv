@@ -1,0 +1,2 @@
+family,name,a,b,status,n_folds,auc_a,auc_b,diff_mean,better,worse,corrected_t,corrected_p,significant_0.05,boot_diff,boot_lo,boot_hi,ci_excludes_0,boot_p,n_boot,commit,round
+study2_primary,labram_ms vs labram run A pre,labram_ms/A/pre,labram/A/pre,complete,15,0.655780701754386,0.6583596491228071,-0.0025789473684210583,6,8,-0.1086335142187858,0.9150348219464017,False,-0.006969696969696959,-0.03276094276094277,0.018632154882154844,False,0.606,2000,62a949dd288a,s2conf
