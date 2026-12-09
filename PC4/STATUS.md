@@ -1,7 +1,11 @@
 # PC4 status
 
-Phase: Study 2 results (T1-T3 opened); follow-ups next
-Last checkpoint: `20_study2_scores` (DONE, 9 Dec). **Study 2 T1-T3 opened once** (team go, DECISIONS 9 Dec) at `01781ba`; gather 210 / 210, 0 problems; one `--scores` run (5.4 min). T4 not computed.
+Phase: 9 Dec follow-ups (exploratory): code done, waiting for PC1/24 and PC3/08
+Last checkpoint: `21_followups_code` (DONE, 9 Dec). **No score, no real data read.** NeuroState_V2 **`c5a4fbb`** (the commit for PC1/24, PC3/08, PC4/22):
+- Step 1: the trained weights are kept: `progress.pt` -> `best` (model + attention pool) in every finished job folder at `62a949d`. **Comparison 4 is possible; Holm over 4** (over 3 if any of the 75 jobs is refused).
+- New: `hybrid_vs_labram.py` (comparisons 1-4 + descriptive tables), `ablation_msoff.py` (x_ms = 0, predictions only, run by PC1 / PC3), `cost_table.py`, `s1_labram_ms_s<k>` in `jobs.py` / `stage1.py` (scores nothing), `stage1_eval_predictions.py` (no metric), `seizure_followup.py` (Holm over 2).
+- 56 new tests (hand values); suite 579 passed (4 known cbramod failures); Study 1, Study 2, exploratory tools and stage 1 of eegnet / hybrid / labram byte-identical to `01781ba` (34 / 34 files).
+Earlier: `20_study2_scores` (DONE, 9 Dec). **Study 2 T1-T3 opened once** (team go, DECISIONS 9 Dec) at `01781ba`; gather 210 / 210, 0 problems; one `--scores` run (5.4 min). T4 not computed.
 - **Primary:** T1 AUC `labram_ms` minus `labram`, run A `pre`: **-0.003** (bootstrap -0.007 [-0.033, +0.019]), corrected t -0.11, **p 0.915**, folds better / worse 6 / 8. **LaBraM-MS is not better than LaBraM.**
 - T1 AUC: `labram_ms` 0.641 [0.575, 0.705], `labram` 0.648 [0.581, 0.715]; side variables run A 0.756 [0.692, 0.818].
 - T2 flagged: 0.171 / 0.164; T3 combined: 0.292 / 0.310.
@@ -125,11 +129,11 @@ Earlier:
 - `02_merge_code` (DONE, 4 Dec)
 - `01_level0_and_checks` (DONE)
 - `00_setup` (DONE): RTX 2060 6 GB, speed 0.53 of PC1.
-Next prompt: `21_followups_code` (run now; PC1/24 and PC3/08 wait for it). Then `22_followups_scores` (waits for PC1/24 and PC3/08).
+Next prompt: `22_followups_scores` (waits for PC1/24 and PC3/08: their `_msoff` and `_tusz_eval` folders).
 Waiting for:
-- nothing (T4 stays closed).
+- PC1/24 (ablation seeds 0-1, `s1_labram_ms_s0..4`, eval predictions) and PC3/08 (ablation seeds 2-4). T4 stays closed.
 - The upload of `pred_PC4_conf_L0_2026-12-07.7z.001` (PC4/12) is not confirmed in the chat yet.
-NeuroState_V2 checkout: `01781ba` (branch `claude/zealous-hawking-8ht0u0`).
+NeuroState_V2 checkout: `c5a4fbb` (branch `claude/zealous-hawking-8ht0u0`).
 Open problems:
 - Local archive parts (core: 11 files, 22.7 GB, in `NS_WORKSPACE\epilepsy\transfer_in\package`; patch: 2 files, 3.4 GB, in `transfer_in\patch`): the PC4 user chose to keep the core parts (5 Dec twice, and again at PC4/06 on 6 Dec).
 - D: had 2.3 GB free at PC4/15-18; **158 GB free at PC4/17 (9 Dec)** after the PC4 user freed space. Pytest temp folders go to C:.
