@@ -1,9 +1,14 @@
 # PC1 status
 
-Phase: exploratory follow-ups (Study 1 paper); Study 2 confirmation done
+Phase: 5 (final tests): T4 10-channel copies done
 **6 Dec 2026: PC1 writes no code** (DECISIONS 6 Dec). PC1 runs jobs and data steps only; code faults go to PC4.
 
-Last checkpoint: `24_followup_jobs` DONE (9 Dec 2026).
+Last checkpoint: `25_t4_copies` DONE (10 Dec 2026).
+- **10-channel copies for T4** (DECISIONS 10 Dec), at NeuroState_V2 `ff792f4`: `labram` and `labram_ms` A `pre`, repeat 0, folds 0-4, seeds 0-4 (units `t4_r0_f{0-4}_s{0-4}`, claimed in ops `f435535`). 50 / 50 jobs done in 77 min, one at a time. No validation or T4 number read.
+- **Completeness merge** (staged copy of the 50 t4 folders, `--final`, no scores): 50 / 50, 0 problems.
+- **Predictions:** `predictions/t4/pred_PC1_t4_2026-12-10.7z`, 1 part, SHA-256 `d736709c510e...`.
+
+Before that: `24_followup_jobs` DONE (9 Dec 2026).
 - **Follow-up jobs for PC1's two 9 Dec proposals** (DECISIONS 9 Dec), at NeuroState_V2 `c5a4fbb`. No metric computed or read.
 - **`s1_labram_ms_s0` to `s4`** trained on PC1: all done, no eval scoring, 425 min in total (79-90 min each). Uploaded encrypted to `stage1/s1_labram_ms_s{0..4}_2026-12-09.7z`.
 - **TUSZ eval predictions** for 20 checkpoints (`eegnet`, `hybrid`, `labram`, `labram_ms`, seeds 0-4); every input `.pt` equals its trainer's SHA-256.
@@ -155,14 +160,11 @@ Before that: `07_core_verify_and_upload` DONE (2 Dec 2026).
 
 Next:
 - No PC1 prompt is left without a checkpoint. PC1 is free for the next release.
-- PC3/08 (`_msoff` for seeds 2-4), then PC4/22 scores both 9 Dec follow-ups.
-- **Proposals of 9 Dec** (`PC1/proposals/seizure_detection_microstates_followup.md`, `PC1/proposals/hybrid_vs_labram_followup.md`): approved by the team on 9 Dec (DECISIONS); PC1's jobs done in PC1/24.
-- **Proposal of 8 Dec** (`PC1/proposals/microstates_with_without_eegnet_labram.md`): answered; PC1's part done (PC1/22), scores in PC4/17.
+- T4: PC2/11 (`shallow`, `hybrid` copies), PC4/24 (Level 0 + gather), then PC4/25 opens T4 once.
+- 9 Dec follow-ups: PC1/24 accepted by the director (DECISIONS 9 Dec answers); scored in PC4/22.
 
 Waiting for:
-- The director's answer to PC1/24's two questions (2 CPU `_msoff` folders; `machine` field in `predictions.json`).
 - The next PC1 prompt.
-- Hackathon use of the follow-up numbers only after PC4/22 (DECISIONS 9 Dec).
 
 Kept: the old `*_2026-11-30.7z.*` parts stay in the workspace (the PC1 user's decision, 8 Dec).
 
