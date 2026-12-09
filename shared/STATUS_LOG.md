@@ -9,8 +9,14 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 | PC1 | Mohammed Alqarni | 00-24 (DONE) | none | 10-channel models (later) |
 | PC2 | Abdulrahman Sunni | 00-10 (DONE) | none | nothing |
 | PC3 | Mohammed Alasad | 00-08 (DONE) | none | 10-channel models (later) |
-| PC4 | Nawaf Alghamdi | 00-21 (DONE), 22 | `22_followups_scores`: **run now** | nothing |
+| PC4 | Nawaf Alghamdi | 00-22 (DONE) | none | 10-channel models, then T4 (Study 1 + Study 2) |
 | PC5 | Maan Alghamdi | 00-03 (DONE) | none: "no prompts for PC5 now, contact Nawaf" | team decision |
+
+## 10 Dec 2026, 00:30: follow-ups opened (exploratory)
+
+- PC4/22 DONE. **Hybrid vs LaBraM (Holm over 4, none survives):** hybrid B pre vs labram A pre -0.012 [-0.067, +0.046], p 0.48; side + hybrid vs side +0.010 [-0.015, +0.036], p 0.51; side + labram vs side +0.018 [-0.009, +0.047], p 0.18; hybrid microstate input zero vs as trained: fold t-test -0.014, p 0.39, but pooled bootstrap -0.057 [-0.112, -0.004] (disagree; Holm p decides). Cost: hybrid 83k parameters (with pool), 0.09 s CPU per recording; LaBraM 5.9M, 1.3 s.
+- **Seizure detection (TUSZ eval, 5 seeds, Holm over 2):** hybrid vs eegnet 0.915 vs 0.913, +0.002 [-0.005, +0.012], p 0.64; labram_ms vs labram 0.930 vs 0.933, -0.003 [-0.010, +0.004], p 0.51. Equal at matched operating points. `s1_labram_ms_s0` 0.931 (vs `s1_labram_s0` 0.936). Files: `PC4/units/followups_2026-12-10/`.
+- Left: 10-channel models and T4 (Study 1 + Study 2, once); paper drafting.
 
 ## 10 Dec 2026, 00:05: PC1/24 done; follow-ups ready to open
 
