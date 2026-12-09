@@ -6,11 +6,15 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 
 | PC | Member | Prompts released | Next to run | Waiting for |
 |---|---|---|---|---|
-| PC1 | Mohammed Alqarni | 00-24 (DONE) | none | 10-channel models (later) |
-| PC2 | Abdulrahman Sunni | 00-10 (DONE) | none | nothing |
+| PC1 | Mohammed Alqarni | 00-24 (DONE), 25 | `25_t4_copies` (labram, labram_ms) | PC4/23 |
+| PC2 | Abdulrahman Sunni | 00-10 (DONE), 11 | `11_t4_copies` (shallow, hybrid) | PC4/23 |
 | PC3 | Mohammed Alasad | 00-08 (DONE) | none | 10-channel models (later) |
-| PC4 | Nawaf Alghamdi | 00-22 (DONE) | none | 10-channel models, then T4 (Study 1 + Study 2) |
+| PC4 | Nawaf Alghamdi | 00-22 (DONE), 23-25 | `23_t4_code`: **run now** | 24 after PC1/25 + PC2/11; 25 after paper drafts + team go |
 | PC5 | Maan Alghamdi | 00-03 (DONE) | none: "no prompts for PC5 now, contact Nawaf" | team decision |
+
+## 10 Dec 2026, 00:40: 10-channel copies and T4 released
+
+- Design fixed in DECISIONS 10 Dec before any T4 number. Released PC4/23 (code), PC1/25 (`labram`, `labram_ms`), PC2/11 (`shallow`, `hybrid`), PC4/24 (Level 0 + gather), PC4/25 (open T4 once, after the T1-T3 drafts and a recorded team go). PC3 runs nothing.
 
 ## 10 Dec 2026, 00:30: follow-ups opened (exploratory)
 
