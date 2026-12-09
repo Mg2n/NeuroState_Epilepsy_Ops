@@ -150,7 +150,7 @@ Next:
 - No PC1 prompt is left without a checkpoint.
 - Study 2 confirmation: PC1's part (seeds 0-2) is done; PC2's part (seeds 3-4) is PC2/10.
 - PC1 is free for the next release.
-- **Proposal of 9 Dec** (`PC1/proposals/seizure_detection_microstates_followup.md`): stage 1 `hybrid` vs `eegnet` seizure detection (small gain with microstates), how to report it, and an optional fair exploratory test (needs a team decision: a new TUSZ eval look). Nothing run.
+- **Proposal of 9 Dec** (`PC1/proposals/seizure_detection_microstates_followup.md`): stage 1 `hybrid` vs `eegnet` seizure detection (small gain with microstates), how to report it, an optional fair exploratory test, and a new `s1_labram_ms` seizure job so LaBraM also gets a with vs without answer (needs a team decision: a new TUSZ eval look; code by PC4). Nothing run.
 - **Proposal of 9 Dec** (`PC1/proposals/hybrid_vs_labram_followup.md`): a closer, exploratory look at `hybrid` `pre` (8,370 parameters) next to `labram` `pre` (T1 AUC 0.632 vs 0.643): direct comparison, side variables + model, agreement, cost; optional microstate switch-off test; no rerun. Nothing run.
 - **Proposal of 8 Dec** (`PC1/proposals/microstates_with_without_eegnet_labram.md`): answered. The director approved the EEGNet pair as an exploratory follow-up (option c); Study 2 stays LaBraM only. PC1's part is done (PC1/22); the scores are in PC4/17.
 

@@ -40,6 +40,28 @@ The PC1 user would like to mention this in the paper and at a hackathon. Before 
 
 **Option C: no follow-up.** Leave stage 1 as it is.
 
+### Addition (9 Dec, PC1 user): LaBraM with vs without microstates in seizure detection
+
+**Study 2 will not answer this.** Study 2 tests epilepsy diagnosis (T1). Its `labram_ms` `pre` arm starts from **plain** LaBraM's stage 1 (`s1_labram_s<k>.pt`; `jobs.STAGE1_MODEL`), and its microstate branch starts fresh. So `labram_ms` has never been trained or scored on seizure detection, and no `s1_labram_ms` job exists (`jobs._RE_S1` accepts deep models only).
+
+Today, in seizure detection on TUSZ eval (seed 0, threshold 0.5; PC1/13, PC1/14):
+
+| | `eegnet` | `hybrid` | `labram` | `labram_ms` |
+|---|---|---|---|---|
+| Window AUC | 0.907 | 0.922 | 0.936 | **does not exist** |
+| Event sensitivity | 0.70 | 0.65 | 0.75 | – |
+| False alarms per 24 h | 165 | 68 | 283 | – |
+| Share of alarms that hit a seizure | 0.34 | 0.56 | 0.22 | – |
+
+**Asked for:** a stage 1 job `s1_labram_ms_s<k>`, exploratory, added after Study 1 unblinding:
+- Same recipe as `s1_labram_s<k>`: published LaBraM weights plus a fresh microstate branch (the `labram_ms` model), TUSZ train only, early stopping on TUSZ dev window AUC, study template, same event settings (threshold 0.5, 8 s, any overlap).
+- Scored once on TUSZ eval and compared with `s1_labram_s<k>`. If done for seeds 0-4, use the same comparison as Option B (paired patient bootstrap on the AUC difference, false alarms at matched sensitivity) for both pairs, `hybrid` vs `eegnet` and `labram_ms` vs `labram`.
+- **Code:** PC4 (a new stage 1 job ID and the `labram_ms` stage 1 path; PC1 writes no code). **Runs:** PC1, which holds TUSZ and the stage 1 microstate cache. About 35-50 min per seed on PC1 (`s1_labram_s0` took 34.5 min).
+- **Kept apart from Study 2:** `s1_labram_ms` would be a new checkpoint, never used by any Study 2 job, so Study 2 stays as preregistered.
+- **Also a new TUSZ eval look** beyond the preregistered seed 0, so it needs the team's agreement recorded in DECISIONS.
+
+With this, both pairs (small model and large model) would have a with vs without microstates answer for seizure detection, next to the epilepsy answers (PC4/17 for EEGNet, Study 2 for LaBraM).
+
 ## For the hackathon
 
 Before showing anything outside the five team members, PC1 asks for the director's and team's OK. Shown numbers would be aggregate only (no patient data), the TUH corpus would be cited (rule 6a), and the epilepsy result would be shown next to this one (rule 10). Study 2 scores stay closed until their own prompt.
