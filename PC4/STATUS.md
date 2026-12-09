@@ -1,7 +1,11 @@
 # PC4 status
 
-Phase: 4 (analysis); Study 2 choice; exploratory EEGNet pair (Study 1 paper, DECISIONS 8 Dec)
-Last checkpoint: `17_explore_eegnet_scores` (DONE, 9 Dec). **Exploratory, added after unblinding (DECISIONS 8 Dec)**; run once at `2aec105` (worktree), gather 300 / 300, 75 units, 0 problems.
+Phase: Study 2 (analysis code and gather; scores in PC4/20)
+Last checkpoint: `19_study2_analysis_code` (DONE, 9 Dec). **No score.** NeuroState_V2 **`01781ba`** (the commit for PC4/20):
+- New `study2_analysis.py`: gather = `merge --study 2`, refused on any problem or a wrong jobs list (150 confirmation jobs of run A `pre`, optionally + 60 screening); `--scores`: the primary test (`labram_ms` minus `labram`, T1 AUC, corrected t-test, paired bootstrap; one test), T1 rows, T2 / T3, short recordings, screening table, side-variable row run A; T4 not computed.
+- 31 new tests (hand values); suite 524 passed (4 known cbramod failures); Study 1 tools byte-identical to `4963f98` (19 / 19).
+- Archives PC1/23 and PC2/10 received (SHA-256 equal), unpacked into `NS_WORKSPACE\epilepsy\study2_confirmation\` (`pc1\`, `pc2\pred_PC2_s2conf_2026-12-09\`). Gather: **150 / 150, 75 units, one machine per unit, `62a949d`, attention, 0 problems**; with screening 210 / 210.
+Earlier: `17_explore_eegnet_scores` (DONE, 9 Dec). **Exploratory, added after unblinding (DECISIONS 8 Dec)**; run once at `2aec105` (worktree), gather 300 / 300, 75 units, 0 problems.
 - T1 AUC [95% CI]: hybrid scratch 0.569 [0.500, 0.637], eegnet scratch 0.569 [0.504, 0.633]; hybrid pre 0.626 [0.554, 0.697], eegnet pre 0.637 [0.565, 0.705]; side variables run B 0.725.
 - hybrid vs eegnet: scratch diff -0.007 (bootstrap -0.001 [-0.054, +0.053]), p 0.768; pre -0.013 (-0.011 [-0.044, +0.022]), p 0.432; Holm p 0.863 both. **No benefit from microstates in EEGNet.**
 - Machine check PC2 vs PC3 hybrid (90 jobs, no labels): 0 identical, median r 0.91 (min 0.47); 21 / 90 jobs r < 0.8.
@@ -116,11 +120,11 @@ Earlier:
 - `02_merge_code` (DONE, 4 Dec)
 - `01_level0_and_checks` (DONE)
 - `00_setup` (DONE): RTX 2060 6 GB, speed 0.53 of PC1.
-Next prompt: none yet.
+Next prompt: `20_study2_scores` (team go recorded in DECISIONS, 9 Dec): run now. Then `21_followups_code`, `22_followups_scores`.
 Waiting for:
-- the next prompt (T4 stays closed).
+- nothing (T4 stays closed).
 - The upload of `pred_PC4_conf_L0_2026-12-07.7z.001` (PC4/12) is not confirmed in the chat yet.
-NeuroState_V2 checkout: `4963f98` (branch `claude/zealous-hawking-8ht0u0`).
+NeuroState_V2 checkout: `01781ba` (branch `claude/zealous-hawking-8ht0u0`).
 Open problems:
 - Local archive parts (core: 11 files, 22.7 GB, in `NS_WORKSPACE\epilepsy\transfer_in\package`; patch: 2 files, 3.4 GB, in `transfer_in\patch`): the PC4 user chose to keep the core parts (5 Dec twice, and again at PC4/06 on 6 Dec).
 - D: had 2.3 GB free at PC4/15-18; **158 GB free at PC4/17 (9 Dec)** after the PC4 user freed space. Pytest temp folders go to C:.
