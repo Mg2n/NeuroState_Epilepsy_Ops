@@ -1,9 +1,9 @@
 # PC2 status
 
-Phase: 3 (exploratory EEGNet pair done); Study 2 confirmation next
-Last checkpoint: `09_explore_eegnet_seeds234` DONE (2026-12-09): 180 / 180 `eegnet` and `hybrid` run B jobs (seeds 2-4) at `62a949d`, completeness merge 0 problems (49.4 + 72.6 min); predictions in `predictions/explore_eegnet/` as `pred_PC2_xeeg_2026-12-09.7z`
-Next prompt: `10_study2_confirmation`
-Waiting for: nothing
+Phase: Study 2 confirmation (PC2 part done)
+Last checkpoint: `10_study2_confirmation` DONE (2026-12-09): 60 / 60 `s2conf_` jobs (run A, `pre`, seeds 3-4, 30 units) at `62a949d`, completeness merge 0 problems (108.8 min); predictions uploaded as `pred_PC2_s2conf_2026-12-09.7z`
+Next prompt: none released
+Waiting for: the next release from the director
 Open problems:
 - Local archive parts (37.1 GB) kept; delete whenever the user agrees (allowed by the 4 Dec decision)
 - Patch backup (615 files) kept in `NS_WORKSPACE\epilepsy\patch_backup`
