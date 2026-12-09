@@ -6,11 +6,16 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 
 | PC | Member | Prompts released | Next to run | Waiting for |
 |---|---|---|---|---|
-| PC1 | Mohammed Alqarni | 00-22 (DONE), 23 | `23_study2_confirmation` (running since 8 Dec 23:43) | nothing |
-| PC2 | Abdulrahman Sunni | 00-09 (DONE), 10 | `10_study2_confirmation` (running since 9 Dec ~01:40) | nothing |
+| PC1 | Mohammed Alqarni | 00-23 (DONE) | none | team decisions on PC1's two 9 Dec proposals |
+| PC2 | Abdulrahman Sunni | 00-10 (DONE) | none | nothing |
 | PC3 | Mohammed Alasad | 00-07 (DONE) | none | 10-channel models (later) |
-| PC4 | Nawaf Alghamdi | 00-18 (DONE) | none | Study 2 confirmation (PC1/23, PC2/10), then the Study 2 + T4 prompt |
+| PC4 | Nawaf Alghamdi | 00-18 (DONE), 19, 20 | `19_study2_analysis_code`: **run now** | 20 (scores) waits for the team's go |
 | PC5 | Maan Alghamdi | 00-03 (DONE) | none: "no prompts for PC5 now, contact Nawaf" | team decision |
+
+## 9 Dec 2026, 12:40: Study 2 confirmation complete
+
+- PC1/23 (90 jobs, seeds 0-2, 236 min) and PC2/10 (60 jobs, seeds 3-4, 109 min) DONE: 150 / 150, 0 problems, sent. Released PC4/19 (Study 2 analysis code + gather, no scores) and PC4/20 (scores once, T1-T3, after a recorded **team go**). T4 stays closed until the 10-channel models exist.
+- PC1 posted two proposals (9 Dec): `hybrid_vs_labram_followup.md` and `seizure_detection_microstates_followup.md`. Waiting for the team.
 
 ## 9 Dec 2026, 02:05: EEGNet pair opened (exploratory)
 
