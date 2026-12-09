@@ -6,11 +6,15 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 
 | PC | Member | Prompts released | Next to run | Waiting for |
 |---|---|---|---|---|
-| PC1 | Mohammed Alqarni | 00-23 (DONE) | none | team decisions on PC1's two 9 Dec proposals |
+| PC1 | Mohammed Alqarni | 00-23 (DONE), 24 | `24_followup_jobs` | PC4/21 |
 | PC2 | Abdulrahman Sunni | 00-10 (DONE) | none | nothing |
-| PC3 | Mohammed Alasad | 00-07 (DONE) | none | 10-channel models (later) |
-| PC4 | Nawaf Alghamdi | 00-18 (DONE), 19, 20 | `19_study2_analysis_code`: **run now** | 20 (scores) waits for the team's go |
+| PC3 | Mohammed Alasad | 00-07 (DONE), 08 | `08_ablation_seeds234` | PC4/21 |
+| PC4 | Nawaf Alghamdi | 00-18 (DONE), 19-22 | `19_study2_analysis_code`, then 20 (go given), then 21 | 22 waits for PC1/24 and PC3/08 |
 | PC5 | Maan Alghamdi | 00-03 (DONE) | none: "no prompts for PC5 now, contact Nawaf" | team decision |
+
+## 9 Dec 2026, 12:50: team go for Study 2; PC1's two proposals approved
+
+- Team go (12:33): PC4/20 opens Study 2 T1-T3 after PC4/19. Both PC1 proposals approved as exploratory, with the analysis fixed in DECISIONS 9 Dec. Released PC4/21 (code), PC1/24 (LaBraM-MS stage 1 seeds 0-4, eval predictions, ablation seeds 0-1), PC3/08 (ablation seeds 2-4), PC4/22 (open both once, after Study 2).
 
 ## 9 Dec 2026, 12:40: Study 2 confirmation complete
 
