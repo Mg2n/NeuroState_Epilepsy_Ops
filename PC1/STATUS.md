@@ -1,9 +1,16 @@
 # PC1 status
 
-Phase: Study 2 (confirmation)
+Phase: exploratory follow-ups (Study 1 paper); Study 2 confirmation done
 **6 Dec 2026: PC1 writes no code** (DECISIONS 6 Dec). PC1 runs jobs and data steps only; code faults go to PC4.
 
-Last checkpoint: `23_study2_confirmation` DONE (9 Dec 2026).
+Last checkpoint: `24_followup_jobs` DONE (9 Dec 2026).
+- **Follow-up jobs for PC1's two 9 Dec proposals** (DECISIONS 9 Dec), at NeuroState_V2 `c5a4fbb`. No metric computed or read.
+- **`s1_labram_ms_s0` to `s4`** trained on PC1: all done, no eval scoring, 425 min in total (79-90 min each). Uploaded encrypted to `stage1/s1_labram_ms_s{0..4}_2026-12-09.7z`.
+- **TUSZ eval predictions** for 20 checkpoints (`eegnet`, `hybrid`, `labram`, `labram_ms`, seeds 0-4); every input `.pt` equals its trainer's SHA-256.
+- **Ablation** (`_msoff`) for PC1's 30 `hybrid` B `pre` jobs, seeds 0-1: 28 on the GPU, 2 on the CPU after the GPU self-check refused them (1.35e-04 and 2.43e-04 > 1e-04). Question to the director in the checkpoint.
+- **Predictions:** `predictions/explore_followups/pred_PC1_xfu_2026-12-09.7z`, 1 part, SHA-256 `cbb0d6b44b09...`.
+
+Before that: `23_study2_confirmation` DONE (9 Dec 2026).
 - **Study 2 confirmation, seeds 0-2:** 45 units (`s2conf_r{0-2}_f{0-4}_s{0,1,2}`, claimed in ops `59dbc42`), `labram` and `labram_ms`, run A, `pre`. 90 / 90 jobs done at `62a949d` in 236.3 min.
 - **Completeness merge (Study 2 mode):** 90 / 90, 0 problems. No validation or test number read (rule 14a).
 - **Predictions:** `predictions/pred_PC1_s2conf_2026-12-09.7z`, 1 part, SHA-256 `2197fbb66787...`.
@@ -147,17 +154,15 @@ Before that: `07_core_verify_and_upload` DONE (2 Dec 2026).
 - The folder is shared with exactly the five authorized members.
 
 Next:
-- No PC1 prompt is left without a checkpoint.
-- Study 2 confirmation: PC1's part (seeds 0-2) is done; PC2's part (seeds 3-4) is PC2/10.
-- PC1 is free for the next release.
-- **Proposal of 9 Dec** (`PC1/proposals/seizure_detection_microstates_followup.md`): stage 1 `hybrid` vs `eegnet` seizure detection (small gain with microstates), how to report it, an optional fair exploratory test, and one new `s1_labram_ms_s0` seizure job (like `s1_labram_s0`: above 0.936 or not) (needs a team decision: a new TUSZ eval look; code by PC4). Nothing run.
-- **Proposal of 9 Dec** (`PC1/proposals/hybrid_vs_labram_followup.md`): a closer, exploratory look at `hybrid` `pre` (8,370 parameters) next to `labram` `pre` (T1 AUC 0.632 vs 0.643): direct comparison, side variables + model, agreement, cost; optional microstate switch-off test; no rerun. Nothing run.
-- **Proposal of 8 Dec** (`PC1/proposals/microstates_with_without_eegnet_labram.md`): answered. The director approved the EEGNet pair as an exploratory follow-up (option c); Study 2 stays LaBraM only. PC1's part is done (PC1/22); the scores are in PC4/17.
+- No PC1 prompt is left without a checkpoint. PC1 is free for the next release.
+- PC3/08 (`_msoff` for seeds 2-4), then PC4/22 scores both 9 Dec follow-ups.
+- **Proposals of 9 Dec** (`PC1/proposals/seizure_detection_microstates_followup.md`, `PC1/proposals/hybrid_vs_labram_followup.md`): approved by the team on 9 Dec (DECISIONS); PC1's jobs done in PC1/24.
+- **Proposal of 8 Dec** (`PC1/proposals/microstates_with_without_eegnet_labram.md`): answered; PC1's part done (PC1/22), scores in PC4/17.
 
 Waiting for:
-- The PC4 prompt that opens the Study 2 scores once, with T4.
+- The director's answer to PC1/24's two questions (2 CPU `_msoff` folders; `machine` field in `predictions.json`).
 - The next PC1 prompt.
-- The director's and team's answer to the two 9 Dec proposals (also needed before any hackathon use).
+- Hackathon use of the follow-up numbers only after PC4/22 (DECISIONS 9 Dec).
 
 Kept: the old `*_2026-11-30.7z.*` parts stay in the workspace (the PC1 user's decision, 8 Dec).
 
