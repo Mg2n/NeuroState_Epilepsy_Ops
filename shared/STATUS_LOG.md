@@ -6,11 +6,16 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 
 | PC | Member | Prompts released | Next to run | Waiting for |
 |---|---|---|---|---|
-| PC1 | Mohammed Alqarni | 00-23 (DONE), 24 | `24_followup_jobs` | PC4/21 |
+| PC1 | Mohammed Alqarni | 00-23 (DONE), 24 | `24_followup_jobs`: **run now** | nothing |
 | PC2 | Abdulrahman Sunni | 00-10 (DONE) | none | nothing |
-| PC3 | Mohammed Alasad | 00-07 (DONE), 08 | `08_ablation_seeds234` | PC4/21 |
-| PC4 | Nawaf Alghamdi | 00-18 (DONE), 19-22 | `19_study2_analysis_code`, then 20 (go given), then 21 | 22 waits for PC1/24 and PC3/08 |
+| PC3 | Mohammed Alasad | 00-07 (DONE), 08 | `08_ablation_seeds234`: **run now** | nothing |
+| PC4 | Nawaf Alghamdi | 00-21 (DONE), 22 | none now | 22 waits for PC1/24 and PC3/08 |
 | PC5 | Maan Alghamdi | 00-03 (DONE) | none: "no prompts for PC5 now, contact Nawaf" | team decision |
+
+## 9 Dec 2026, 15:55: Study 2 result opened
+
+- PC4/19 DONE (`01781ba`), PC4/20 DONE (one scored run): **primary, `labram_ms` minus `labram`, T1 AUC, run A `pre`: -0.003, bootstrap -0.007 [-0.033, +0.019], t -0.11, p 0.915; 6 / 8 folds better / worse.** LaBraM-MS is not better than LaBraM; a gain above about 0.02 is excluded. T1: 0.641 vs 0.648; side variables 0.756. T2 0.171 vs 0.164; T3 combined 0.292 vs 0.310. Files: `PC4/units/study2_final_2026-12-09/`. T4 closed.
+- PC4/21 DONE (`c5a4fbb`): trained weights are kept, so comparison 4 (ablation) is possible; Holm over 4. PC1/24 and PC3/08 may run.
 
 ## 9 Dec 2026, 12:50: team go for Study 2; PC1's two proposals approved
 
