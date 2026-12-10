@@ -1,7 +1,7 @@
 # PC2 status
 
-Phase: Study 2 confirmation (PC2 part done)
-Last checkpoint: `10_study2_confirmation` DONE (2026-12-09): 60 / 60 `s2conf_` jobs (run A, `pre`, seeds 3-4, 30 units) at `62a949d`, completeness merge 0 problems (108.8 min); predictions uploaded as `pred_PC2_s2conf_2026-12-09.7z`
+Phase: 5 (final tests): T4 copies done
+Last checkpoint: `11_t4_copies` DONE (2026-12-10): 50 / 50 10-channel t4 jobs (`shallow` A, `hybrid` B, scratch) at `ff792f4`, completeness merge 0 problems (17.3 min); predictions uploaded as `pred_PC2_t4_2026-12-10.7z` to `predictions/t4/`
 Next prompt: none released
 Waiting for: the next release from the director
 Open problems:
