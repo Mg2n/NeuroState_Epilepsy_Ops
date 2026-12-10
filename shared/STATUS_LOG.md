@@ -6,11 +6,15 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 
 | PC | Member | Prompts released | Next to run | Waiting for |
 |---|---|---|---|---|
-| PC1 | Mohammed Alqarni | 00-25 (DONE) | none | nothing |
+| PC1 | Mohammed Alqarni | 00-25 (DONE), 26 | `26_paper_drafts`: **run now** | nothing |
 | PC2 | Abdulrahman Sunni | 00-11 (DONE) | none | nothing |
 | PC3 | Mohammed Alasad | 00-08 (DONE) | none | 10-channel models (later) |
 | PC4 | Nawaf Alghamdi | 00-24 (DONE), 25 | none now | 25 after the T1-T3 drafts + team go |
 | PC5 | Maan Alghamdi | 00-03 (DONE) | none: "no prompts for PC5 now, contact Nawaf" | team decision |
+
+## 10 Dec 2026, 15:15: PC1 writes the paper drafts
+
+- Team decision: PC1 drafts both papers (T1-T3) with read access to every opened result (DECISIONS 10 Dec). Released PC1/26. T4 stays sealed until the drafts exist and the team's go is recorded.
 
 ## 10 Dec 2026, 15:10: all T4 jobs ready
 
