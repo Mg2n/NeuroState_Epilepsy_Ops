@@ -1,0 +1,59 @@
+{
+  "n_jobs": 125,
+  "commit": "ff792f486330d10b02a693babd2c3936de7af3fb",
+  "split_lock_sha256": "576f979556c24cf2554b748569f7970df2ae692bf5f3563e8e5efd1b91ae08d9",
+  "models": {
+    "spectral_gbm": {
+      "run": "A",
+      "arm": "scratch",
+      "n_jobs": 25,
+      "machines": [
+        "PC4"
+      ]
+    },
+    "shallow": {
+      "run": "A",
+      "arm": "scratch",
+      "n_jobs": 25,
+      "machines": [
+        "PC2"
+      ]
+    },
+    "hybrid": {
+      "run": "B",
+      "arm": "scratch",
+      "n_jobs": 25,
+      "machines": [
+        "PC2"
+      ]
+    },
+    "labram": {
+      "run": "A",
+      "arm": "pre",
+      "n_jobs": 25,
+      "machines": [
+        "PC1"
+      ]
+    },
+    "labram_ms": {
+      "run": "A",
+      "arm": "pre",
+      "n_jobs": 25,
+      "machines": [
+        "PC1"
+      ]
+    }
+  },
+  "n_units": 100,
+  "n_t4_patients": 316,
+  "n_t4_patients_by_group": {
+    "nigeria": 219,
+    "guinea_bissau": 97
+  },
+  "n_t4_in_package": 317,
+  "t4_without_windows": [
+    1
+  ],
+  "template10_sha256": "d8801265960c862097e2b20c112aceffede17fda723f5591923d3416c20901d5",
+  "superseded_by_rerun": []
+}

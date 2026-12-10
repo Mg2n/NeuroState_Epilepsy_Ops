@@ -1,0 +1,4 @@
+a,b,subset,n,n_epilepsy,n_other,diff,lo,hi,n_boot
+labram_ms,labram,nigeria,219,127,92,-0.051352,-0.078828,-0.027046,2000
+labram_ms,labram,guinea_bissau,97,51,46,0.002984,-0.032822,0.037948,2000
+labram_ms,labram,both,316,178,138,-0.034319,-0.058546,-0.010910,2000

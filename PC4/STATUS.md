@@ -1,7 +1,11 @@
 # PC4 status
 
-Phase: 5 (final tests): all 125 t4 jobs gathered (PC4/24); T4 closed until the team's go
-Last checkpoint: `24_t4_level0` (DONE, 10 Dec). **No T4 or validation number.** At `ff792f4`:
+Phase: 5 (final tests): T4 opened once (PC4/25); all PC4 prompts done
+Last checkpoint: `25_t4_scores` (DONE, 10 Dec). **T4 opened once** (team go 10 Dec 15:20, before the T1-T3 drafts: recorded deviation) at `ff792f4`; gather 125 / 125, 0 refusals; one `--scores` run; 0 unscored (316; 1 of 317 not scorable); earlier units 42 / 42 unchanged.
+- T4 AUC both sites [95% CI]: spectral_gbm 0.627 [0.567, 0.688]; shallow 0.624 [0.563, 0.684]; hybrid 0.646 [0.585, 0.706]; labram 0.582 [0.513, 0.643]; labram_ms 0.547 [0.477, 0.611]. Nigeria higher than Guinea-Bissau for every model; balanced accuracy 0.50-0.58 (thresholds from TUEP validation transfer poorly; hybrid's operating point differs by site).
+- Study 2 pair (secondary, no test): labram_ms - labram -0.034 [-0.059, -0.011] both; Nigeria -0.051 [-0.079, -0.027]; Guinea-Bissau +0.003 [-0.033, +0.038].
+- Tables in `PC4/units/t4_final_2026-12-10/`.
+Earlier: `24_t4_level0` (DONE, 10 Dec). **No T4 or validation number.** At `ff792f4`:
 - 25 Level 0 `t4_spectral_gbm_A_r0_f<f>_s<k>_scratch` jobs done on PC4 (53 s wall; fit 135-136, val 24, T4 316) in `NS_WORKSPACE\epilepsy\t4\pc4\`.
 - Archives PC1/25 (`d736709c510e`) and PC2/11 (`8a9e232c8bb6`) SHA-256 equal; unpacked into `t4\pc1\`, `t4\pc2\`.
 - `t4_analysis` without scores: **125 / 125, 0 refusals**, one commit, 100 units (none split), T4 316 (Nigeria 219, Guinea-Bissau 97; 1 of 317 not scorable); completeness merge `--final` 0 problems. Report in `PC4/units/t4_gather_2026-12-10/`.
@@ -144,9 +148,9 @@ Earlier:
 - `02_merge_code` (DONE, 4 Dec)
 - `01_level0_and_checks` (DONE)
 - `00_setup` (DONE): RTX 2060 6 GB, speed 0.53 of PC1.
-Next prompt: PC4/25 (open T4 once) only after the T1-T3 drafts and a "Team go for T4" entry in DECISIONS.
+Next prompt: none released after 25 (waiting for the director).
 Waiting for:
-- the T1-T3 paper drafts and the team's go for T4. T4 stays closed.
+- the director's next release.
 - The upload of `pred_PC4_conf_L0_2026-12-07.7z.001` (PC4/12) is not confirmed in the chat yet.
 NeuroState_V2 checkout: `ff792f4` (branch `claude/zealous-hawking-8ht0u0`).
 Open problems:
