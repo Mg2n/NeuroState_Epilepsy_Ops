@@ -9,8 +9,12 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 | PC1 | Mohammed Alqarni | 00-25 (DONE) | none | nothing |
 | PC2 | Abdulrahman Sunni | 00-11 (DONE) | none | nothing |
 | PC3 | Mohammed Alasad | 00-08 (DONE) | none | 10-channel models (later) |
-| PC4 | Nawaf Alghamdi | 00-23 (DONE), 24, 25 | `24_t4_level0`: **run now** | 25 after the T1-T3 drafts + team go |
+| PC4 | Nawaf Alghamdi | 00-24 (DONE), 25 | none now | 25 after the T1-T3 drafts + team go |
 | PC5 | Maan Alghamdi | 00-03 (DONE) | none: "no prompts for PC5 now, contact Nawaf" | team decision |
+
+## 10 Dec 2026, 15:10: all T4 jobs ready
+
+- PC4/24 DONE: 25 / 25 Level 0 `t4` jobs; gather of all 125 `t4` jobs without scores: 0 refusals, one commit `ff792f4`, 100 units each on one machine. **Every experiment is trained.** T4 (PC4/25) waits for the T1-T3 paper drafts and the team's go.
 
 ## 10 Dec 2026, 15:00: T4 copies trained
 
