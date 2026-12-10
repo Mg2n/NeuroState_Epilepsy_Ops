@@ -1,7 +1,11 @@
 # PC4 status
 
-Phase: 5 (final tests): T4 10-channel copies, code done (PC4/23)
-Last checkpoint: `23_t4_code` (DONE, 10 Dec). **No real T4 row read, no T4 or validation number.** NeuroState_V2 **`ff792f4`** (`ff792f486330d10b02a693babd2c3936de7af3fb`) = **the commit for every t4 job (PC1/25, PC2/11, PC4/24) and for t4_analysis in PC4/24-25**:
+Phase: 5 (final tests): all 125 t4 jobs gathered (PC4/24); T4 closed until the team's go
+Last checkpoint: `24_t4_level0` (DONE, 10 Dec). **No T4 or validation number.** At `ff792f4`:
+- 25 Level 0 `t4_spectral_gbm_A_r0_f<f>_s<k>_scratch` jobs done on PC4 (53 s wall; fit 135-136, val 24, T4 316) in `NS_WORKSPACE\epilepsy\t4\pc4\`.
+- Archives PC1/25 (`d736709c510e`) and PC2/11 (`8a9e232c8bb6`) SHA-256 equal; unpacked into `t4\pc1\`, `t4\pc2\`.
+- `t4_analysis` without scores: **125 / 125, 0 refusals**, one commit, 100 units (none split), T4 316 (Nigeria 219, Guinea-Bissau 97; 1 of 317 not scorable); completeness merge `--final` 0 problems. Report in `PC4/units/t4_gather_2026-12-10/`.
+Earlier: `23_t4_code` (DONE, 10 Dec). **No real T4 row read, no T4 or validation number.** NeuroState_V2 **`ff792f4`** (`ff792f486330d10b02a693babd2c3936de7af3fb`) = **the commit for every t4 job (PC1/25, PC2/11, PC4/24) and for t4_analysis in PC4/24-25**:
 - Step 1 passed: windows10 for every fit / val / T1 patient of runs A and B (same as windows19); T4 = 317 patients, 316 with windows10 (1 Nigeria patient without windows, PC1/06: left out and counted; director question in the checkpoint).
 - 10-channel template: study template restricted to F7 F3 F4 F8 T3 T4 T5 T6 O1 O2, mean-referenced, unit norm, rounded to 10 decimals; **TEMPLATE10_SHA256 `d8801265960c862097e2b20c112aceffede17fda723f5591923d3416c20901d5`**.
 - pre start: the 19-channel `s1_labram_s<k>.pt` loads unchanged (one position-embedding table for all electrodes; the 10 channels use their own rows); head, attention pool and labram_ms's microstate branch fresh.
@@ -140,9 +144,9 @@ Earlier:
 - `02_merge_code` (DONE, 4 Dec)
 - `01_level0_and_checks` (DONE)
 - `00_setup` (DONE): RTX 2060 6 GB, speed 0.53 of PC1.
-Next prompt: PC4/24 (25 Level 0 t4 jobs + gather without scores) once PC1/25 and PC2/11 are DONE; PC4/25 (open T4 once) only after the T1-T3 drafts and a "Team go for T4" entry in DECISIONS.
+Next prompt: PC4/25 (open T4 once) only after the T1-T3 drafts and a "Team go for T4" entry in DECISIONS.
 Waiting for:
-- PC1/25 and PC2/11 (t4 copies at `ff792f4`); the director's answer on the T4 patient without windows. T4 stays closed.
+- the T1-T3 paper drafts and the team's go for T4. T4 stays closed.
 - The upload of `pred_PC4_conf_L0_2026-12-07.7z.001` (PC4/12) is not confirmed in the chat yet.
 NeuroState_V2 checkout: `ff792f4` (branch `claude/zealous-hawking-8ht0u0`).
 Open problems:
