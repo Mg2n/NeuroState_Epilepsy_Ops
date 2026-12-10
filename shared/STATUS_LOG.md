@@ -6,11 +6,15 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 
 | PC | Member | Prompts released | Next to run | Waiting for |
 |---|---|---|---|---|
-| PC1 | Mohammed Alqarni | 00-24 (DONE), 25 | `25_t4_copies` (labram, labram_ms): **run now** | nothing |
-| PC2 | Abdulrahman Sunni | 00-10 (DONE), 11 | `11_t4_copies` (shallow, hybrid): **run now** | nothing |
+| PC1 | Mohammed Alqarni | 00-25 (DONE) | none | nothing |
+| PC2 | Abdulrahman Sunni | 00-11 (DONE) | none | nothing |
 | PC3 | Mohammed Alasad | 00-08 (DONE) | none | 10-channel models (later) |
-| PC4 | Nawaf Alghamdi | 00-23 (DONE), 24, 25 | none now | 24 after PC1/25 + PC2/11; 25 after paper drafts + team go |
+| PC4 | Nawaf Alghamdi | 00-23 (DONE), 24, 25 | `24_t4_level0`: **run now** | 25 after the T1-T3 drafts + team go |
 | PC5 | Maan Alghamdi | 00-03 (DONE) | none: "no prompts for PC5 now, contact Nawaf" | team decision |
+
+## 10 Dec 2026, 15:00: T4 copies trained
+
+- PC1/25 DONE (50 / 50 `labram` + `labram_ms`, 77 min, 0 problems, `d736709c510e`). PC2/11 DONE (50 / 50 `shallow` + `hybrid`, 17 min, 0 problems). All at `ff792f4`, no score read. PC4/24 (Level 0 + gather) may run.
 
 ## 10 Dec 2026, 01:15: PC4/23 done; T4 copies may run
 
