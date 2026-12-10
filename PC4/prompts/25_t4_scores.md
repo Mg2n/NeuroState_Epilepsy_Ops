@@ -1,7 +1,7 @@
 # PC4 / 25: open T4 once (Study 1 and Study 2)
 
 Phase: 5 (final tests)
-Depends on: `PC4/checkpoints/24_t4_level0.md` (DONE); `shared/DECISIONS.md` has an entry "Team go for T4"
+Depends on: `PC4/checkpoints/24_t4_level0.md` (DONE); `shared/DECISIONS.md` has an entry "Team go for T4" (10 Dec; opened before the T1-T3 drafts, recorded deviation)
 Writes code to: nothing
 
 ## Goal

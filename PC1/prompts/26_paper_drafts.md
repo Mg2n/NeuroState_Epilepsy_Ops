@@ -6,13 +6,13 @@ Writes code to: nothing (text only; figures from aggregate files are allowed)
 
 ## Goal
 
-Write two full manuscript drafts in Markdown, from the results already opened, so that T4 can be opened afterwards (preregistration: "after T1-T3 are written up"). **No new result is computed and no T4 number exists yet**: every T4 cell is written `[T4: pending PC4/25]`.
+Write two full manuscript drafts in Markdown, from the results already opened, so that T4 can be opened afterwards (preregistration: "after T1-T3 are written up"). **No new result is computed.** T4 is opened by PC4/25 in parallel (team go 10 Dec, recorded deviation): if `PC4/units/t4_final_*` exists when you write, fill the T4 cells and **one** T4 paragraph per paper from it, and add the deviation sentence (T4 opened before the T1-T3 write-up; T1-T3 results were fixed and committed before). Otherwise write `[T4: pending PC4/25]`. Never change T1-T3 text because of T4.
 
 ## You may read (full read access, decided 10 Dec)
 
 - `shared/` (PREREGISTRATION, STUDY2_PREREGISTRATION, DECISIONS, PLAN, INTERFACES, STATUS_LOG).
 - Every checkpoint of every PC.
-- Result files: `PC4/units/study1_final_2026-12-08/`, `study2_final_2026-12-09/`, `explore_eegnet_2026-12-09/`, `followups_2026-12-10/`, `choice_scr_2026-12-07.json`, `choice_s2scr_2026-12-08.json`.
+- Result files: `PC4/units/t4_final_*` (when it exists), `PC4/units/study1_final_2026-12-08/`, `study2_final_2026-12-09/`, `explore_eegnet_2026-12-09/`, `followups_2026-12-10/`, `choice_scr_2026-12-07.json`, `choice_s2scr_2026-12-08.json`.
 - Every number in a draft must come from one of these files; cite the file in an HTML comment beside the table (`<!-- source: ... -->`). If a number you want is not there, write `[number needed: ...]` instead of computing it.
 
 ## Output (in `PC1/drafts/`)

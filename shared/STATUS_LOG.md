@@ -9,8 +9,12 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 | PC1 | Mohammed Alqarni | 00-25 (DONE), 26 | `26_paper_drafts`: **run now** | nothing |
 | PC2 | Abdulrahman Sunni | 00-11 (DONE) | none | nothing |
 | PC3 | Mohammed Alasad | 00-08 (DONE) | none | 10-channel models (later) |
-| PC4 | Nawaf Alghamdi | 00-24 (DONE), 25 | none now | 25 after the T1-T3 drafts + team go |
+| PC4 | Nawaf Alghamdi | 00-24 (DONE), 25 | `25_t4_scores`: **run now** (team go 10 Dec 15:20) | nothing |
 | PC5 | Maan Alghamdi | 00-03 (DONE) | none: "no prompts for PC5 now, contact Nawaf" | team decision |
+
+## 10 Dec 2026, 15:25: team go for T4 (before the drafts)
+
+- Team go recorded; T4 opened before the T1-T3 write-up = recorded deviation, disclosed (DECISIONS 10 Dec). T1-T3 results were committed with SHA-256s before. PC4/25 may run now; PC1/26 runs in parallel and fills T4 cells if the results exist.
 
 ## 10 Dec 2026, 15:15: PC1 writes the paper drafts
 
