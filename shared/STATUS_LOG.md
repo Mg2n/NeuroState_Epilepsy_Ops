@@ -9,8 +9,13 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 | PC1 | Mohammed Alqarni | 00-25 (DONE), 26 | `26_paper_drafts`: **run now** | nothing |
 | PC2 | Abdulrahman Sunni | 00-11 (DONE) | none | nothing |
 | PC3 | Mohammed Alasad | 00-08 (DONE) | none | 10-channel models (later) |
-| PC4 | Nawaf Alghamdi | 00-24 (DONE), 25 | `25_t4_scores`: **run now** (team go 10 Dec 15:20) | nothing |
+| PC4 | Nawaf Alghamdi | 00-25 (DONE) | none | nothing: all preregistered analyses done |
 | PC5 | Maan Alghamdi | 00-03 (DONE) | none: "no prompts for PC5 now, contact Nawaf" | team decision |
+
+## 10 Dec 2026, 15:45: T4 opened, all preregistered tests done
+
+- PC4/25 DONE (one run, T1-T3 files unchanged 42 / 42). T4 = 316 (Nigeria 219, Guinea-Bissau 97), 10-channel copies, AUC both sites [95% CI]: spectral_gbm 0.627 [0.567, 0.688]; shallow 0.624 [0.563, 0.684]; hybrid 0.646 [0.585, 0.706]; labram 0.582 [0.513, 0.643]; labram_ms 0.547 [0.477, 0.611]. Balanced accuracy 0.50-0.58 (validation thresholds don't transfer). Study 2 pair on T4 (descriptive): labram_ms - labram -0.034 [-0.059, -0.011] both sites (Nigeria -0.051, Guinea-Bissau +0.003). Every model better on Nigeria than Guinea-Bissau. Files: `PC4/units/t4_final_2026-12-10/`.
+- PC1 posted `PC1/proposals/hackathon_claims.md` (director comments in chat, 10 Dec).
 
 ## 10 Dec 2026, 15:25: team go for T4 (before the drafts)
 
