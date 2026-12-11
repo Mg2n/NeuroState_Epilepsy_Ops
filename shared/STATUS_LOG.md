@@ -9,8 +9,12 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 | PC1 | Mohammed Alqarni | 00-25 (DONE), 26 | `26_paper_drafts`: **run now** | nothing |
 | PC2 | Abdulrahman Sunni | 00-11 (DONE) | none | nothing |
 | PC3 | Mohammed Alasad | 00-08 (DONE) | none | 10-channel models (later) |
-| PC4 | Nawaf Alghamdi | 00-25 (DONE), 26 | `26_study1_missing_secondaries`: **run now** | nothing |
+| PC4 | Nawaf Alghamdi | 00-26 (DONE) | none | nothing: every preregistered analysis is reported |
 | PC5 | Maan Alghamdi | 00-03 (DONE) | none: "no prompts for PC5 now, contact Nawaf" | team decision |
+
+## 11 Dec 2026, 18:20: missing secondaries scored
+
+- PC4/26 DONE (`dc699a1`, one scored run, earlier files 48 / 48 unchanged). T1 AUC A / B / C: `labram` `rand` 0.552 / 0.581 / 0.554 (below `scratch` 0.607 / 0.626 / 0.566 and `pre` 0.629 / 0.643 / 0.577 every run; descriptive). Koenig 2002 features 0.563 / 0.590 / 0.497 vs study-template features 0.537 / 0.581 / 0.482. Screening jobs only. Files: `PC4/units/study1_secondaries_2026-12-11/`. Every preregistered analysis of both studies is now reported.
 
 ## 11 Dec 2026, 15:20: two missing Study 1 secondaries
 
