@@ -9,8 +9,12 @@ Newest entry first. The director updates this after reading the checkpoints. PCs
 | PC1 | Mohammed Alqarni | 00-25 (DONE), 26 | `26_paper_drafts`: **run now** | nothing |
 | PC2 | Abdulrahman Sunni | 00-11 (DONE) | none | nothing |
 | PC3 | Mohammed Alasad | 00-08 (DONE) | none | 10-channel models (later) |
-| PC4 | Nawaf Alghamdi | 00-25 (DONE) | none | nothing: all preregistered analyses done |
+| PC4 | Nawaf Alghamdi | 00-25 (DONE), 26 | `26_study1_missing_secondaries`: **run now** | nothing |
 | PC5 | Maan Alghamdi | 00-03 (DONE) | none: "no prompts for PC5 now, contact Nawaf" | team decision |
+
+## 11 Dec 2026, 15:20: two missing Study 1 secondaries
+
+- From PC1's request: `labram` `rand` and Koenig 2002 features were preregistered secondaries but never scored on T1. Released PC4/26 (no training, descriptive, new folder; disclosed as scored after T1-T4 were opened). The side-variable model and dataset detector were already reported (`PC4/shortcut_checks/RESULTS.md`).
 
 ## 10 Dec 2026, 15:45: T4 opened, all preregistered tests done
 
