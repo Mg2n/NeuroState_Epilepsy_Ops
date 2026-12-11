@@ -1,0 +1,240 @@
+{
+ "label": "Preregistered secondary, descriptive, scored 11 Dec after T1-T4 were opened; screening jobs (1 repeat, 1 seed)",
+ "study1": {
+  "fake": false,
+  "jobs_expected": 780,
+  "jobs_finished": 780,
+  "by_round": {
+   "conf": 525,
+   "l0": 60,
+   "scr": 195
+  },
+  "late_fusion_folds": 30,
+  "problems": 0,
+  "superseded": 70,
+  "commit_equivalence_used": 0,
+  "commits": [
+   "62a949dd288a (level 0)",
+   "62a949dd288a (level 1)",
+   "62a949dd288a (level 2)",
+   "62a949dd288a (level 3)",
+   "e4ea966c9f4f (level 0)"
+  ]
+ },
+ "jobs_used": 75,
+ "versions": {
+  "labram/A/rand": {
+   "jobs": [
+    "scr_labram_A_r0_f0_s0_rand_rerun1",
+    "scr_labram_A_r0_f1_s0_rand_rerun1",
+    "scr_labram_A_r0_f2_s0_rand_rerun1",
+    "scr_labram_A_r0_f3_s0_rand_rerun1",
+    "scr_labram_A_r0_f4_s0_rand_rerun1"
+   ],
+   "commit": "62a949dd288a06b5516c199418c777c286b813c1",
+   "machines": [
+    "PC1",
+    "PC2",
+    "PC3"
+   ]
+  },
+  "labram/B/rand": {
+   "jobs": [
+    "scr_labram_B_r0_f0_s0_rand_rerun1",
+    "scr_labram_B_r0_f1_s0_rand_rerun1",
+    "scr_labram_B_r0_f2_s0_rand_rerun1",
+    "scr_labram_B_r0_f3_s0_rand_rerun1",
+    "scr_labram_B_r0_f4_s0_rand_rerun1"
+   ],
+   "commit": "62a949dd288a06b5516c199418c777c286b813c1",
+   "machines": [
+    "PC1",
+    "PC2",
+    "PC3"
+   ]
+  },
+  "labram/C/rand": {
+   "jobs": [
+    "scr_labram_C_r0_f0_s0_rand_rerun1",
+    "scr_labram_C_r0_f1_s0_rand_rerun1",
+    "scr_labram_C_r0_f2_s0_rand_rerun1",
+    "scr_labram_C_r0_f3_s0_rand_rerun1",
+    "scr_labram_C_r0_f4_s0_rand_rerun1"
+   ],
+   "commit": "62a949dd288a06b5516c199418c777c286b813c1",
+   "machines": [
+    "PC1",
+    "PC2",
+    "PC3"
+   ]
+  },
+  "labram/A/scratch": {
+   "jobs": [
+    "scr_labram_A_r0_f0_s0_scratch_rerun1",
+    "scr_labram_A_r0_f1_s0_scratch_rerun1",
+    "scr_labram_A_r0_f2_s0_scratch_rerun1",
+    "scr_labram_A_r0_f3_s0_scratch_rerun1",
+    "scr_labram_A_r0_f4_s0_scratch_rerun1"
+   ],
+   "commit": "62a949dd288a06b5516c199418c777c286b813c1",
+   "machines": [
+    "PC1",
+    "PC2",
+    "PC3"
+   ]
+  },
+  "labram/B/scratch": {
+   "jobs": [
+    "scr_labram_B_r0_f0_s0_scratch_rerun1",
+    "scr_labram_B_r0_f1_s0_scratch_rerun1",
+    "scr_labram_B_r0_f2_s0_scratch_rerun1",
+    "scr_labram_B_r0_f3_s0_scratch_rerun1",
+    "scr_labram_B_r0_f4_s0_scratch_rerun1"
+   ],
+   "commit": "62a949dd288a06b5516c199418c777c286b813c1",
+   "machines": [
+    "PC1",
+    "PC2",
+    "PC3"
+   ]
+  },
+  "labram/C/scratch": {
+   "jobs": [
+    "scr_labram_C_r0_f0_s0_scratch_rerun1",
+    "scr_labram_C_r0_f1_s0_scratch_rerun1",
+    "scr_labram_C_r0_f2_s0_scratch_rerun1",
+    "scr_labram_C_r0_f3_s0_scratch_rerun1",
+    "scr_labram_C_r0_f4_s0_scratch_rerun1"
+   ],
+   "commit": "62a949dd288a06b5516c199418c777c286b813c1",
+   "machines": [
+    "PC1",
+    "PC2",
+    "PC3"
+   ]
+  },
+  "labram/A/pre": {
+   "jobs": [
+    "scr_labram_A_r0_f0_s0_pre_rerun1",
+    "scr_labram_A_r0_f1_s0_pre_rerun1",
+    "scr_labram_A_r0_f2_s0_pre_rerun1",
+    "scr_labram_A_r0_f3_s0_pre_rerun1",
+    "scr_labram_A_r0_f4_s0_pre_rerun1"
+   ],
+   "commit": "62a949dd288a06b5516c199418c777c286b813c1",
+   "machines": [
+    "PC1",
+    "PC2",
+    "PC3"
+   ]
+  },
+  "labram/B/pre": {
+   "jobs": [
+    "scr_labram_B_r0_f0_s0_pre_rerun1",
+    "scr_labram_B_r0_f1_s0_pre_rerun1",
+    "scr_labram_B_r0_f2_s0_pre_rerun1",
+    "scr_labram_B_r0_f3_s0_pre_rerun1",
+    "scr_labram_B_r0_f4_s0_pre_rerun1"
+   ],
+   "commit": "62a949dd288a06b5516c199418c777c286b813c1",
+   "machines": [
+    "PC1",
+    "PC2",
+    "PC3"
+   ]
+  },
+  "labram/C/pre": {
+   "jobs": [
+    "scr_labram_C_r0_f0_s0_pre_rerun1",
+    "scr_labram_C_r0_f1_s0_pre_rerun1",
+    "scr_labram_C_r0_f2_s0_pre_rerun1",
+    "scr_labram_C_r0_f3_s0_pre_rerun1",
+    "scr_labram_C_r0_f4_s0_pre_rerun1"
+   ],
+   "commit": "62a949dd288a06b5516c199418c777c286b813c1",
+   "machines": [
+    "PC1",
+    "PC2",
+    "PC3"
+   ]
+  },
+  "microstates_koenig_lr/A/-": {
+   "jobs": [
+    "l0_microstates_koenig_lr_A_r0_f0_rerun1",
+    "l0_microstates_koenig_lr_A_r0_f1_rerun1",
+    "l0_microstates_koenig_lr_A_r0_f2_rerun1",
+    "l0_microstates_koenig_lr_A_r0_f3_rerun1",
+    "l0_microstates_koenig_lr_A_r0_f4_rerun1"
+   ],
+   "commit": "62a949dd288a06b5516c199418c777c286b813c1",
+   "machines": [
+    "PC4"
+   ]
+  },
+  "microstates_koenig_lr/B/-": {
+   "jobs": [
+    "l0_microstates_koenig_lr_B_r0_f0_rerun1",
+    "l0_microstates_koenig_lr_B_r0_f1_rerun1",
+    "l0_microstates_koenig_lr_B_r0_f2_rerun1",
+    "l0_microstates_koenig_lr_B_r0_f3_rerun1",
+    "l0_microstates_koenig_lr_B_r0_f4_rerun1"
+   ],
+   "commit": "62a949dd288a06b5516c199418c777c286b813c1",
+   "machines": [
+    "PC4"
+   ]
+  },
+  "microstates_koenig_lr/C/-": {
+   "jobs": [
+    "l0_microstates_koenig_lr_C_r0_f0_rerun1",
+    "l0_microstates_koenig_lr_C_r0_f1_rerun1",
+    "l0_microstates_koenig_lr_C_r0_f2_rerun1",
+    "l0_microstates_koenig_lr_C_r0_f3_rerun1",
+    "l0_microstates_koenig_lr_C_r0_f4_rerun1"
+   ],
+   "commit": "62a949dd288a06b5516c199418c777c286b813c1",
+   "machines": [
+    "PC4"
+   ]
+  },
+  "microstates_lr/A/-": {
+   "jobs": [
+    "l0_microstates_lr_A_r0_f0_rerun1",
+    "l0_microstates_lr_A_r0_f1_rerun1",
+    "l0_microstates_lr_A_r0_f2_rerun1",
+    "l0_microstates_lr_A_r0_f3_rerun1",
+    "l0_microstates_lr_A_r0_f4_rerun1"
+   ],
+   "commit": "62a949dd288a06b5516c199418c777c286b813c1",
+   "machines": [
+    "PC4"
+   ]
+  },
+  "microstates_lr/B/-": {
+   "jobs": [
+    "l0_microstates_lr_B_r0_f0_rerun1",
+    "l0_microstates_lr_B_r0_f1_rerun1",
+    "l0_microstates_lr_B_r0_f2_rerun1",
+    "l0_microstates_lr_B_r0_f3_rerun1",
+    "l0_microstates_lr_B_r0_f4_rerun1"
+   ],
+   "commit": "62a949dd288a06b5516c199418c777c286b813c1",
+   "machines": [
+    "PC4"
+   ]
+  },
+  "microstates_lr/C/-": {
+   "jobs": [
+    "l0_microstates_lr_C_r0_f0_rerun1",
+    "l0_microstates_lr_C_r0_f1_rerun1",
+    "l0_microstates_lr_C_r0_f2_rerun1",
+    "l0_microstates_lr_C_r0_f3_rerun1",
+    "l0_microstates_lr_C_r0_f4_rerun1"
+   ],
+   "commit": "62a949dd288a06b5516c199418c777c286b813c1",
+   "machines": [
+    "PC4"
+   ]
+  }
+ }
+}

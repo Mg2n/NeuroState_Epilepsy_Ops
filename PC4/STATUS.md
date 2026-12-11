@@ -1,7 +1,10 @@
 # PC4 status
 
-Phase: 5 (final tests): T4 opened once (PC4/25); all PC4 prompts done
-Last checkpoint: `25_t4_scores` (DONE, 10 Dec). **T4 opened once** (team go 10 Dec 15:20, before the T1-T3 drafts: recorded deviation) at `ff792f4`; gather 125 / 125, 0 refusals; one `--scores` run; 0 unscored (316; 1 of 317 not scorable); earlier units 42 / 42 unchanged.
+Phase: 5 (final tests): T4 opened once (PC4/25); two missing Study 1 secondaries scored (PC4/26); all PC4 prompts done
+Last checkpoint: `26_study1_missing_secondaries` (DONE, 11 Dec). **Preregistered secondaries, descriptive, no test; scored after T1-T4 were opened; screening jobs (1 repeat, 1 seed).** At `96dd725`; 75 / 75 jobs match the PC4/10 merge; one `--scores` run; earlier units 48 / 48 unchanged.
+- T1 AUC runs A / B / C: `labram` `rand` 0.552 / 0.581 / 0.554 (beside: `scratch` 0.607 / 0.626 / 0.566, `pre` 0.629 / 0.643 / 0.577); `microstates_koenig_lr` 0.563 / 0.590 / 0.497 (beside: `microstates_lr` 0.537 / 0.581 / 0.482).
+- Tables with intervals, T2 and T3 in `PC4/units/study1_secondaries_2026-12-11/`.
+Earlier: `25_t4_scores` (DONE, 10 Dec). **T4 opened once** (team go 10 Dec 15:20, before the T1-T3 drafts: recorded deviation) at `ff792f4`; gather 125 / 125, 0 refusals; one `--scores` run; 0 unscored (316; 1 of 317 not scorable); earlier units 42 / 42 unchanged.
 - T4 AUC both sites [95% CI]: spectral_gbm 0.627 [0.567, 0.688]; shallow 0.624 [0.563, 0.684]; hybrid 0.646 [0.585, 0.706]; labram 0.582 [0.513, 0.643]; labram_ms 0.547 [0.477, 0.611]. Nigeria higher than Guinea-Bissau for every model; balanced accuracy 0.50-0.58 (thresholds from TUEP validation transfer poorly; hybrid's operating point differs by site).
 - Study 2 pair (secondary, no test): labram_ms - labram -0.034 [-0.059, -0.011] both; Nigeria -0.051 [-0.079, -0.027]; Guinea-Bissau +0.003 [-0.033, +0.038].
 - Tables in `PC4/units/t4_final_2026-12-10/`.
@@ -148,11 +151,11 @@ Earlier:
 - `02_merge_code` (DONE, 4 Dec)
 - `01_level0_and_checks` (DONE)
 - `00_setup` (DONE): RTX 2060 6 GB, speed 0.53 of PC1.
-Next prompt: none released after 25 (waiting for the director).
+Next prompt: none released after 26 (waiting for the director).
 Waiting for:
 - the director's next release.
 - The upload of `pred_PC4_conf_L0_2026-12-07.7z.001` (PC4/12) is not confirmed in the chat yet.
-NeuroState_V2 checkout: `ff792f4` (branch `claude/zealous-hawking-8ht0u0`).
+NeuroState_V2 checkout: `dc699a1` (branch `claude/zealous-hawking-8ht0u0`).
 Open problems:
 - Local archive parts (core: 11 files, 22.7 GB, in `NS_WORKSPACE\epilepsy\transfer_in\package`; patch: 2 files, 3.4 GB, in `transfer_in\patch`): the PC4 user chose to keep the core parts (5 Dec twice, and again at PC4/06 on 6 Dec).
 - D: had 2.3 GB free at PC4/15-18; **158 GB free at PC4/17 (9 Dec)** after the PC4 user freed space. Pytest temp folders go to C:.
